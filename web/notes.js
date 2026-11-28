@@ -225,6 +225,8 @@ window.BC_NOTES = (function () {
   figures["signchart"] = `<svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="First derivative sign chart"><text class="fig-label" x="60" y="40">f prime 的符号</text><line class="fig-axis" x1="70" y1="90" x2="590" y2="90"/><polygon points="590,90 580,85 580,95" fill="var(--muted)"/><line class="fig-axis" x1="220" y1="78" x2="220" y2="102"/><line class="fig-axis" x1="430" y1="78" x2="430" y2="102"/><text class="fig-small" x="220" y="72" text-anchor="middle">c1</text><text class="fig-small" x="430" y="72" text-anchor="middle">c2</text><text class="fig-label" x="145" y="82" text-anchor="middle" fill="var(--ok)">+</text><text class="fig-label" x="325" y="82" text-anchor="middle" fill="var(--bad)">−</text><text class="fig-label" x="510" y="82" text-anchor="middle" fill="var(--ok)">+</text><text class="fig-label" x="60" y="160">f 的行为</text><line class="fig-axis" x1="70" y1="210" x2="590" y2="210"/><text class="fig-label" x="145" y="200" text-anchor="middle">增 ↗</text><text class="fig-label" x="325" y="200" text-anchor="middle">减 ↘</text><text class="fig-label" x="510" y="200" text-anchor="middle">增 ↗</text><circle class="fig-pt2" cx="220" cy="210" r="5"/><circle class="fig-pt2" cx="430" cy="210" r="5"/><text class="fig-small" x="220" y="240" text-anchor="middle">极大 (f prime: + → −)</text><text class="fig-small" x="430" y="240" text-anchor="middle">极小 (f prime: − → +)</text></svg>`;
   figures["mvt"] = `<svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mean Value Theorem secant and parallel tangent"><line class="fig-axis" x1="60.0" y1="250.0" x2="600.0" y2="250.0"/><line class="fig-axis" x1="60.0" y1="28.0" x2="60.0" y2="250.0"/><line class="fig-axis" x1="127.5" y1="246.0" x2="127.5" y2="254.0"/><text class="fig-small" x="127.5" y="268.0" text-anchor="middle">a</text><line class="fig-axis" x1="271.3" y1="246.0" x2="271.3" y2="254.0"/><text class="fig-small" x="271.3" y="268.0" text-anchor="middle">c</text><line class="fig-axis" x1="532.5" y1="246.0" x2="532.5" y2="254.0"/><text class="fig-small" x="532.5" y="268.0" text-anchor="middle">b</text><text class="fig-label" x="594.0" y="240.0" text-anchor="end">x</text><text class="fig-label" x="70.0" y="42.0">y</text><path class="fig-curve" d="M100.5 151.1 L103.5 152.5 L106.4 153.9 L109.4 155.2 L112.3 156.4 L115.3 157.6 L118.2 158.8 L121.2 159.9 L124.1 161.0 L127.1 162.0 L130.0 163.0 L133.0 163.9 L135.9 164.8 L138.9 165.6 L141.8 166.4 L144.8 167.1 L147.8 167.8 L150.7 168.5 L153.7 169.1 L156.6 169.7 L159.6 170.2 L162.5 170.7 L165.5 171.1 L168.4 171.6 L171.4 171.9 L174.3 172.3 L177.3 172.6 L180.2 172.8 L183.2 173.0 L186.1 173.2 L189.1 173.4 L192.0 173.5 L195.0 173.5 L198.0 173.6 L200.9 173.6 L203.9 173.5 L206.8 173.5 L209.8 173.4 L212.7 173.2 L215.7 173.1 L218.6 172.9 L221.6 172.6 L224.5 172.4 L227.5 172.1 L230.4 171.8 L233.4 171.4 L236.3 171.0 L239.3 170.6 L242.2 170.2 L245.2 169.7 L248.2 169.2 L251.1 168.7 L254.1 168.2 L257.0 167.6 L260.0 167.0 L262.9 166.4 L265.9 165.7 L268.8 165.0 L271.8 164.3 L274.7 163.6 L277.7 162.9 L280.6 162.1 L283.6 161.3 L286.5 160.5 L289.5 159.7 L292.5 158.8 L295.4 157.9 L298.4 157.1 L301.3 156.1 L304.3 155.2 L307.2 154.3 L310.2 153.3 L313.1 152.3 L316.1 151.3 L319.0 150.3 L322.0 149.3 L324.9 148.2 L327.9 147.2 L330.8 146.1 L333.8 145.0 L336.8 143.9 L339.7 142.8 L342.7 141.7 L345.6 140.5 L348.6 139.4 L351.5 138.2 L354.5 137.0 L357.4 135.8 L360.4 134.6 L363.3 133.4 L366.3 132.2 L369.2 131.0 L372.2 129.8 L375.1 128.5 L378.1 127.3 L381.0 126.0 L384.0 124.8 L387.0 123.5 L389.9 122.2 L392.9 121.0 L395.8 119.7 L398.8 118.4 L401.7 117.1 L404.7 115.8 L407.6 114.5 L410.6 113.3 L413.5 112.0 L416.5 110.7 L419.4 109.4 L422.4 108.1 L425.3 106.8 L428.3 105.5 L431.2 104.2 L434.2 102.9 L437.2 101.6 L440.1 100.3 L443.1 99.0 L446.0 97.8 L449.0 96.5 L451.9 95.2 L454.9 94.0 L457.8 92.7 L460.8 91.4 L463.7 90.2 L466.7 89.0 L469.6 87.7 L472.6 86.5 L475.5 85.3 L478.5 84.1 L481.5 82.9 L484.4 81.7 L487.4 80.5 L490.3 79.3 L493.3 78.2 L496.2 77.0 L499.2 75.9 L502.1 74.8 L505.1 73.7 L508.0 72.6 L511.0 71.5 L513.9 70.4 L516.9 69.4 L519.8 68.3 L522.8 67.3 L525.8 66.3 L528.7 65.3 L531.7 64.3 L534.6 63.4 L537.6 62.5 L540.5 61.5 L543.5 60.6 L546.4 59.8 L549.4 58.9 L552.3 58.1 L555.3 57.2 L558.2 56.5 L561.2 55.7 L564.1 54.9 L567.1 54.2 L570.0 53.5 L573.0 52.8"/><line class="fig-dash fig-curve2" x1="127.5" y1="162.1" x2="532.5" y2="64.1"/><line class="fig-curve2" x1="156.5" y1="192.2" x2="386.0" y2="136.7"/><circle class="fig-pt" cx="271.3" cy="164.5" r="4.5"/><text class="fig-label" x="279.3" y="156.5">P(c, f(c))</text><text class="fig-small" x="411.0" y="42.8" fill="var(--accent2)">割线斜率 = 切线斜率 = f prime(c)</text></svg>`;
 
+  figures["estimate-deriv"] = `<svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Secant lines approaching the tangent when estimating a derivative"><line class="fig-axis" x1="80" y1="260" x2="430" y2="260"/><line class="fig-axis" x1="80" y1="260" x2="80" y2="15"/><text class="fig-label" x="434" y="264">x</text><text class="fig-label" x="90" y="25">y</text><path class="fig-curve" d="M80.0 260.0 L86.7 259.9 L93.3 259.6 L100.0 259.0 L106.7 258.2 L113.3 257.2 L120.0 255.9 L126.7 254.5 L133.3 252.8 L140.0 250.9 L146.7 248.8 L153.3 246.4 L160.0 243.8 L166.7 241.0 L173.3 237.9 L180.0 234.7 L186.7 231.2 L193.3 227.5 L200.0 223.6 L206.7 219.4 L213.3 215.0 L220.0 210.4 L226.7 205.5 L233.3 200.5 L240.0 195.2 L246.7 189.7 L253.3 183.9 L260.0 178.0 L266.7 171.8 L273.3 165.4 L280.0 158.8 L286.7 151.9 L293.3 144.8 L300.0 137.5 L306.7 130.0 L313.3 122.2 L320.0 114.2 L326.7 106.0 L333.3 97.6 L340.0 88.9 L346.7 80.0 L353.3 70.9 L360.0 61.5 L366.7 52.0 L373.3 42.2"/><text class="fig-small" x="313.3" y="122.3" fill="var(--accent)">f(x)=x²</text><circle class="fig-pt" cx="213.3" cy="215.0" r="5"/><text class="fig-small" x="191.3" y="235.0">a=1</text><line class="fig-curve2 fig-dash" x1="213.3" y1="215.0" x2="320.0" y2="114.2"/><circle class="fig-pt2" cx="320.0" cy="114.2" r="3.5"/><text class="fig-small" x="306.0" y="158.2" fill="var(--accent2)">h=0.8 → 差商 2.8</text><line class="fig-curve2 fig-dash" x1="213.3" y1="215.0" x2="253.3" y2="183.9"/><circle class="fig-pt2" cx="253.3" cy="183.9" r="3.5"/><text class="fig-small" x="239.3" y="245.9" fill="var(--accent2)">h=0.3 → 差商 2.3</text><line class="fig-curve" x1="133.3" y1="269.0" x2="340.0" y2="129.5"/><text class="fig-label" x="348.0" y="133.5" fill="var(--accent)">切线斜率 2</text></svg>`;
+
   var articles = [
     {
       id: "u1-overview",
@@ -2183,6 +2185,54 @@ window.BC_NOTES = (function () {
         ] },
         { tip: "若分子恰好是分母的导数（如 <span class=\"tex\">\\int\\frac{2x+2}{x^2+2x+5}dx</span>），直接用 <span class=\"tex\">\\int\\frac{f'}{f}=\\ln|f|</span> 更快，不必配方。先扫一眼分子和分母导数的关系，再决定用哪条路。" },
       ],
+    },
+        {
+      "id": "estimate-deriv",
+      "cat": "u2",
+      "topics": [
+        "2.3"
+      ],
+      "tag": "数值",
+      "title": "从数值估计导数：差商与表格",
+      "lead": "表格只给你离散的点，没有公式可求导。AP 的做法是用附近两点的割线斜率——差商（difference quotient）——去逼近切线斜率，点取得越近，估计越准。",
+      "blocks": [
+        {
+          "h": "1 · 核心公式：差商"
+        },
+        "在 <span class=\"tex\">x=a</span> 处，用相隔 <span class=\"tex\">h</span> 的两点算平均变化率：",
+        {
+          "tex": "\\frac{f(a+h)-f(a)}{h}\\approx f'(a)"
+        },
+        {
+          "ul": [
+            "<span class=\"tex\">h</span> 越小，割线越贴近切线，估计通常越好",
+            "若表格在 <span class=\"tex\">a</span> 两侧都有点，用对称差商 <span class=\"tex\">\\dfrac{f(a+h)-f(a-h)}{2h}</span> 一般更准",
+            "差商是「近似」，不是「证明」；题目问 estimate 时才这样用"
+          ]
+        },
+        {
+          "h": "2 · 例题：从表格读 f'(1)"
+        },
+        "设 <span class=\"tex\">f(x)=x^{2}</span>，表格给出 <span class=\"tex\">f(1)=1</span>、<span class=\"tex\">f(1.1)=1.21</span>、<span class=\"tex\">f(1.01)=1.0201</span>：",
+        {
+          "steps": [
+            "① 取 <span class=\"tex\">h=0.1</span>：<span class=\"tex\">\\dfrac{1.21-1}{0.1}=2.1</span>。",
+            "② 取 <span class=\"tex\">h=0.01</span>：<span class=\"tex\">\\dfrac{1.0201-1}{0.01}=2.01</span>。",
+            "③ 随着 <span class=\"tex\">h\\to0</span>，差商趋向 <span class=\"tex\">2</span>，所以 <span class=\"tex\">f'(1)\\approx2</span>（真值正好是 2）。"
+          ]
+        },
+        {
+          "fig": "estimate-deriv",
+          "cap": "f(x)=x² 在 a=1 处：割线随 h 变小转向切线，斜率从 2.8、2.3 逼近 2"
+        },
+        {
+          "h": "3 · 单位与方向"
+        },
+        "若 <span class=\"tex\">f</span> 的单位是米、<span class=\"tex\">x</span> 的单位是秒，那么差商的单位就是米/秒。AP 常在同一问里要你「估计并解释」：写成「约 2 米/秒，表示第 1 秒末的瞬时速度」。",
+        {
+          "tip": "两个高频坑：一是拿 <span class=\"tex\">f(a)</span> 本身当导数；二是表格里 <span class=\"tex\">a</span> 两侧都有点时，只用了一侧。没有特别说明时，取离 <span class=\"tex\">a</span> 最近的点算差商；能取对称差商就更稳。另外别忘了题目要的是 f'(a) 还是 f'(a) 的单位。"
+        }
+      ]
     },
   ];
 

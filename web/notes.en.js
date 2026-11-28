@@ -3345,6 +3345,49 @@ window.BC_NOTES_EN = {
           "tip": "If the numerator is exactly the derivative of the denominator (e.g. <span class=\"tex\">\\int\\frac{2x+2}{x^2+2x+5}dx</span>), it is faster to use <span class=\"tex\">\\int\\frac{f'}{f}=\\ln|f|</span> directly, with no need to complete the square. First take a quick look at the relationship between the numerator and the derivative of the denominator, then decide which route to take."
         }
       ]
+    },
+    "estimate-deriv": {
+      "tag": "Numerical",
+      "title": "Estimating Derivatives from Tables",
+      "lead": "A table gives isolated points, not a formula to differentiate. The AP approach is to use the slope of a secant line through nearby points — a difference quotient — to approximate the slope of the tangent line. The closer the points, the better the estimate.",
+      "blocks": [
+        {
+          "h": "1 · The core formula"
+        },
+        "At <span class=\"tex\">x=a</span>, use two points separated by <span class=\"tex\">h</span> to compute an average rate of change:",
+        {
+          "tex": "\\frac{f(a+h)-f(a)}{h}\\approx f'(a)"
+        },
+        {
+          "ul": [
+            "The smaller <span class=\"tex\">h</span> is, the closer the secant is to the tangent, and usually the better the estimate",
+            "If the table has points on both sides of <span class=\"tex\">a</span>, the symmetric difference quotient <span class=\"tex\">\\dfrac{f(a+h)-f(a-h)}{2h}</span> is often more accurate",
+            "A difference quotient is an approximation, not a proof — use it when a question asks you to estimate"
+          ]
+        },
+        {
+          "h": "2 · Example: reading f'(1) from a table"
+        },
+        "Let <span class=\"tex\">f(x)=x^{2}</span>, with a table giving <span class=\"tex\">f(1)=1</span>, <span class=\"tex\">f(1.1)=1.21</span>, and <span class=\"tex\">f(1.01)=1.0201</span>:",
+        {
+          "steps": [
+            "① With <span class=\"tex\">h=0.1</span>: <span class=\"tex\">\\dfrac{1.21-1}{0.1}=2.1</span>.",
+            "② With <span class=\"tex\">h=0.01</span>: <span class=\"tex\">\\dfrac{1.0201-1}{0.01}=2.01</span>.",
+            "③ As <span class=\"tex\">h\\to0</span> the quotients approach <span class=\"tex\">2</span>, so <span class=\"tex\">f'(1)\\approx2</span> (the exact value is 2)."
+          ]
+        },
+        {
+          "fig": "estimate-deriv",
+          "cap": "For f(x)=x² at a=1, secants rotate toward the tangent as h shrinks: slopes 2.8 and 2.3 approach 2"
+        },
+        {
+          "h": "3 · Units and interpretation"
+        },
+        "If <span class=\"tex\">f</span> is measured in meters and <span class=\"tex\">x</span> in seconds, the difference quotient has units of meters per second. AP often asks you to estimate and interpret in the same part: write \"about 2 m/s, the instantaneous velocity at t = 1 second\".",
+        {
+          "tip": "Two common traps: using <span class=\"tex\">f(a)</span> itself as the derivative, and using only one side of <span class=\"tex\">a</span> when the table has points on both sides. Unless told otherwise, use the points closest to <span class=\"tex\">a</span>; a symmetric quotient is even safer. Also check whether the question wants f'(a) or its units."
+        }
+      ]
     }
   },
   "figText": {
@@ -3407,7 +3450,19 @@ window.BC_NOTES_EN = {
     "减 ↘": "Decreasing ↘",
     "极大 (f prime: + → −)": "Relative max (f prime: + → −)",
     "极小 (f prime: − → +)": "Relative min (f prime: − → +)",
-    "割线斜率 = 切线斜率 = f prime(c)": "Secant slope = tangent slope = f prime(c)"
+    "割线斜率 = 切线斜率 = f prime(c)": "Secant slope = tangent slope = f prime(c)",
+    "h=0.8 → 差商 2.8": "h = 0.8 → difference quotient 2.8",
+    "h=0.3 → 差商 2.3": "h = 0.3 → difference quotient 2.3",
+    "切线斜率 2": "tangent slope 2",
+    "位置 s(t)": "Position s(t)",
+    "速度 s'(t)": "Velocity s'(t)",
+    "加速度 s''(t)": "Acceleration s''(t)",
+    "凹向下 → L 略高估": "Concave down → L slightly overestimates",
+    "曲线 √x": "Curve √x",
+    "该点斜率 −3/4": "slope at this point = −3/4",
+    "左/右端：竖直切线": "Left/right ends: vertical tangents",
+    "上/下端：水平切线": "Top/bottom ends: horizontal tangents",
+    "上半圆凹向下": "Upper semicircle is concave down"
   },
   "roadmap": {
     "head": "Official topic progress · {done} / {total} covered",
