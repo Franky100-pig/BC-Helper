@@ -3594,7 +3594,8 @@ window.BC_NOTES_EN = {
     "该点斜率 −3/4": "slope at this point = −3/4",
     "左/右端：竖直切线": "Left/right ends: vertical tangents",
     "上/下端：水平切线": "Top/bottom ends: horizontal tangents",
-    "上半圆凹向下": "Upper semicircle is concave down"
+    "上半圆凹向下": "Upper semicircle is concave down",
+    "切线 L(x)": "Tangent line L(x)"
   },
   "roadmap": {
     "head": "Official topic progress · {done} / {total} covered",

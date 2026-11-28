@@ -79,13 +79,15 @@ assert.equal((u6Roadmap.match(/roadmap-item done/g) || []).length, 14, "Unit 6 �
 assert.equal((u6Roadmap.match(/roadmap-item todo/g) || []).length, 0, "Unit 6 不应还有待补主题");
 assert.ok(u6Roadmap.includes('data-jump="u-sub"'), "总览缺少跳转到已覆盖讲义的按钮");
 
-// 本轮补的重点单元：Unit 10 全部覆盖，Unit 5 只剩 1 个主题待补
+// Unit 1–6 已全部覆盖：2.3 / 3.6 / 4.6 / 5.12 四个空位已补齐
 const roadmapDone = (u) => (notes.blocksHtml(notes.find(u + "-overview").blocks).match(/roadmap-item done/g) || []).length;
 assert.equal(roadmapDone("u10"), 15, "Unit 10 应已全覆盖");
-assert.equal(roadmapDone("u5"), 11, "Unit 5 覆盖数量不符");
-assert.equal(roadmapDone("u4"), 6, "Unit 4 覆盖数量不符");
+assert.equal(roadmapDone("u5"), 12, "Unit 5 应已全覆盖");
+assert.equal(roadmapDone("u4"), 7, "Unit 4 应已全覆盖");
+assert.equal(roadmapDone("u3"), 6, "Unit 3 应已全覆盖");
+assert.equal(roadmapDone("u2"), 10, "Unit 2 应已全覆盖");
 assert.equal(roadmapDone("u7"), 6, "Unit 7 覆盖数量不符");
-assert.ok(articles.length >= 66, "讲义篇数不足");
+assert.ok(articles.length >= 70, "讲义篇数不足");
 
 formulas.forEach((tex) => {
   assert.doesNotThrow(

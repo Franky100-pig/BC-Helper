@@ -86,7 +86,7 @@ for (const mode of ["derivative", "integral", "limit", "series"]) {
   checks++;
 }
 
-// 讲义英文版：66 篇齐全、无中文残留，且公式仍可被 KaTeX 解析。
+// 讲义英文版：70 篇齐全、无中文残留，且公式仍可被 KaTeX 解析。
 const notesWindow = { BC_I18N: { getLang: () => "en" } };
 const katex = require(path.join(__dirname, "..", "web", "vendor", "katex", "katex.min.js"));
 global.window = notesWindow;
@@ -94,8 +94,8 @@ require(path.join(__dirname, "..", "web", "notes.en.js"));
 require(path.join(__dirname, "..", "web", "notes.js"));
 const notes = notesWindow.BC_NOTES;
 const enData = notesWindow.BC_NOTES_EN;
-assert.equal(notes.articles.length, 66, "讲义篇数不足");
-assert.equal(Object.keys(enData.articles).length, 66, "英文讲义应覆盖全部 66 篇");
+assert.equal(notes.articles.length, 70, "讲义篇数不足");
+assert.equal(Object.keys(enData.articles).length, 70, "英文讲义应覆盖全部 70 篇");
 assert.equal(enData.categories.length, 10, "英文 CED 单元数应为 10");
 assert.equal(enData.categories.reduce((n, c) => n + c.topics.length, 0), 111, "英文主题数应为 111");
 checks += 4;
