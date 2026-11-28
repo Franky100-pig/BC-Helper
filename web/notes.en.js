@@ -3479,6 +3479,47 @@ window.BC_NOTES_EN = {
           "tip": "Don't write <span class=\"tex\">f'(a)x</span> and drop <span class=\"tex\">f(a)</span>; use point-slope form. When a question says approximate, give the requested precision — don't \"correct\" the approximation with the exact value from a calculator."
         }
       ]
+    },
+    "implicit-relation": {
+      "tag": "Method",
+      "title": "Analyzing Implicit Relations: Slopes and Tangents",
+      "lead": "Relations like <span class=\"tex\">x^{2}+y^{2}=25</span> don't solve for y explicitly, but you can still differentiate, find tangents, and determine concavity. Treat y as a function of x and attach <span class=\"tex\">y'</span> whenever you differentiate it.",
+      "blocks": [
+        {
+          "h": "1 · Implicit differentiation in one line"
+        },
+        "Differentiate <span class=\"tex\">F(x,y)=0</span> with respect to x and solve for <span class=\"tex\">y'=\\dfrac{dy}{dx}</span>. In the form <span class=\"tex\">F_x+F_y y'=0</span>,",
+        {
+          "tex": "\\frac{dy}{dx}=-\\frac{F_x}{F_y}\\quad(F_y\\neq0)"
+        },
+        {
+          "h": "2 · Example: tangents to a circle"
+        },
+        "Differentiate <span class=\"tex\">x^{2}+y^{2}=25</span>:",
+        {
+          "steps": [
+            "① <span class=\"tex\">2x+2yy'=0</span>, so <span class=\"tex\">y'=-\\dfrac{x}{y}</span> (requiring <span class=\"tex\">y\\neq0</span>).",
+            "② At <span class=\"tex\">(3,4)</span>, <span class=\"tex\">y'=-\\dfrac34</span>.",
+            "③ <span class=\"tex\">y'=0</span> occurs when <span class=\"tex\">x=0</span>: points <span class=\"tex\">(0,5)</span> and <span class=\"tex\">(0,-5)</span> have horizontal tangents.",
+            "④ When <span class=\"tex\">y=0</span> the denominator vanishes: points <span class=\"tex\">(5,0)</span> and <span class=\"tex\">(-5,0)</span> have vertical tangents, so the slope is undefined."
+          ]
+        },
+        {
+          "fig": "implicit-relation",
+          "cap": "The circle x²+y²=25: use y'=−x/y away from the axes; horizontal tangents at top and bottom, vertical ones left and right"
+        },
+        {
+          "h": "3 · Second derivative and concavity"
+        },
+        "Differentiate <span class=\"tex\">y'=-x/y</span> again and substitute <span class=\"tex\">x^{2}+y^{2}=25</span>:",
+        {
+          "tex": "y''=-\\frac{25}{y^{3}}"
+        },
+        "So the upper semicircle (<span class=\"tex\">y&gt;0</span>) has <span class=\"tex\">y''&lt;0</span> and is concave down; the lower semicircle is concave up.",
+        {
+          "tip": "When you write <span class=\"tex\">y'=-x/y</span>, note that <span class=\"tex\">y\\neq0</span>, or you will mistake a vertical tangent for slope 0. AP readers also expect you to verify that a point lies on the curve before substituting its coordinates — using a point off the curve is not a valid answer."
+        }
+      ]
     }
   },
   "figText": {
