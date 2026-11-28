@@ -3437,6 +3437,48 @@ window.BC_NOTES_EN = {
           "tip": "In context, include units: if position is meters and time seconds, <span class=\"tex\">s'</span> is m/s and <span class=\"tex\">s''</span> is m/s². Another common error is saying \"acceleration is zero\" to mean \"velocity is zero\" — the former only says velocity is momentarily unchanging."
         }
       ]
+    },
+    "linearization": {
+      "tag": "Application",
+      "title": "Local Linearity and Linear Approximation",
+      "lead": "A differentiable function looks like a line when you zoom in enough. Using that tangent line as a stand-in for the function lets you estimate nearby values without a calculator — this is linear approximation.",
+      "blocks": [
+        {
+          "h": "1 · The tangent line is the linearization"
+        },
+        "At <span class=\"tex\">x=a</span>, the tangent line doubles as a local approximation:",
+        {
+          "tex": "L(x)=f(a)+f'(a)(x-a)\\approx f(x)\\quad(x\\text{ near }a)"
+        },
+        {
+          "ul": [
+            "You must know <span class=\"tex\">f(a)</span> and <span class=\"tex\">f'(a)</span> — table and graph questions usually give exactly these",
+            "<span class=\"tex\">x-a</span> must be small; the farther from <span class=\"tex\">a</span>, the farther the tangent drifts from the curve"
+          ]
+        },
+        {
+          "h": "2 · Example: estimating √4.1"
+        },
+        "Take <span class=\"tex\">f(x)=\\sqrt{x}</span> and <span class=\"tex\">a=4</span>:",
+        {
+          "steps": [
+            "① <span class=\"tex\">f(4)=2</span> and <span class=\"tex\">f'(x)=\\dfrac{1}{2\\sqrt{x}}</span>, so <span class=\"tex\">f'(4)=\\dfrac14</span>.",
+            "② <span class=\"tex\">L(x)=2+\\dfrac14(x-4)</span>.",
+            "③ <span class=\"tex\">L(4.1)=2+\\dfrac14(0.1)=2.025</span>, while <span class=\"tex\">\\sqrt{4.1}\\approx2.0248</span> — an error of only about <span class=\"tex\">0.0002</span>."
+          ]
+        },
+        {
+          "fig": "linearization",
+          "cap": "The tangent to √x at a=4: when x is close to 4, L(x) almost coincides with the curve"
+        },
+        {
+          "h": "3 · Overestimate or underestimate?"
+        },
+        "<span class=\"tex\">f''(x)=-\\dfrac{1}{4x^{3/2}}&lt;0</span> for <span class=\"tex\">x&gt;0</span>, so the curve is concave down and the tangent lies above it — this approximation is an <b>overestimate</b>. The sign of the second derivative tells you the direction of the error.",
+        {
+          "tip": "Don't write <span class=\"tex\">f'(a)x</span> and drop <span class=\"tex\">f(a)</span>; use point-slope form. When a question says approximate, give the requested precision — don't \"correct\" the approximation with the exact value from a calculator."
+        }
+      ]
     }
   },
   "figText": {
