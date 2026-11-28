@@ -3388,6 +3388,55 @@ window.BC_NOTES_EN = {
           "tip": "Two common traps: using <span class=\"tex\">f(a)</span> itself as the derivative, and using only one side of <span class=\"tex\">a</span> when the table has points on both sides. Unless told otherwise, use the points closest to <span class=\"tex\">a</span>; a symmetric quotient is even safer. Also check whether the question wants f'(a) or its units."
         }
       ]
+    },
+    "higher-deriv": {
+      "tag": "Concept",
+      "title": "Higher-Order Derivatives: Differentiate Again",
+      "lead": "A derivative is itself a function, so you can differentiate it again. The second derivative describes how the slope is changing; on BC the most common chain is position, velocity, and acceleration.",
+      "blocks": [
+        {
+          "h": "1 · Notation and meaning"
+        },
+        {
+          "tex": "f''(x)=\\frac{d}{dx}\\left[f'(x)\\right],\\qquad f^{(n)}(x)=\\frac{d^n}{dx^n}f(x)"
+        },
+        {
+          "ul": [
+            "<span class=\"tex\">f^{(n)}</span> is the nth derivative; <span class=\"tex\">f^{2}</span> means a square — don't confuse them",
+            "First derivative <span class=\"tex\">f'</span>: instantaneous rate of change / tangent slope",
+            "Second derivative <span class=\"tex\">f''</span>: rate of change of slope, linked to concavity"
+          ]
+        },
+        {
+          "h": "2 · Example: from position to acceleration"
+        },
+        "Let <span class=\"tex\">s(t)=t^{3}-3t^{2}+5t</span>:",
+        {
+          "steps": [
+            "① Velocity <span class=\"tex\">v(t)=s'(t)=3t^{2}-6t+5</span>.",
+            "② Acceleration <span class=\"tex\">a(t)=v'(t)=s''(t)=6t-6</span>.",
+            "③ At <span class=\"tex\">t=1</span>, <span class=\"tex\">a(1)=0</span> but <span class=\"tex\">v(1)=2\\neq0</span>: zero acceleration does not mean the object is at rest.",
+            "④ Differentiate once more for the third derivative <span class=\"tex\">s'''(t)=6</span> (called jerk in physics)."
+          ]
+        },
+        {
+          "fig": "higher-deriv",
+          "cap": "s(t)=t³−3t²+5t with its velocity and acceleration: acceleration crosses zero where velocity has a minimum"
+        },
+        {
+          "h": "3 · Reading the second derivative from a graph"
+        },
+        {
+          "ul": [
+            "<span class=\"tex\">f''&gt;0</span> → concave up; slopes are increasing",
+            "<span class=\"tex\">f''&lt;0</span> → concave down; slopes are decreasing",
+            "<span class=\"tex\">f''=0</span> with a sign change → candidate for an inflection point; zero alone is not enough"
+          ]
+        },
+        {
+          "tip": "In context, include units: if position is meters and time seconds, <span class=\"tex\">s'</span> is m/s and <span class=\"tex\">s''</span> is m/s². Another common error is saying \"acceleration is zero\" to mean \"velocity is zero\" — the former only says velocity is momentarily unchanging."
+        }
+      ]
     }
   },
   "figText": {
