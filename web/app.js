@@ -629,9 +629,11 @@ function renderNotesPage() {
 /* 讲义里的静态公式：app.js 普通 script 比 defer 的 KaTeX 先执行，
  * 切篇后新插入的公式也要重新渲染，所以用 data-rendered 标记。 */
 function renderNotesMath() {
+  // KaTeX 是 defer 加载，可能晚于 app.js；此时必须返回 false 让重试继续，
+  // 不能因为讲义区暂时为空就把定时器停掉，否则稍后打开讲义会停在源码文本。
+  if (!window.katex) return false;
   const nodes = document.querySelectorAll("#viewNotes .tex, #viewNotes .tex-display");
   if (!nodes.length) return true;
-  if (!window.katex) return false;
   nodes.forEach((el) => {
     if (el.dataset.rendered) return;
     try {
@@ -687,8 +689,10 @@ const exprPreviewTimer = setInterval(() => {
 
 let notesMathTries = 0;
 const notesMathTimer = setInterval(() => {
-  if (renderNotesMath() || ++notesMathTries > 40) clearInterval(notesMathTimer);
+  if (renderNotesMath() || ++notesMathTries > 400) clearInterval(notesMathTimer);
 }, 150);
+// KaTeX 加载完成（或失败）后立刻再试一次，不受 150ms 轮询和上限影响。
+window.addEventListener("load", () => { renderExprPreview(); renderNotesMath(); });
 
 // ---------------------------------------------------------------------------
 // 页脚「使用人数」：静态页没有后端，用免费的第三方计数器（Abacus）取总数。

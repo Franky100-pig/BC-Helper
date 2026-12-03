@@ -139,4 +139,12 @@ assert.ok(/refreshStatus: refreshGraphStatus/.test(desmosSrc), "desmos.js 未暴
 assert.ok(/cache\.keys\(\)/.test(swSrc) && /missing/.test(swSrc), "SW 预热未跳过已缓存文件");
 passed += 4;
 
+// KaTeX 补渲染：未在 katex 就绪前不能因为「讲义区为空」提前停掉重试定时器。
+const notesMathFn = (appSrc.match(/function renderNotesMath\(\)[\s\S]*?\n}/) || [""])[0];
+assert.ok(/if \(!window\.katex\) return false;/.test(notesMathFn), "KaTeX 未就绪时补渲染应返回 false");
+assert.ok(notesMathFn.indexOf("if (!window.katex)") < notesMathFn.indexOf("if (!nodes.length)"),
+  "KaTeX 就绪检查必须排在空节点检查之前");
+assert.ok(/addEventListener\("load"/.test(appSrc), "缺少 KaTeX 加载完成后的兜底补渲染");
+passed += 3;
+
 console.log("calc-engine: " + passed + " checks passed");
