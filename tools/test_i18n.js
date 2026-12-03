@@ -95,7 +95,7 @@ for (const mode of ["derivative", "integral", "limit", "series"]) {
   checks++;
 }
 
-// 讲义英文版：70 篇齐全、无中文残留，且公式仍可被 KaTeX 解析。
+// 讲义英文版：73 篇齐全、无中文残留，且公式仍可被 KaTeX 解析。
 const notesWindow = { BC_I18N: { getLang: () => "en" } };
 const katex = require(path.join(__dirname, "..", "web", "vendor", "katex", "katex.min.js"));
 global.window = notesWindow;

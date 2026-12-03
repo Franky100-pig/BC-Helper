@@ -69,7 +69,7 @@ articles.forEach((a) => {
   });
 });
 
-// 总览按官方主题顺序显示覆盖状态：Unit 1 已 16/16 全覆盖；Unit 6 已覆盖 10/14
+// 总览按官方主题顺序显示覆盖状态：Unit 1 / 6 / 7 已分别 16/16、14/14、9/9 全覆盖
 const u1Roadmap = notes.blocksHtml(notes.find("u1-overview").blocks);
 assert.equal((u1Roadmap.match(/roadmap-item done/g) || []).length, 16, "Unit 1 应已全覆盖");
 assert.equal((u1Roadmap.match(/roadmap-item todo/g) || []).length, 0, "Unit 1 不应还有待补主题");
@@ -92,6 +92,7 @@ assert.ok(notes.blocksHtml(notes.find("u7-overview").blocks).includes('data-jump
 assert.ok(notes.blocksHtml(notes.find("u7-overview").blocks).includes('data-jump="verify-solution"'), "总览缺少跳转到验证解讲义的按钮");
 assert.ok(notes.blocksHtml(notes.find("u7-overview").blocks).includes('data-jump="exp-model"'), "总览缺少跳转到指数模型讲义的按钮");
 assert.ok(articles.length >= 73, "讲义篇数不足");
+assert.equal(Object.keys(notes.figures).length, 37, "图示数量不符");
 
 formulas.forEach((tex) => {
   assert.doesNotThrow(
