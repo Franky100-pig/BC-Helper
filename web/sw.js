@@ -30,8 +30,15 @@ const SHELL = [
 ];
 
 async function prime(cache, urls) {
+  // cache.add() 即使命中也会重新发请求：19 MB 引擎每次启动都白下载一遍。
+  // 先比对 cache.keys()，只补真正缺失的文件；已缓存的全部跳过。
+  const keys = await cache.keys();
+  const have = new Set(keys.map((req) => req.url));
+  const base = self.location.href;
+  const missing = urls.filter((url) => !have.has(new URL(url, base).href));
+  if (!missing.length) return 0;
   // 并行预缓存：串行下载大文件会阻塞页面后续请求（含引擎脚本）。
-  const results = await Promise.all(urls.map((url) => cache.add(url).then(() => 1).catch(() => 0)));
+  const results = await Promise.all(missing.map((url) => cache.add(url).then(() => 1).catch(() => 0)));
   return results.reduce((a, b) => a + b, 0);
 }
 

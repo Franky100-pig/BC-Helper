@@ -77,6 +77,13 @@ bad("tan(90)", "正切渐近线 DEG", { deg: true });
 bad("tan(pi/2)", "正切渐近线 RAD");
 close(calc.evaluate("tan(90)").value, Math.tan(90), "RAD 下 tan(90) 仍可计算");
 
+// 考场报错也要跟随语言（正切渐近线旧文案曾硬编码中文）。
+globalThis.BC_I18N = { t: (s) => s === "正切函数在该角度无定义" ? "Tangent is undefined at this angle" : s };
+const enTan = calc.evaluate("tan(90)", { deg: true });
+assert.ok(!enTan.ok && /Tangent is undefined/.test(enTan.error || ""), "英文模式正切报错未翻译");
+delete globalThis.BC_I18N;
+passed++;
+
 // Desmos LaTeX
 assert.strictEqual(calc.graphLatex("x^2+2x"), "x^{2}+2x", "LaTeX-多项式");
 assert.strictEqual(calc.graphLatex("sin(x)"), "\\sin\\left(x\\right)", "LaTeX-三角");
@@ -121,5 +128,15 @@ assert.ok(/requestIdleCallback|warmCacheWhenIdle/.test(bridgeSrc), "页面空闲
 assert.ok(/window\.BC\.onProgress/.test(bridgeSrc), "bridge 未转发引擎进度");
 assert.ok(/window\.BC\.onProgress/.test(appSrc), "app 未消费引擎进度");
 passed += 8;
+
+// 并发保护与离线缓存预热：防止首次启动连点抢 Worker、重复下载 19 MB 引擎。
+const desmosSrc = fs.readFileSync(path.join(__dirname, "../web/desmos.js"), "utf8");
+const swSrc = fs.readFileSync(path.join(__dirname, "../web/sw.js"), "utf8");
+assert.ok(/let computing = false;/.test(appSrc) && /if \(computing\) return;/.test(appSrc),
+  "compute 缺少并发保护");
+assert.ok(!/\nfunction graphStatus\s*\(/.test(desmosSrc), "desmos.js 不应重复定义 graphStatus");
+assert.ok(/refreshStatus: refreshGraphStatus/.test(desmosSrc), "desmos.js 未暴露状态栏刷新");
+assert.ok(/cache\.keys\(\)/.test(swSrc) && /missing/.test(swSrc), "SW 预热未跳过已缓存文件");
+passed += 4;
 
 console.log("calc-engine: " + passed + " checks passed");

@@ -47,15 +47,24 @@ checks += 4;
 delete sandbox.window.katex;
 
 // 脚本里所有 t("中文...") 都必须有对应译文，避免英文模式下漏翻译。
-for (const name of ["app.js", "bridge.js", "calc-engine.js"]) {
+for (const name of ["app.js", "bridge.js", "calc-engine.js", "desmos.js"]) {
   const src = read(name);
-  const re = /\b(?:uiT|t)\("([^"\n]*[\u4e00-\u9fff][^"\n]*)"\)/g;
+  const re = /\b(?:uiT|t|gs)\("([^"\n]*[\u4e00-\u9fff][^"\n]*)"\)/g;
   let m;
   while ((m = re.exec(src))) {
     assert.ok(Object.prototype.hasOwnProperty.call(I.dict, m[1]),
       name + " 的文案未进字典：" + m[1]);
     checks++;
   }
+}
+
+// desmos.js 的状态文案在三元表达式里，单独锁定，避免英文模式残留中文。
+for (const key of [
+  "当前离线 · 已切换到内置绘图（联网后自动恢复 Desmos）",
+  "Desmos 连接失败，已切换到内置绘图（离线可用）",
+]) {
+  assert.ok(Object.prototype.hasOwnProperty.call(I.dict, key), "绘图状态未进字典：" + key);
+  checks++;
 }
 
 // 静态 HTML 的 data-i18n 文案也要在字典里。

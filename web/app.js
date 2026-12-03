@@ -4,6 +4,7 @@ const $ = (id) => document.getElementById(id);
 const STORE = "bc-state-v1";
 const uiT = (s) => (window.BC_I18N ? window.BC_I18N.t(s) : s);
 let lastPayload = null;
+let computing = false; // 防止首次启动时连点计算导致多次 dispatch 抢占同一个 Worker
 
 const EXAMPLES = {
   derivative: [
@@ -257,6 +258,10 @@ function renderResult(res) {
 }
 
 async function compute() {
+  if (computing) return;
+  computing = true;
+  const computeBtn = $("compute");
+  if (computeBtn) computeBtn.disabled = true;
   const expr = $("expr").value.trim();
   const payload = { op: state.mode, expr };
   if (state.mode === "derivative") {
@@ -277,7 +282,6 @@ async function compute() {
   }
   $("answerBox").className = "answer placeholder";
   $("stepsBox").innerHTML = "";
-  const computeBtn = $("compute");
   try {
     // 引擎按需启动：第一次点「计算」才下载 / 编译 SymPy，页面其余功能不受影响。
     // ensureReady 在引擎就绪后 resolve，本次点击会排队等它，而不是被丢掉。
@@ -297,7 +301,6 @@ async function compute() {
         await window.BC.ensureReady();
       } finally {
         window.BC.onProgress = null;
-        if (computeBtn) computeBtn.disabled = false;
       }
     }
     $("answerBox").textContent = uiT("计算中…");
@@ -305,8 +308,10 @@ async function compute() {
     const res = await window.BC.dispatch(payload);
     renderResult(res);
   } catch (err) {
-    if (computeBtn) computeBtn.disabled = false;
     renderError(uiT("计算失败：") + uiT(err.message));
+  } finally {
+    computing = false;
+    if (computeBtn) computeBtn.disabled = false;
   }
 }
 
@@ -650,6 +655,7 @@ if (window.BC_I18N && typeof window.BC_I18N.onChange === "function") {
   window.BC_I18N.onChange(function () {
     syncControls();
     if (window.BC && typeof window.BC.refreshCacheStatus === "function") window.BC.refreshCacheStatus();
+    if (window.BCGraph && typeof window.BCGraph.refreshStatus === "function") window.BCGraph.refreshStatus();
     if (!$("viewNotes").hidden) renderNotesPage();
     // 步骤里的中文/英文是引擎生成的；已就绪时重算一次让讲解跟着切换。
     if (lastPayload && window.BC && window.BC.ready) compute();

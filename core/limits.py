@@ -57,18 +57,18 @@ def _text(content):
     return {"latex": "\\text{" + content + "}", "text": content}
 
 
-def _verdict(value):
-    """返回 (verdict, answer, note_key)。"""
+def _verdict(value, lang="zh"):
+    """返回 (verdict, answer, note_key)；结论文案跟随 payload 的语言。"""
     if value in (sp.oo, -sp.oo):
         key = "diverges_pos_inf" if value == sp.oo else "diverges_neg_inf"
-        return "diverges_inf", _text(label(key)), "limit_inf"
+        return "diverges_inf", _text(label(key, lang)), "limit_inf"
     if value is None or isinstance(value, sp.AccumBounds) or isinstance(value, sp.Limit):
-        return "dne", _text(label("does_not_exist")), "limit_dne"
+        return "dne", _text(label("does_not_exist", lang)), "limit_dne"
     if value.has(sp.AccumBounds) or value.has(sp.zoo) or value.has(sp.nan):
-        return "dne", _text(label("does_not_exist")), "limit_dne"
+        return "dne", _text(label("does_not_exist", lang)), "limit_dne"
     if value.is_number and value.is_finite:
         return "converges", fmt(value), "limit_ok"
-    return "dne", _text(label("does_not_exist")), "limit_dne"
+    return "dne", _text(label("does_not_exist", lang)), "limit_dne"
 
 
 def limit_result(expr, point, side_key, lang="zh"):
@@ -110,7 +110,7 @@ def limit_result(expr, point, side_key, lang="zh"):
     value = _lim(expr, point, direction)
     if value is None:
         raise ValueError(err("limit_failed", lang))
-    verdict, answer, note_key = _verdict(value)
+    verdict, answer, note_key = _verdict(value, lang)
     steps.append(step(
         "limit_eval", label("limit_eval", lang), start,
         fmt(value) if verdict == "converges" else answer,

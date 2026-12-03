@@ -146,6 +146,9 @@ def test_limit_english_and_bad_point():
     assert "L'Hôpital's rule" in titles and "Convergence verdict" in titles
     notes = " ".join(s["note"] for s in result["steps"])
     assert not any("\u4e00" <= ch <= "\u9fff" for ch in titles + notes)
+    unbounded_en = dispatch({"op": "limit", "expr": "x^2", "at": "oo", "lang": "en"})
+    assert unbounded_en["ok"] and unbounded_en["meta"]["verdict"] == "diverges_inf"
+    assert unbounded_en["answer"]["text"] == "Diverges to +∞", unbounded_en["answer"]
     assert not dispatch({"op": "limit", "expr": "x", "at": "not-a-point"})["ok"]
 
 

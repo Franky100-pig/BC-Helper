@@ -238,7 +238,7 @@
             const atPole = env.deg
               ? Math.abs((((v % 180) + 180) % 180) - 90) < 1e-10
               : Math.abs(Math.cos(rad)) < 1e-12;
-            if (atPole) throw new Error("正切函数在该角度无定义");
+            if (atPole) throw new Error(t("正切函数在该角度无定义"));
             return Math.tan(rad);
           }
           case "asin":

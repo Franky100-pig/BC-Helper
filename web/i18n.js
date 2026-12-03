@@ -147,6 +147,12 @@
     "推导规则就绪，正在连接…": "Rules ready; connecting…",
     "引擎尚未就绪": "Engine is not ready yet",
 
+    /* ---------- 考场模式绘图状态 ---------- */
+    "正在连接 Desmos…": "Connecting to Desmos…",
+    "Desmos 已就绪 · 可缩放、追踪交点": "Desmos ready · zoom and trace intersections",
+    "当前离线 · 已切换到内置绘图（联网后自动恢复 Desmos）": "Currently offline · using the built-in plotter (Desmos resumes when online)",
+    "Desmos 连接失败，已切换到内置绘图（离线可用）": "Could not connect to Desmos · using the built-in plotter (works offline)",
+
     /* ---------- 考场数值引擎错误 ---------- */
     "小数点重复：": "Repeated decimal point: ",
     "无法识别的符号：": "Unrecognized symbol: ",
@@ -168,6 +174,7 @@
     "不能除以 0": "Cannot divide by zero",
     "幂运算超出范围": "Exponentiation out of range",
     "未知运算：": "Unknown operation: ",
+    "正切函数在该角度无定义": "Tangent is undefined at this angle",
     "反正弦的参数必须在 -1 到 1 之间": "asin argument must be between -1 and 1",
     "反余弦的参数必须在 -1 到 1 之间": "acos argument must be between -1 and 1",
     "对数的参数必须为正数": "Logarithm argument must be positive",

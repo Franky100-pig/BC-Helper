@@ -6,8 +6,12 @@
  */
 // Desmos Graphing Calculator API key（用户自有 key，替换官方 demo key 以去掉试用横幅）。
 const DESMOS_API_KEY = "85dc7bee976f4d9dae05016023ae80f2";
-const DESMOS_SCRIPT = "https://www.desmos.com/api/v1.10/calculator.js?apiKey=" + DESMOS_API_KEY + "&lang=zh-CN";
+const DESMOS_SCRIPT = (lang) => "https://www.desmos.com/api/v1.10/calculator.js?apiKey=" +
+  DESMOS_API_KEY + "&lang=" + (lang === "en" ? "en" : "zh-CN");
 const DESMOS_TIMEOUT = 9000;
+const desmosLang = () => (window.BC_I18N && typeof window.BC_I18N.getLang === "function"
+  ? window.BC_I18N.getLang() : "zh");
+const gs = (s) => (window.BC_I18N ? window.BC_I18N.t(s) : s);
 
 const graph = {
   instance: null,
@@ -37,7 +41,7 @@ function loadScript(url, timeout) {
   });
 }
 
-function graphStatus(msg, kind) {
+function setGraphStatus(msg, kind) {
   const el = document.getElementById("graphStatus");
   if (!el) return;
   el.textContent = msg;
@@ -50,11 +54,11 @@ async function initGraph() {
   // 不等 loadScript 的 9 秒超时（离线白等体验很差）。
   if (navigator.onLine === false) {
     graph.fromOffline = true;
-    useCanvas("当前离线 · 已切换到内置绘图（联网后自动恢复 Desmos）");
+    useCanvas(gs("当前离线 · 已切换到内置绘图（联网后自动恢复 Desmos）"));
     return;
   }
-  graphStatus("正在连接 Desmos…");
-  const ok = await loadScript(DESMOS_SCRIPT, DESMOS_TIMEOUT);
+  setGraphStatus(gs("正在连接 Desmos…"));
+  const ok = await loadScript(DESMOS_SCRIPT(desmosLang()), DESMOS_TIMEOUT);
   if (ok) {
     try {
       const elt = document.getElementById("desmos");
@@ -70,11 +74,11 @@ async function initGraph() {
       document.getElementById("desmosWrap").hidden = false;
       document.getElementById("canvasWrap").hidden = true;
       applyGraph();
-      graphStatus("Desmos 已就绪 · 可缩放、追踪交点", "ok");
+      setGraphStatus(gs("Desmos 已就绪 · 可缩放、追踪交点"), "ok");
       return;
     } catch (e) {}
   }
-  useCanvas("Desmos 连接失败，已切换到内置绘图（离线可用）");
+  useCanvas(gs("Desmos 连接失败，已切换到内置绘图（离线可用）"));
 }
 
 function useCanvas(msg) {
@@ -84,7 +88,7 @@ function useCanvas(msg) {
   if (desmosWrap) desmosWrap.hidden = true;
   if (canvasWrap) canvasWrap.hidden = false;
   drawCanvas();
-  graphStatus(msg, "warn");
+  setGraphStatus(msg, "warn");
 }
 
 function setGraphExpression(latex, deg, src) {
@@ -244,6 +248,19 @@ window.addEventListener("online", () => {
   }
 });
 
+// 语言切换后重画状态栏：Desmos 实例本身的语言在加载时确定，这里只更新我们自己的文案。
+function refreshGraphStatus() {
+  if (graph.mode === "desmos") {
+    setGraphStatus(gs("Desmos 已就绪 · 可缩放、追踪交点"), "ok");
+  } else if (graph.mode === "canvas") {
+    setGraphStatus(gs(graph.fromOffline
+      ? "当前离线 · 已切换到内置绘图（联网后自动恢复 Desmos）"
+      : "Desmos 连接失败，已切换到内置绘图（离线可用）"), "warn");
+  } else {
+    setGraphStatus(gs("正在连接 Desmos…"));
+  }
+}
+
 window.BCGraph = {
   init: initGraph,
   setExpression: setGraphExpression,
@@ -251,5 +268,6 @@ window.BCGraph = {
   zoom: zoomCanvas,
   reset: resetCanvas,
   redraw: drawCanvas,
+  refreshStatus: refreshGraphStatus,
   get mode() { return graph.mode; },
 };
