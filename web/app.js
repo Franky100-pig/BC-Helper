@@ -4,7 +4,9 @@ const $ = (id) => document.getElementById(id);
 const STORE = "bc-state-v1";
 const uiT = (s) => (window.BC_I18N ? window.BC_I18N.t(s) : s);
 let lastPayload = null;
-let computing = false; // 防止首次启动时连点计算导致多次 dispatch 抢占同一个 Worker
+let computing = false; // 同一时刻只允许一个 dispatch 占用 Worker
+let computeSeq = 0;    // 单调序号：只有最新一次请求的结果允许渲染
+let pendingCompute = false; // 计算中被再次触发（切语言 / 连点）时，结束后用最新输入重算
 
 const EXAMPLES = {
   derivative: [
@@ -258,8 +260,9 @@ function renderResult(res) {
 }
 
 async function compute() {
-  if (computing) return;
+  if (computing) { pendingCompute = true; return; }
   computing = true;
+  const seq = ++computeSeq;
   const computeBtn = $("compute");
   if (computeBtn) computeBtn.disabled = true;
   const expr = $("expr").value.trim();
@@ -306,12 +309,17 @@ async function compute() {
     $("answerBox").textContent = uiT("计算中…");
     lastPayload = payload;
     const res = await window.BC.dispatch(payload);
-    renderResult(res);
+    // 计算期间被语言切换 / 新输入再次触发时，旧结果直接丢弃，等最新那次重算。
+    if (seq === computeSeq && !pendingCompute) renderResult(res);
   } catch (err) {
-    renderError(uiT("计算失败：") + uiT(err.message));
+    if (seq === computeSeq && !pendingCompute) renderError(uiT("计算失败：") + uiT(err.message));
   } finally {
     computing = false;
     if (computeBtn) computeBtn.disabled = false;
+    if (pendingCompute) {
+      pendingCompute = false;
+      compute();
+    }
   }
 }
 

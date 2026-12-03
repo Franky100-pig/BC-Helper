@@ -132,8 +132,10 @@ passed += 8;
 // 并发保护与离线缓存预热：防止首次启动连点抢 Worker、重复下载 19 MB 引擎。
 const desmosSrc = fs.readFileSync(path.join(__dirname, "../web/desmos.js"), "utf8");
 const swSrc = fs.readFileSync(path.join(__dirname, "../web/sw.js"), "utf8");
-assert.ok(/let computing = false;/.test(appSrc) && /if \(computing\) return;/.test(appSrc),
-  "compute 缺少并发保护");
+assert.ok(/let computing = false;/.test(appSrc) && /if \(computing\) \{ pendingCompute = true; return; \}/.test(appSrc),
+  "compute 缺少并发保护与重算排队");
+assert.ok(/let computeSeq = 0;/.test(appSrc) && /if \(seq === computeSeq && !pendingCompute\) renderResult\(res\)/.test(appSrc),
+  "compute 缺少最新请求序号校验");
 assert.ok(!/\nfunction graphStatus\s*\(/.test(desmosSrc), "desmos.js 不应重复定义 graphStatus");
 assert.ok(/refreshStatus: refreshGraphStatus/.test(desmosSrc), "desmos.js 未暴露状态栏刷新");
 assert.ok(/cache\.keys\(\)/.test(swSrc) && /missing/.test(swSrc), "SW 预热未跳过已缓存文件");
