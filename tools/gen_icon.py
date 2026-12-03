@@ -1,8 +1,7 @@
 """Generate BC Helper PWA icons from a five-petal polar rose curve.
 
 Run: python3 tools/gen_icon.py
-Output: web/icons/*.png          (deep-blue palette)
-        web/icons/pink/*.png    (pink palette, for comparison)
+Output: web/icons/*.png  (pink palette; BLUE is kept in this file as an alternative)
 
 The icon is a rose curve r = cos(5θ) — a standard polar-graph exercise —
 drawn over a gradient so it stays readable at favicon sizes.
@@ -120,5 +119,5 @@ def generate(palette, outdir):
 
 
 if __name__ == "__main__":
-    generate(BLUE, OUT)
-    generate(PINK, OUT / "pink")
+    # 当前启用粉色系；想换回深蓝只需把这里改成 generate(BLUE, OUT)。
+    generate(PINK, OUT)

@@ -166,6 +166,8 @@ assert.ok(purposes.includes("maskable"), "缺少 maskable 图标");
 assert.ok(/rel="manifest" href="manifest\.json"/.test(htmlSrc), "页面未挂 manifest");
 assert.ok(/rel="apple-touch-icon"/.test(htmlSrc), "缺少 apple-touch-icon");
 assert.ok(/name="theme-color"/.test(htmlSrc), "缺少主题色");
+assert.ok(/var t = "light";/.test(htmlSrc) && /getItem\("bc-theme"\) \|\| "light"/.test(htmlSrc),
+  "首次打开应默认浅色模式");
 assert.ok(/\.\/manifest\.json/.test(swSrc) && /\.\/icons\/icon-192\.png/.test(swSrc), "SW 未预缓存 manifest 与图标");
 assert.ok(/\(web \/ "icons"\)\.rglob/.test(buildSrc) && /OUT \/ "icons"/.test(buildSrc),
   "构建脚本未复制 / 哈希图标目录");
@@ -174,7 +176,7 @@ for (const icon of ["icon-192.png", "icon-512.png", "icon-maskable-512.png",
   assert.ok(fs.existsSync(path.join(__dirname, "../web/icons", icon)), "缺少图标文件：" + icon);
   checksIcon(icon);
 }
-passed += 20;
+passed += 21;
 
 function checksIcon(name) {
   const buf = fs.readFileSync(path.join(__dirname, "../web/icons", name));
