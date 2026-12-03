@@ -86,10 +86,12 @@ assert.equal(roadmapDone("u5"), 12, "Unit 5 应已全覆盖");
 assert.equal(roadmapDone("u4"), 7, "Unit 4 应已全覆盖");
 assert.equal(roadmapDone("u3"), 6, "Unit 3 应已全覆盖");
 assert.equal(roadmapDone("u2"), 10, "Unit 2 应已全覆盖");
-assert.equal(roadmapDone("u7"), 8, "Unit 7 覆盖数量不符");
+assert.equal(roadmapDone("u7"), 9, "Unit 7 应已全覆盖");
+assert.equal((notes.blocksHtml(notes.find("u7-overview").blocks).match(/roadmap-item todo/g) || []).length, 0, "Unit 7 不应还有待补主题");
 assert.ok(notes.blocksHtml(notes.find("u7-overview").blocks).includes('data-jump="diffeq-model"'), "总览缺少跳转到建模讲义的按钮");
 assert.ok(notes.blocksHtml(notes.find("u7-overview").blocks).includes('data-jump="verify-solution"'), "总览缺少跳转到验证解讲义的按钮");
-assert.ok(articles.length >= 72, "讲义篇数不足");
+assert.ok(notes.blocksHtml(notes.find("u7-overview").blocks).includes('data-jump="exp-model"'), "总览缺少跳转到指数模型讲义的按钮");
+assert.ok(articles.length >= 73, "讲义篇数不足");
 
 formulas.forEach((tex) => {
   assert.doesNotThrow(

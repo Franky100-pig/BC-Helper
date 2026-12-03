@@ -1872,6 +1872,36 @@ window.BC_NOTES_EN = {
         { "tip": "Multiple-choice questions often give four candidates — use the initial value to eliminate some, then test the equation. On an FRQ, show the full substitution for 'show that y is a solution'; 'obviously' earns no credit." }
       ]
     },
+    "exp-model": {
+      "tag": "Exponential Models",
+      "title": "Exponential Growth and Decay Models",
+      "lead": "When the rate of change is proportional to the amount present, the solution is an exponential function. Population growth, radioactive decay, and cooling all reduce to the same equation.",
+      "blocks": [
+        { "h": "1 · Equation and general solution" },
+        { "tex": "\\frac{dy}{dt}=ky\\quad\\Longrightarrow\\quad y(t)=y_0e^{kt}" },
+        { "ul": [
+          "<span class=\"tex\">k&gt;0</span> gives exponential growth; <span class=\"tex\">k&lt;0</span> gives exponential decay",
+          "<span class=\"tex\">y_0=y(0)</span> is the initial value; <span class=\"tex\">k</span> is the continuous rate, with units of 1 / time",
+          "Doubling time <span class=\"tex\">T_2=\\frac{\\ln 2}{k}</span> for <span class=\"tex\">k&gt;0</span>; half-life <span class=\"tex\">T_{1/2}=\\frac{\\ln 2}{|k|}</span> for <span class=\"tex\">k&lt;0</span>"
+        ] },
+        { "h": "2 · Example: find k from two data points" },
+        "A population grows from 100 to 400 in 2 hours. Find the continuous growth rate <span class=\"tex\">k</span> and the population after 5 hours.",
+        { "steps": [
+          "Write <span class=\"tex\">P(t)=100e^{kt}</span>; the condition gives <span class=\"tex\">P(2)=400</span>.",
+          "<span class=\"tex\">100e^{2k}=400\\Rightarrow e^{2k}=4\\Rightarrow k=\\frac{\\ln 4}{2}=\\ln 2</span>.",
+          "Thus <span class=\"tex\">P(t)=100\\cdot2^{t}</span> and <span class=\"tex\">P(5)=100\\cdot2^{5}=3200</span>.",
+          "Restarting the clock at <span class=\"tex\">t=2</span> gives the same result: <span class=\"tex\">P(5)=400e^{3\\ln2}=3200</span>."
+        ] },
+        { "fig": "expcurve", "cap": "Solutions of y' = ky: positive k grows exponentially, negative k decays toward 0. Time is horizontal; amount is vertical." },
+        { "h": "3 · How this differs from logistic growth" },
+        { "ul": [
+          "Exponential: <span class=\"tex\">y'=ky</span> has a constant relative growth rate and is unbounded",
+          "Logistic: <span class=\"tex\">P'=kP(1-P/M)</span> includes crowding, so growth turns negative once <span class=\"tex\">P&gt;M</span>",
+          "For early times <span class=\"tex\">P\\ll M</span>, the two models nearly coincide — 'initially' questions often use the exponential approximation"
+        ] },
+        { "tip": "On the AP exam, 'doubling time' comes from <span class=\"tex\">e^{kT}=2</span>, not from doubling y and integrating again; half-life works the same way. Keep the sign of k consistent: use a minus sign for decay, or put <span class=\"tex\">|k|</span> in the denominator." }
+      ]
+    },
     "average-accum": {
       "tag": "Accumulation",
       "title": "Average Value and Accumulation Functions",
@@ -3617,6 +3647,9 @@ window.BC_NOTES_EN = {
     "正项：比值法 / 比较法 / 积分判别": "Positive terms: ratio test / comparison test / integral test",
     "交错：交错级数判别 + 误差界": "Alternating: alternating series test + error bound",
     "绝对值收敛 → 条件收敛": "Absolute convergence → conditional convergence",
+    "增长 k&gt;0": "Growth k&gt;0",
+    "衰减 k&lt;0": "Decay k&lt;0",
+    "初始值 y0": "Initial value y0",
     "验证解的闭环": "The verification loop",
     "① 求导 y'": "① Differentiate",
     "② 代入方程": "② Substitute",
