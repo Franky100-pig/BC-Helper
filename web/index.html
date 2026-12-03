@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BC Helper · 微积分 BC 分步计算器</title>
+<meta name="theme-color" content="#2f74b5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="BC Helper">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <script>
   (function () {
     var t = "auto";
@@ -65,6 +72,19 @@ main { flex:1; width:100%; max-width:1120px; margin:0 auto; padding:20px 24px 36
 .cache-status { font-size:12px; margin-top:6px; color:var(--muted); }
 .cache-status.ready { color:var(--ok); }
 .cache-status.warn { color:var(--accent2); }
+.about-hero { display:flex; align-items:center; gap:20px; padding:22px; margin-bottom:18px; }
+.about-hero img { width:92px; height:92px; flex:0 0 auto; border-radius:20px; }
+.about-hero h2 { margin:0 0 6px; font-size:22px; }
+.about-hero p { margin:0; color:var(--muted); font-size:14px; line-height:1.6; }
+.about-draft { display:inline-block; margin-top:10px; padding:3px 9px; border-radius:999px;
+  border:1px solid var(--accent2); color:var(--accent2); font-size:11px; letter-spacing:.3px; }
+.about-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; }
+.about-card { padding:18px 20px; }
+.about-card h3 { margin:0 0 8px; font-size:15px; }
+.about-card p { margin:0; color:var(--muted); font-size:13px; line-height:1.7; }
+.about-card a { color:var(--accent); text-decoration:none; }
+.about-card a:hover { text-decoration:underline; }
+.about-list { margin:0; padding-left:18px; color:var(--muted); font-size:13px; line-height:1.8; }
 .notes-layout { display:grid; grid-template-columns:minmax(190px,240px) minmax(0,1fr); gap:22px; align-items:start; }
 .notes-side { position:sticky; top:16px; }
 .notes-side h3 { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.6px; margin:0 0 10px; }
@@ -295,6 +315,7 @@ footer { border-top:1px solid var(--border); padding:14px 24px; font-size:12px; 
     <button class="view-tab active" type="button" data-view="study"><span data-i18n>分步计算</span><small>Step-by-step</small></button>
     <button class="view-tab" type="button" data-view="exam"><span data-i18n>考场模式</span><small data-i18n>991 计算器 + Desmos</small></button>
     <button class="view-tab" type="button" data-view="notes"><span data-i18n>小讲义</span><small>Notes</small></button>
+    <button class="view-tab" type="button" data-view="about"><span data-i18n>关于</span><small>About</small></button>
   </div>
 
   <div id="viewStudy">
@@ -513,6 +534,39 @@ footer { border-top:1px solid var(--border); padding:14px 24px; font-size:12px; 
         <div id="notesNav"></div>
       </aside>
       <article id="notesArticle" class="card note-article"></article>
+    </div>
+  </div>
+  <div id="viewAbout" hidden>
+    <div class="about-hero card">
+      <img src="icons/icon-192.png" alt="BC Helper" width="92" height="92">
+      <div>
+        <h2 data-i18n>About BC-Helper</h2>
+        <p data-i18n>一个把 AP Calculus BC 的按步推演装进浏览器的小工具。首次加载后可离线使用，也可以「添加到主屏幕」当本地 App 打开。</p>
+        <span class="about-draft" data-i18n>内容草稿 · 待打磨</span>
+      </div>
+    </div>
+    <div class="about-grid">
+      <section class="card about-card">
+        <h3 data-i18n>它能做什么</h3>
+        <ul class="about-list">
+          <li data-i18n>求导、积分、极限、级数：给出分步推导与常见坑。</li>
+          <li data-i18n>考场模式：991 风格计算器 + Desmos 图像。</li>
+          <li data-i18n>分单元小讲义：73 篇，中英双语，支持全文搜索。</li>
+        </ul>
+      </section>
+      <section class="card about-card">
+        <h3 data-i18n>怎么运作</h3>
+        <p data-i18n>表达式只在你的浏览器里由 SymPy 计算（Pyodide Web Worker），页面是静态站点，没有账号，也没有后端。引擎首次启动约 20 秒，之后缓存到本地。</p>
+      </section>
+      <section class="card about-card">
+        <h3 data-i18n>隐私与离线</h3>
+        <p data-i18n>输入的表达式不上传服务器。讲义、公式渲染与考场计算器在断网后仍可用；极限和级数需要首次在线加载引擎。</p>
+      </section>
+      <section class="card about-card">
+        <h3 data-i18n>链接</h3>
+        <p><a href="https://github.com/Franky100-pig/BC-Helper" target="_blank" rel="noopener">GitHub · BC-Helper</a><br>
+          <a href="https://github.com/Franky100-pig/LA-Helper" target="_blank" rel="noopener">GitHub · LA Helper</a></p>
+      </section>
     </div>
   </div>
 </main>

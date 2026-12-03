@@ -467,6 +467,7 @@ function switchView(view) {
   $("viewStudy").hidden = view !== "study";
   $("viewExam").hidden = view !== "exam";
   $("viewNotes").hidden = view !== "notes";
+  $("viewAbout").hidden = view !== "about";
   document.querySelectorAll(".view-tab").forEach((tab) => {
     tab.classList.toggle("active", tab.dataset.view === view);
   });
@@ -737,6 +738,7 @@ if (exam.result && exam.result !== "0") {
 // 带 #notes/<id> 直接打开，或上次停在讲义页时，恢复讲义视图。
 if (noteIdFromHash() || exam.view === "notes") switchView("notes");
 else if (exam.view === "exam") switchView("exam");
+else if (exam.view === "about") switchView("about");
 
 // 浏览器前进/后退时，若停留在讲义视图则跟着 hash 切篇。
 window.addEventListener("popstate", () => {

@@ -95,6 +95,16 @@ for (const mode of ["derivative", "integral", "limit", "series"]) {
   checks++;
 }
 
+// About 页：中英入口、视图与状态恢复都要存在。
+assert.ok(html.includes('data-view="about"') && html.includes('id="viewAbout"'), "缺少 About 页入口或视图");
+assert.ok(html.includes("data-i18n>内容草稿 · 待打磨"), "About 页缺少草稿标记");
+assert.equal(I.t("关于"), "About", "About 页签缺英文");
+assert.equal(I.t("隐私与离线"), "Privacy & offline", "About 正文缺英文");
+const appSrcForAbout = read("app.js");
+assert.ok(/\$\("viewAbout"\)\.hidden = view !== "about"/.test(appSrcForAbout), "About 视图未接入切换");
+assert.ok(/exam\.view === "about"/.test(appSrcForAbout), "About 视图无法刷新后恢复");
+checks += 6;
+
 // 讲义英文版：73 篇齐全、无中文残留，且公式仍可被 KaTeX 解析。
 const notesWindow = { BC_I18N: { getLang: () => "en" } };
 const katex = require(path.join(__dirname, "..", "web", "vendor", "katex", "katex.min.js"));

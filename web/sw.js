@@ -28,6 +28,12 @@ const SHELL = [
   "./notes.js",
   "./sw.js",
   "./core_bundle.js",
+  "./manifest.json",
+  "./icons/favicon-32.png",
+  "./icons/icon-192.png",
+  "./icons/icon-512.png",
+  "./icons/icon-maskable-512.png",
+  "./icons/apple-touch-icon.png",
   "./vendor/katex/katex.min.css",
   "./vendor/katex/katex.min.js",
 ];

@@ -11,7 +11,7 @@
 
 **在线预览：<https://franky100-pig.github.io/BC-Helper/>**
 
-## 三种视图
+## 四种视图
 
 - **分步计算 (Step-by-step)**：输入函数，输入框下实时显示标准数学排版预览（`d/dx`、`∫`、`lim`、`Σ`、上下限、次方、根号都按 KaTeX 排版），看带法则标签的逐步推导，适合平时学习
 - **考场模式 (Exam)**：左手一个 991 风格计算器，右手一张 Desmos 图
@@ -33,6 +33,7 @@
   | 5 · 导数分析应用 | 12 / 12 | 10 · 无穷级数 | 15 / 15 |
 
   已覆盖的重点包括：Unit 1–7 与 Unit 10 已全覆盖（本轮补齐 Unit 7 的 7.1 建模、7.2 验证解、7.8 指数模型，并给逻辑斯蒂方程补上 S 形曲线配图；此前已补齐 2.3 数值估计导数、3.6 高阶导数、4.6 线性近似、5.12 隐函数关系的行为）；导数定义与各类求导法则、相关变化率、中值定理 / 极值 / 凹凸与拐点、换元 / 分部 / 部分分式 / 广义积分 / 函数上下限（区分「前面有 d/dx 的 FTC 求导」与「直接算 ∫₂^{sin²x} 的值」）、黎曼和与累积函数、微分方程建模 / 验证 / 斜率场 / 欧拉法 / 指数与逻辑斯蒂模型、面积体积与平均值、参数 / 极坐标，以及级数的各类判别法、幂级数收敛区间与泰勒误差。Unit 8 剩 6 个、Unit 9 剩 4 个官方主题仍标「待补」。
+- **关于 (About)**：新增的独立页面，先放图标、功能概览、运作方式与隐私说明的骨架，文案标注「内容草稿 · 待打磨」，后续统一润色；中英双语都能切。
 
 ## 设计原则
 
@@ -41,7 +42,7 @@
 - **本地计算**：表达式不上传，SymPy 跑在浏览器里（Pyodide/WASM）；引擎按需编译——页面打开不占主线程跑数学内核，第一次点「计算」才在 Web Worker 里编译，这次计算会自动排队等它就绪并显示分阶段进度，讲义和考场模式全程秒开；引擎文件会在页面空闲时后台预下载，所以等点计算时多半已缓存好，首算通常 10 秒左右，文案按保守的「约 20 秒」显示；考场模式的数值引擎是纯 JS，零网络
 - **中文优先，英文无缝切换**：默认全中文；点 `EN` 或加 `?lang=en` 切成全英文。`core/i18n.py` 的法则名 / 说明 / 报错、`web/i18n.js` 的界面文案、`notes.en.js` 的讲义译文三处一起切；缺省 `lang=zh`，旧接口与测试行为不变
 - **使用人数（仅网页版页脚）**：页脚显示「N 人用 BC Helper 学微积分」（英文模式为 "N people learning calculus with BC Helper"），由免费第三方计数器（[Abacus](https://github.com/jasoncodes/abacus)）提供。打开网页只发一次匿名 +1（同一浏览器 localStorage 去重，之后只读），不含表达式、题目或任何个人信息，无 cookie；拿不到 localStorage 或接口失败时整行隐藏，绝不显示 0 或报错。桌面版无此计数
-- **装一次，离线可用**：Service Worker 会在页面空闲时把页面、KaTeX 和整个 Python 引擎（约 19 MB）后台写进浏览器缓存——不用等到点「计算」，看首页 / 讲义的几秒里就下好了。第一次打开后，同一个浏览器再打开是秒开，断网也能求导积分；状态栏会显示「✓ 引擎已装到浏览器 · N 个文件在本地」。
+- **装一次，离线可用**：Service Worker 会在页面空闲时把页面、KaTeX 和整个 Python 引擎（约 19 MB）后台写进浏览器缓存——不用等到点「计算」，看首页 / 讲义的几秒里就下好了。第一次打开后，同一个浏览器再打开是秒开，断网也能求导积分；状态栏会显示「✓ 引擎已装到浏览器 · N 个文件在本地」。站点带 `manifest.json` 与五瓣玫瑰线（`r = cos(5θ)`）生成的多尺寸图标，浏览器菜单里选「安装应用 / 添加到主屏幕」即可当本地 App 打开；图标源文件由 `tools/gen_icon.py` 生成。
 - **考场手感**：991 深色机身 + 液晶屏 + 独立 d/dx / ∫ 键，Desmos 画函数图像
 
 ## 运行
@@ -81,6 +82,6 @@ tests/   核心引擎单元测试
 
 ## 关于 Desmos 的 API key
 
-考场模式用的是自己的 Desmos API key（`web/desmos.js` 里的 `DESMOS_API_KEY`）。目前仍有 "Desmos Trial Key · Choose a plan for production use" 横幅——这是 Desmos 对非付费 key 的统一提示，功能不受影响。要彻底去掉，需要在 [Desmos API Keys](https://www.desmos.com/api/v1.10/docs/index.html#document-api-keys) 申请 production key 再替换该常量。Desmos 是第三方 CDN、跨域，无法被离线缓存；断网时会自动切到内置 canvas 绘图。
+考场模式用的是自己的 Desmos API key（`web/desmos.js` 里的 `DESMOS_API_KEY`）。目前仍有 "Desmos Trial Key · Choose a plan for production use" 横幅——这是 Desmos 对当前 key 类型的提示，功能不受影响。要彻底去掉，需换成 [Desmos API Keys](https://www.desmos.com/api/v1.10/docs/index.html#document-api-keys) 的 production key 并替换该常量。Desmos 是第三方 CDN、跨域，无法被离线缓存；断网时会自动切到内置 canvas 绘图。
 
 MIT License.

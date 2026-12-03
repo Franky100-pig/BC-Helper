@@ -46,7 +46,9 @@ def main():
     # 静态资源：页面源码 + core + vendor + KaTeX 下载脚本（KaTeX 版本在脚本里）。
     static_blob = (json.dumps(core, ensure_ascii=False) + "".join(pages.values()) +
                    (tools / "fetch_katex.py").read_text(encoding="utf-8") +
-                   digest_paths((web / "vendor").rglob("*") if (web / "vendor").exists() else []))
+                   (web / "manifest.json").read_text(encoding="utf-8") +
+                   digest_paths((web / "vendor").rglob("*") if (web / "vendor").exists() else []) +
+                   digest_paths((web / "icons").rglob("*") if (web / "icons").exists() else []))
     version = hashlib.sha1(static_blob.encode("utf-8")).hexdigest()[:8]
     # 引擎资源单独一个缓存名：改讲义不该让用户重新下载 19 MB 的 Pyodide。
     # Pyodide 版本与 wheel 哈希都写在 fetch_pyodide.py 里，内容变了才换缓存。
@@ -86,9 +88,13 @@ def main():
                  "desmos.js", "i18n.js", "notes.en.js", "notes.js"):
         (OUT / name).write_text(pages[name], encoding="utf-8")
     (OUT / "sw.js").write_text(sw, encoding="utf-8")
+    (OUT / "manifest.json").write_text((web / "manifest.json").read_text(encoding="utf-8"), encoding="utf-8")
     vendor = web / "vendor"
     if vendor.exists():
         shutil.copytree(vendor, OUT / "vendor", dirs_exist_ok=True)
+    icons = web / "icons"
+    if icons.exists():
+        shutil.copytree(icons, OUT / "icons", dirs_exist_ok=True)
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
     print("built ->", OUT)
     print("core modules:", ", ".join(core))

@@ -155,4 +155,30 @@ assert.ok(notesMathFn.indexOf("if (!window.katex)") < notesMathFn.indexOf("if (!
 assert.ok(/addEventListener\("load"/.test(appSrc), "缺少 KaTeX 加载完成后的兜底补渲染");
 passed += 3;
 
+// PWA 安装：manifest、花瓣图标、apple-touch-icon 与离线缓存都要齐。
+const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, "../web/manifest.json"), "utf8"));
+assert.equal(manifest.display, "standalone", "manifest 应支持独立窗口安装");
+assert.equal(manifest.start_url, "./", "manifest 缺少 start_url");
+const purposes = manifest.icons.map((icon) => icon.purpose);
+assert.ok(manifest.icons.some((icon) => icon.sizes === "192x192"), "缺少 192 图标");
+assert.ok(manifest.icons.some((icon) => icon.sizes === "512x512"), "缺少 512 图标");
+assert.ok(purposes.includes("maskable"), "缺少 maskable 图标");
+assert.ok(/rel="manifest" href="manifest\.json"/.test(htmlSrc), "页面未挂 manifest");
+assert.ok(/rel="apple-touch-icon"/.test(htmlSrc), "缺少 apple-touch-icon");
+assert.ok(/name="theme-color"/.test(htmlSrc), "缺少主题色");
+assert.ok(/\.\/manifest\.json/.test(swSrc) && /\.\/icons\/icon-192\.png/.test(swSrc), "SW 未预缓存 manifest 与图标");
+assert.ok(/\(web \/ "icons"\)\.rglob/.test(buildSrc) && /OUT \/ "icons"/.test(buildSrc),
+  "构建脚本未复制 / 哈希图标目录");
+for (const icon of ["icon-192.png", "icon-512.png", "icon-maskable-512.png",
+                    "apple-touch-icon.png", "favicon-32.png"]) {
+  assert.ok(fs.existsSync(path.join(__dirname, "../web/icons", icon)), "缺少图标文件：" + icon);
+  checksIcon(icon);
+}
+passed += 20;
+
+function checksIcon(name) {
+  const buf = fs.readFileSync(path.join(__dirname, "../web/icons", name));
+  assert.ok(buf.length > 200 && buf.subarray(1, 4).toString() === "PNG", "图标不是有效 PNG：" + name);
+}
+
 console.log("calc-engine: " + passed + " checks passed");
