@@ -1809,6 +1809,10 @@ window.BC_NOTES_EN = {
           ]
         },
         {
+          "fig": "logistic",
+          "cap": "Logistic growth: the S-shaped curve approaches the carrying capacity M and grows fastest at P = M/2 (the inflection point)."
+        },
+        {
           "tip": "Dividing by <span class=\"tex\">g(y)</span> during separation may lose the constant solution <span class=\"tex\">g(y)=0</span>, so remember to check it separately; the absolute value in <span class=\"tex\">\\int\\frac{dy}{y}=\\ln|y|</span> must not be dropped."
         }
       ]
@@ -3647,6 +3651,9 @@ window.BC_NOTES_EN = {
     "正项：比值法 / 比较法 / 积分判别": "Positive terms: ratio test / comparison test / integral test",
     "交错：交错级数判别 + 误差界": "Alternating: alternating series test + error bound",
     "绝对值收敛 → 条件收敛": "Absolute convergence → conditional convergence",
+    "逻辑斯蒂 S 形曲线": "Logistic S-shaped curve",
+    "容纳量 M": "Carrying capacity M",
+    "增长最快 P = M/2": "Fastest growth at P = M/2",
     "增长 k&gt;0": "Growth k&gt;0",
     "衰减 k&lt;0": "Decay k&lt;0",
     "初始值 y0": "Initial value y0",
