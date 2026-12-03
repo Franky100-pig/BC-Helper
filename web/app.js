@@ -539,6 +539,24 @@ function initEvents() {
   document.querySelectorAll(".mode-tab").forEach((tab) => {
     tab.addEventListener("click", () => setMode(tab.dataset.mode));
   });
+  const noteSearch = $("notesSearch");
+  if (noteSearch) {
+    noteSearch.addEventListener("input", () => {
+      noteQuery = noteSearch.value;
+      renderNotesNav(currentNote);
+    });
+    noteSearch.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") { noteSearch.value = ""; noteQuery = ""; renderNotesNav(currentNote); }
+    });
+  }
+  const searchClear = $("notesSearchClear");
+  if (searchClear) {
+    searchClear.addEventListener("click", () => {
+      noteQuery = "";
+      if (noteSearch) { noteSearch.value = ""; noteSearch.focus(); }
+      renderNotesNav(currentNote);
+    });
+  }
   ["expr", "order", "at", "kind", "method", "lower", "upper", "limitAt", "limitSide", "seriesStart", "showSteps"].forEach((id) => {
     $(id).addEventListener("change", () => {
       collectState();
@@ -559,6 +577,7 @@ function initEvents() {
  * 左侧分类目录 + 右侧正文，hash = #notes/<id> 可分享、可前进后退。 */
 const NOTES = window.BC_NOTES;
 let currentNote = null;
+let noteQuery = "";
 const collapsedCats = new Set();
 
 function noteIdFromHash() {
@@ -566,9 +585,46 @@ function noteIdFromHash() {
   return m ? m[1] : null;
 }
 
+function noteSnippet(text, query) {
+  const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+  const lower = text.toLowerCase();
+  let pos = -1;
+  let hit = "";
+  terms.forEach((t) => {
+    const i = lower.indexOf(t);
+    if (i >= 0 && (pos < 0 || i < pos)) { pos = i; hit = t; }
+  });
+  if (pos < 0) return escapeHtml(text.slice(0, 96)) + (text.length > 96 ? "…" : "");
+  const start = Math.max(0, pos - 34);
+  const end = Math.min(text.length, pos + hit.length + 62);
+  return (start > 0 ? "…" : "") + escapeHtml(text.slice(start, pos)) +
+    "<mark>" + escapeHtml(text.slice(pos, pos + hit.length)) + "</mark>" +
+    escapeHtml(text.slice(pos + hit.length, end)) + (end < text.length ? "…" : "");
+}
+
 function renderNotesNav(activeId) {
   const nav = $("notesNav");
   if (!nav || !NOTES) return;
+  const clear = $("notesSearchClear");
+  const info = $("notesSearchInfo");
+  const query = noteQuery.trim();
+  if (clear) clear.hidden = !query;
+  if (query) {
+    const hits = NOTES.search(query);
+    if (info) info.textContent = uiT("找到 ") + hits.length + uiT(" 篇讲义 · 匹配标题与正文");
+    nav.innerHTML = hits.length
+      ? hits.map((a) =>
+          `<button type="button" class="note-nav${a.id === activeId ? " active" : ""}" data-note="${a.id}">` +
+          `${escapeHtml(a.title)}<small>${escapeHtml(a.tag)}</small>` +
+          `<span class="note-hit-snippet">${noteSnippet(NOTES.searchText(a), query)}</span></button>`
+        ).join("")
+      : `<p class="notes-empty">${escapeHtml(uiT("没有匹配的讲义，换个关键词试试。"))}</p>`;
+    nav.querySelectorAll(".note-nav").forEach((btn) => {
+      btn.addEventListener("click", () => openNote(btn.dataset.note));
+    });
+    return;
+  }
+  if (info) info.textContent = "";
   nav.innerHTML = NOTES.byCat().map((cat) => {
     const collapsed = collapsedCats.has(cat.id);
     const items = cat.items.map((a) =>

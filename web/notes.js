@@ -2560,6 +2560,75 @@ window.BC_NOTES = (function () {
       items + '</div>';
   }
 
+  /* 全文搜索：把正文块（含公式、提示、图示文字）拍平成可检索文本。
+   * 走 enArticle()/enCategory()，所以中文搜中文、英文搜英文，术语不会被漏掉。 */
+  function plainText(value) {
+    return String(value == null ? "" : value)
+      .replace(/<[^>]*>/g, " ")
+      .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&")
+      .replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+      .replace(/\s+/g, " ").trim();
+  }
+
+  function figureSearchText(svg) {
+    var text = String(svg || "");
+    if (enMode()) {
+      // 与 blocksHtml 同一套翻译：先换 <text>，再兜底替换 SVG 里裸写的中文。
+      text = text.replace(/<text[^>]*>([\s\S]*?)<\/text>/g, function (all, inner) {
+        return all.replace(inner, enText(inner.trim()));
+      });
+      if (BC_NOTES_EN.figText) {
+        Object.keys(BC_NOTES_EN.figText).forEach(function (zh) {
+          if (text.indexOf(zh) !== -1) text = text.split(zh).join(enText(zh));
+        });
+      }
+    }
+    return plainText(text);
+  }
+
+  function blockSearchText(b) {
+    if (typeof b === "string") return plainText(b);
+    if (!b) return "";
+    var parts = [];
+    ["h", "tex", "tip", "cap"].forEach(function (key) {
+      if (b[key]) parts.push(plainText(b[key]));
+    });
+    if (b.ul) parts.push(b.ul.map(plainText).join(" "));
+    if (b.steps) parts.push(b.steps.map(plainText).join(" "));
+    if (b.roadmap) {
+      var cat = categoryById(b.roadmap);
+      if (cat) {
+        parts.push(plainText(cat.label));
+        cat.topics.forEach(function (tp) { parts.push(plainText(tp.n + " " + tp.t)); });
+      }
+    }
+    if (b.fig && figures[b.fig]) parts.push(figureSearchText(figures[b.fig]));
+    return parts.join(" ");
+  }
+
+  function searchText(a) {
+    if (!a) return "";
+    var translated = enArticle(a);
+    var cat = categoryById(translated.cat);
+    var parts = [translated.title, translated.tag, translated.lead];
+    if (cat) {
+      parts.push(plainText(cat.label));
+      cat.topics.forEach(function (tp) { parts.push(plainText(tp.n + " " + tp.t)); });
+    }
+    (translated.topics || []).forEach(function (tp) { parts.push(tp); });
+    translated.blocks.forEach(function (b) { parts.push(blockSearchText(b)); });
+    return plainText(parts.join(" "));
+  }
+
+  function search(query) {
+    var terms = String(query == null ? "" : query).toLowerCase().split(/\s+/).filter(Boolean);
+    if (!terms.length) return [];
+    return articles.filter(function (a) {
+      var text = searchText(a).toLowerCase();
+      return terms.every(function (term) { return text.indexOf(term) !== -1; });
+    }).map(function (a) { return enArticle(a); });
+  }
+
   function blocksHtml(blocks) {
     if (!blocks || !blocks.length) return "";
     return blocks.map(function (b) {
@@ -2602,6 +2671,8 @@ window.BC_NOTES = (function () {
     articles: articles,
     byCat: byCat,
     find: find,
+    search: search,
+    searchText: searchText,
     blocksHtml: blocksHtml,
     figures: figures,
   };

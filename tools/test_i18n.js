@@ -132,4 +132,14 @@ assert.ok(u1.includes("Official topic progress"), "英文进度头缺失");
 assert.ok(u1.includes("Covered · Read →"), "英文跳转按钮缺失");
 checks += 3;
 
+// 英文模式全文搜索：术语要用英文正文匹配，且不返回中文索引残留。
+assert.ok(notes.search("comparison test").some((a) => a.id === "improper"),
+  "英文全文搜索未命中正文提示");
+assert.ok(notes.search("chain rule").some((a) => a.id === "chain-layers"),
+  "英文全文搜索未命中标题/正文");
+for (const a of notes.search("Euler")) {
+  assert.ok(!CJK.test(notes.searchText(a)), "英文搜索索引残留中文：" + a.id);
+}
+checks += 3;
+
 console.log("i18n:", checks, "checks passed,", formulas, "English formulas OK");

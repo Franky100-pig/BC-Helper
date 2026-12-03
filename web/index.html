@@ -68,6 +68,25 @@ main { flex:1; width:100%; max-width:1120px; margin:0 auto; padding:20px 24px 36
 .notes-layout { display:grid; grid-template-columns:minmax(190px,240px) minmax(0,1fr); gap:22px; align-items:start; }
 .notes-side { position:sticky; top:16px; }
 .notes-side h3 { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.6px; margin:0 0 10px; }
+.notes-search { position:relative; margin-bottom:8px; }
+.notes-search input {
+  width:100%; box-sizing:border-box; background:var(--inset); color:var(--text);
+  border:1px solid var(--border); border-radius:8px; padding:8px 30px 8px 10px;
+  font-size:13px; outline:none;
+}
+.notes-search input:focus { border-color:var(--accent); }
+.notes-search input::placeholder { color:var(--muted); }
+.notes-search button {
+  position:absolute; right:5px; top:50%; transform:translateY(-50%);
+  width:24px; height:24px; border:none; border-radius:6px; background:transparent;
+  color:var(--muted); font-size:17px; line-height:1; cursor:pointer;
+}
+.notes-search button:hover { color:var(--text); background:var(--panel2); }
+.notes-search-info { font-size:11.5px; color:var(--muted); margin:0 0 8px 2px; }
+.note-nav mark { background:var(--accent2); color:var(--on-accent); border-radius:2px; padding:0 1px; }
+.note-nav small { display:block; float:none; margin-top:2px; }
+.note-hit-snippet { display:block; font-size:11px; opacity:.72; line-height:1.45; margin-top:3px; white-space:normal; }
+.notes-empty { font-size:12px; color:var(--muted); line-height:1.6; }
 .note-cat { margin-bottom:16px; }
 .note-cat-label {
   display:flex; align-items:center; gap:6px; width:100%; text-align:left;
@@ -485,6 +504,12 @@ footer { border-top:1px solid var(--border); padding:14px 24px; font-size:12px; 
     <div class="notes-layout">
       <aside class="notes-side">
         <h3 data-i18n>目录 · Contents</h3>
+        <div class="notes-search">
+          <input id="notesSearch" type="search" autocomplete="off" spellcheck="false"
+                 data-i18n-placeholder="搜索讲义标题、正文、公式、提示…" data-i18n-title="搜索讲义（标题 / 正文 / 公式 / 提示）" title="搜索讲义（标题 / 正文 / 公式 / 提示）">
+          <button id="notesSearchClear" type="button" data-i18n-title="清空搜索" title="清空搜索" hidden>×</button>
+        </div>
+        <div id="notesSearchInfo" class="notes-search-info" hidden></div>
         <div id="notesNav"></div>
       </aside>
       <article id="notesArticle" class="card note-article"></article>

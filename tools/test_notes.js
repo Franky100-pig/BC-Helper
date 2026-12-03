@@ -11,6 +11,14 @@ const katex = require(path.join(__dirname, "..", "web", "vendor", "katex", "kate
 const articles = notes.articles;
 assert.ok(articles.length >= 15, "讲义篇数不足");
 
+// 全文搜索：正文 / 提示 / 图示文字也算命中，且多关键词取交集。
+assert.equal(typeof notes.search, "function", "讲义未暴露全文搜索接口");
+assert.ok(notes.search("比较判别法").some((a) => a.id === "improper"),
+  "搜索未覆盖正文提示（广义积分的比较判别法）");
+assert.ok(notes.search("欧拉法").some((a) => a.id === "slope-euler"), "搜索未命中正文关键词");
+assert.ok(notes.search("洛必达 未定式").some((a) => a.id === "lhopital"), "多关键词搜索失败");
+assert.equal(notes.search("").length, 0, "空搜索不应返回全部文章");
+
 const ids = articles.map((a) => a.id);
 assert.equal(new Set(ids).size, ids.length, "讲义 id 重复");
 const catIds = new Set(notes.categories.map((c) => c.id));
