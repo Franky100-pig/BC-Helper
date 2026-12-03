@@ -1842,6 +1842,36 @@ window.BC_NOTES_EN = {
         { "tip": "AP FRQs often ask only for 'write a differential equation' — no solving needed. Name each symbol and check the sign of k; writing +k for decay is a common lost point." }
       ]
     },
+    "verify-solution": {
+      "tag": "Verification",
+      "title": "Verifying Solutions of Differential Equations",
+      "lead": "You do not need to solve a differential equation to verify a proposed solution: differentiate the candidate, substitute it and its derivative back into the equation, then check the initial condition and domain.",
+      "blocks": [
+        { "h": "1 · Three verification steps" },
+        { "steps": [
+          "Differentiate the candidate <span class=\"tex\">y=\\phi(t)</span> to get <span class=\"tex\">y'=\\phi'(t)</span>.",
+          "Substitute both <span class=\"tex\">\\phi(t)</span> and <span class=\"tex\">\\phi'(t)</span> into <span class=\"tex\">y'=f(t,y)</span> and simplify to an identity.",
+          "If an initial value is given, also check <span class=\"tex\">\\phi(t_0)=y_0</span>; state the interval of definition when needed."
+        ] },
+        { "h": "2 · Example with an initial condition" },
+        "Verify that <span class=\"tex\">P(t)=20-15e^{-0.3t}</span> solves <span class=\"tex\">P'=0.3(20-P),\\ P(0)=5</span>.",
+        { "steps": [
+          "Differentiate: <span class=\"tex\">P'(t)=4.5e^{-0.3t}</span> (the chain rule contributes the factor <span class=\"tex\">-0.3</span>).",
+          "Right-hand side: <span class=\"tex\">0.3(20-P)=0.3\\bigl(15e^{-0.3t}\\bigr)=4.5e^{-0.3t}</span>, which matches the left-hand side.",
+          "Initial value: <span class=\"tex\">P(0)=20-15=5</span>, so it passes.",
+          "Conclusion: the candidate satisfies both the equation and the initial condition, so it solves the initial value problem."
+        ] },
+        { "fig": "verifypath", "cap": "The verification loop: differentiate → substitute → simplify → check the initial value. No general solution is needed." },
+        { "h": "3 · Common traps" },
+        { "ul": [
+          "Checking only the initial value: passing it does not mean the function satisfies the differential equation",
+          "Forgetting the chain rule: differentiating <span class=\"tex\">e^{-kt}</span> brings out a factor <span class=\"tex\">-k</span>",
+          "Constant solutions count too: <span class=\"tex\">y=M</span> makes both sides of the logistic equation zero, so it is an equilibrium solution",
+          "Domain matters: a candidate containing <span class=\"tex\">\\ln(t-1)</span> is a solution only for <span class=\"tex\">t&gt;1</span>"
+        ] },
+        { "tip": "Multiple-choice questions often give four candidates — use the initial value to eliminate some, then test the equation. On an FRQ, show the full substitution for 'show that y is a solution'; 'obviously' earns no credit." }
+      ]
+    },
     "average-accum": {
       "tag": "Accumulation",
       "title": "Average Value and Accumulation Functions",
@@ -3587,6 +3617,12 @@ window.BC_NOTES_EN = {
     "正项：比值法 / 比较法 / 积分判别": "Positive terms: ratio test / comparison test / integral test",
     "交错：交错级数判别 + 误差界": "Alternating: alternating series test + error bound",
     "绝对值收敛 → 条件收敛": "Absolute convergence → conditional convergence",
+    "验证解的闭环": "The verification loop",
+    "① 求导 y'": "① Differentiate",
+    "② 代入方程": "② Substitute",
+    "③ 化简相等": "③ Simplify",
+    "④ 检查初值": "④ Check the initial value",
+    "两边相等 + 初值通过 = 该初值问题的解": "Equal sides + correct initial value = solution of the initial value problem",
     "建模闭环": "The modeling cycle",
     "情境文字": "Words in context",
     "变量与单位": "Variables and units",
