@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="web/icons/icon-192.png" alt="BC Helper · 五瓣玫瑰线图标" width="112">
+</p>
+
 # BC Helper
 
 仿照 [LA Helper](https://github.com/Franky100-pig/LA-Helper) 做的微积分 BC 学习计算器。**中文优先，可一键切英文**：右上角 `EN / 中文` 按钮或 `?lang=en` 切换（记在 localStorage），界面、报错、引擎讲解与全部 73 篇讲义同步换语言；关键概念始终保留英文原名。四种分步计算：
