@@ -5,7 +5,10 @@
  *  - 其余同源 GET cache-first：第一次下载即缓存，之后秒开、可离线
  *  - 跨域（Desmos CDN）完全不碰，避免 opaque 响应污染缓存
  */
+// 两个缓存名由 build_preview.py 按内容哈希注入：改页面/讲义只换静态缓存，
+// 改 Pyodide 才换引擎缓存，避免每次部署都让用户重下 19 MB。
 const CACHE = "bc-static-v5";
+const ENGINE_CACHE = "bc-engine-v1";
 
 // build_preview.py 会把带 ?v=hash 的真实资源 URL 注入这里。
 // 关键点：页面缓存的是 build 后的 index.html，它引用的是带版本号脚本；
@@ -53,12 +56,14 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil((async () => {
     const names = await caches.keys();
-    await Promise.all(names.filter((n) => n.indexOf("bc-") === 0 && n !== CACHE).map((n) => caches.delete(n)));
+    const keep = [CACHE, ENGINE_CACHE];
+    await Promise.all(names.filter((n) => n.indexOf("bc-") === 0 && keep.indexOf(n) === -1)
+      .map((n) => caches.delete(n)));
     await self.clients.claim();
     // 延迟预热引擎大文件：等首屏脚本加载完成，不与引擎启动抢带宽。
     // 这样第一次打开后，引擎就完整躺在 Cache Storage 里，之后断网也能算。
     setTimeout(() => {
-      caches.open(CACHE).then((cache) => prime(cache, ENGINE)).catch(() => {});
+      caches.open(ENGINE_CACHE).then((cache) => prime(cache, ENGINE)).catch(() => {});
     }, 6000);
   })());
 });
@@ -74,10 +79,20 @@ async function networkFirst(req) {
   }
 }
 
+function isEngineUrl(url) {
+  return url.pathname.indexOf("/pyodide/") !== -1;
+}
+
 async function cacheFirst(req) {
-  const cache = await caches.open(CACHE);
+  const url = new URL(req.url);
+  const target = isEngineUrl(url) ? ENGINE_CACHE : CACHE;
+  const cache = await caches.open(target);
   const hit = await cache.match(req);
   if (hit) return hit;
+  // 双缓存名首次上线时，老用户的引擎还在旧缓存里；跨缓存找一次即可平滑过渡。
+  const other = await caches.open(target === CACHE ? ENGINE_CACHE : CACHE);
+  const legacy = await other.match(req);
+  if (legacy) return legacy;
   const res = await fetch(req);
   if (res && res.ok) cache.put(req, res.clone());
   return res;
@@ -108,16 +123,18 @@ self.addEventListener("message", (event) => {
   if (event.data.type === "BC_CACHE_PRIME") {
     // 引擎已在页面跑起来，此刻再补缓存，不与首次下载抢带宽。
     (async () => {
-      const cache = await caches.open(CACHE);
+      const cache = await caches.open(ENGINE_CACHE);
       await prime(cache, ENGINE);
     })().catch(() => {});
     return;
   }
   if (event.data.type !== "BC_CACHE_STATUS") return;
   (async () => {
-    const cache = await caches.open(CACHE);
-    const keys = await cache.keys();
-    const urls = keys.map((k) => k.url);
+    const [shellCache, engineCache] = await Promise.all([
+      caches.open(CACHE), caches.open(ENGINE_CACHE),
+    ]);
+    const [shellKeys, engineKeys] = await Promise.all([shellCache.keys(), engineCache.keys()]);
+    const urls = shellKeys.concat(engineKeys).map((k) => k.url);
     const has = (needle) => urls.some((u) => u.indexOf(needle) !== -1);
     const result = {
       shell: has("index.html") && has("app.js"),

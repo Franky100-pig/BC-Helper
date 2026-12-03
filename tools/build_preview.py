@@ -23,6 +23,17 @@ def bundle_core():
     return files
 
 
+def digest_paths(paths):
+    """按路径顺序汇总文件内容哈希；二进制 vendor 也要参与缓存失效判断。"""
+    digest = hashlib.sha1()
+    for path in sorted(paths):
+        if not path.is_file():
+            continue
+        digest.update(str(path.relative_to(ROOT)).encode("utf-8"))
+        digest.update(path.read_bytes())
+    return digest.hexdigest()[:8]
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     core = bundle_core()
@@ -31,8 +42,16 @@ def main():
              for name in ("index.html", "app.js", "bridge.js", "engine-worker.js",
                           "calc-engine.js", "desmos.js", "i18n.js", "notes.en.js",
                           "notes.js", "sw.js")}
-    blob = json.dumps(core, ensure_ascii=False) + "".join(pages.values())
-    version = hashlib.sha1(blob.encode("utf-8")).hexdigest()[:8]
+    tools = ROOT / "tools"
+    # 静态资源：页面源码 + core + vendor + KaTeX 下载脚本（KaTeX 版本在脚本里）。
+    static_blob = (json.dumps(core, ensure_ascii=False) + "".join(pages.values()) +
+                   (tools / "fetch_katex.py").read_text(encoding="utf-8") +
+                   digest_paths((web / "vendor").rglob("*") if (web / "vendor").exists() else []))
+    version = hashlib.sha1(static_blob.encode("utf-8")).hexdigest()[:8]
+    # 引擎资源单独一个缓存名：改讲义不该让用户重新下载 19 MB 的 Pyodide。
+    # Pyodide 版本与 wheel 哈希都写在 fetch_pyodide.py 里，内容变了才换缓存。
+    engine_version = (tools / "fetch_pyodide.py").read_text(encoding="utf-8")
+    engine_version = hashlib.sha1(engine_version.encode("utf-8")).hexdigest()[:8]
     query = "?v=" + version
 
     (OUT / "core_bundle.js").write_text(
@@ -56,6 +75,13 @@ def main():
         "/*__BC_VERSIONED__*/[]/*__BC_VERSIONED_END__*/",
         "/*__BC_VERSIONED__*/" + json.dumps(versioned) + "/*__BC_VERSIONED_END__*/",
     )
+    # 缓存名随内容走：改页面/KaTeX 换静态缓存名，改 Pyodide 换引擎缓存名；
+    # activate 会删掉其他 bc- 缓存，旧版本条目不再无限累积。
+    sw = sw.replace('const CACHE = "bc-static-v5";',
+                    'const CACHE = "bc-static-%s";' % version)
+    sw = sw.replace('const ENGINE_CACHE = "bc-engine-v1";',
+                    'const ENGINE_CACHE = "bc-engine-%s";' % engine_version)
+    assert version in sw and engine_version in sw, "缓存名未注入 SW"
     for name in ("app.js", "bridge.js", "engine-worker.js", "calc-engine.js",
                  "desmos.js", "i18n.js", "notes.en.js", "notes.js"):
         (OUT / name).write_text(pages[name], encoding="utf-8")

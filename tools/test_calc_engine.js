@@ -137,7 +137,13 @@ assert.ok(/let computing = false;/.test(appSrc) && /if \(computing\) return;/.te
 assert.ok(!/\nfunction graphStatus\s*\(/.test(desmosSrc), "desmos.js 不应重复定义 graphStatus");
 assert.ok(/refreshStatus: refreshGraphStatus/.test(desmosSrc), "desmos.js 未暴露状态栏刷新");
 assert.ok(/cache\.keys\(\)/.test(swSrc) && /missing/.test(swSrc), "SW 预热未跳过已缓存文件");
-passed += 4;
+const buildSrc = fs.readFileSync(path.join(__dirname, "../tools/build_preview.py"), "utf8");
+assert.ok(/const ENGINE_CACHE = "bc-engine-v1";/.test(swSrc), "SW 缺少独立的引擎缓存");
+assert.ok(/bc-static-v5/.test(buildSrc) && /bc-engine-v1/.test(buildSrc),
+  "构建脚本未按内容注入两个缓存名");
+assert.ok(/digest_paths/.test(buildSrc) && /fetch_pyodide\.py/.test(buildSrc),
+  "构建哈希未覆盖 vendor 与 Pyodide 版本");
+passed += 7;
 
 // KaTeX 补渲染：未在 katex 就绪前不能因为「讲义区为空」提前停掉重试定时器。
 const notesMathFn = (appSrc.match(/function renderNotesMath\(\)[\s\S]*?\n}/) || [""])[0];
