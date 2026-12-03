@@ -86,8 +86,9 @@ assert.equal(roadmapDone("u5"), 12, "Unit 5 应已全覆盖");
 assert.equal(roadmapDone("u4"), 7, "Unit 4 应已全覆盖");
 assert.equal(roadmapDone("u3"), 6, "Unit 3 应已全覆盖");
 assert.equal(roadmapDone("u2"), 10, "Unit 2 应已全覆盖");
-assert.equal(roadmapDone("u7"), 6, "Unit 7 覆盖数量不符");
-assert.ok(articles.length >= 70, "讲义篇数不足");
+assert.equal(roadmapDone("u7"), 7, "Unit 7 覆盖数量不符");
+assert.ok(notes.blocksHtml(notes.find("u7-overview").blocks).includes('data-jump="diffeq-model"'), "总览缺少跳转到建模讲义的按钮");
+assert.ok(articles.length >= 71, "讲义篇数不足");
 
 formulas.forEach((tex) => {
   assert.doesNotThrow(

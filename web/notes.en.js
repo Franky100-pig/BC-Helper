@@ -1813,6 +1813,35 @@ window.BC_NOTES_EN = {
         }
       ]
     },
+    "diffeq-model": {
+      "tag": "Modeling",
+      "title": "Modeling with Differential Equations",
+      "lead": "The hard part is not solving the equation — it is translating a sentence into y' = f(t,y): choose variables and units, write the rate as a derivative, then attach an initial condition.",
+      "blocks": [
+        { "h": "1 · Four modeling steps" },
+        "Choose the <b>independent variable</b> (usually time <span class=\"tex\">t</span>) and the <b>dependent variable</b> (amount <span class=\"tex\">y</span>). Translate 'amount changed per unit time' into <span class=\"tex\">\\frac{dy}{dt}</span>; use proportionality, inflow/outflow, or conservation to fill in the right-hand side; finally record the starting value as <span class=\"tex\">y(0)=y_0</span>.",
+        { "ul": [
+          "'proportional to the amount' → <span class=\"tex\">y'=ky</span>; <span class=\"tex\">k&gt;0</span> grows, <span class=\"tex\">k&lt;0</span> decays",
+          "'inflow rate minus outflow rate' → <span class=\"tex\">\\frac{dQ}{dt}=\\text{rate}_{in}-\\text{rate}_{out}</span>; both sides have units of amount / time",
+          "'approaches a ceiling <span class=\"tex\">M</span>' → multiply the growth rate by <span class=\"tex\">1-\\frac{y}{M}</span> for a logistic model",
+          "'cooling rate proportional to temperature difference' → <span class=\"tex\">\\frac{dT}{dt}=-k(T-T_s)</span> (Newton's Law of Cooling)"
+        ] },
+        { "h": "2 · From words to an equation: example" },
+        { "steps": [
+          "Coffee at <span class=\"tex\">90^\\circ\\mathrm{C}</span> sits in a <span class=\"tex\">20^\\circ\\mathrm{C}</span> room. Let <span class=\"tex\">T(t)</span> be the temperature after t minutes: <span class=\"tex\">T'=-k(T-20),\\ k&gt;0</span>.",
+          "The initial value is <span class=\"tex\">T(0)=90</span>; then <span class=\"tex\">T'(0)=-70k&lt;0</span>, matching 'cooling'.",
+          "If it loses 2% of the temperature difference per minute, take <span class=\"tex\">k=0.02</span>; if only proportionality is stated, leave <span class=\"tex\">k</span> undetermined."
+        ] },
+        { "fig": "modelcycle", "cap": "The modeling cycle: words → variables and units → equation y' = f(t,y) → initial condition, solution, and interpretation." },
+        { "h": "3 · Sanity checks" },
+        { "ul": [
+          "Check signs: increasing <span class=\"tex\">y</span> should give <span class=\"tex\">y'&gt;0</span>; near a ceiling the rate should approach 0",
+          "Check units: both sides must be dependent-variable units divided by independent-variable units",
+          "Check long-run behavior: as <span class=\"tex\">t\\to\\infty</span> the solution should approach equilibrium or grow/decay as the context suggests"
+        ] },
+        { "tip": "AP FRQs often ask only for 'write a differential equation' — no solving needed. Name each symbol and check the sign of k; writing +k for decay is a common lost point." }
+      ]
+    },
     "average-accum": {
       "tag": "Accumulation",
       "title": "Average Value and Accumulation Functions",
@@ -3558,6 +3587,11 @@ window.BC_NOTES_EN = {
     "正项：比值法 / 比较法 / 积分判别": "Positive terms: ratio test / comparison test / integral test",
     "交错：交错级数判别 + 误差界": "Alternating: alternating series test + error bound",
     "绝对值收敛 → 条件收敛": "Absolute convergence → conditional convergence",
+    "建模闭环": "The modeling cycle",
+    "情境文字": "Words in context",
+    "变量与单位": "Variables and units",
+    "方程 y' = f(t,y)": "Equation y' = f(t,y)",
+    "初值 + 解并回代": "Initial value + solve and interpret",
     "斜率场 dy/dx = x − y，折线为欧拉法（h=0.5），曲线为真解": "Slope field dy/dx = x − y; polygonal line = Euler's method (h=0.5); curve = exact solution",
     "v &lt; 0 时位置在减小（向左运动）": "When v &lt; 0, position decreases (moving left)",
     "0/0 点": "0/0 point",
