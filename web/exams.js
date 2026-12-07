@@ -186,6 +186,103 @@
           }
         ],
         takeaway: T("参数题的四个高频动作：速度取模、路程积速率、坐标用 FTC 反推、方向看对应分量符号。", "Four recurring moves: speed as magnitude, distance as integral of speed, coordinates via FTC, direction from the relevant component's sign.")
+      },
+
+      {
+        n: 3,
+        section: T("Part B · 不可用计算器", "Part B · no calculator"),
+        points: 9,
+        topics: T("斜率场 · 临界点分类 · 分离变量", "Slope fields · classifying critical points · separation of variables"),
+        prompt: T(
+          "海水深度 $H(t)$（英尺，$t$ 为午后小时数）满足 $\\frac{dH}{dt}=\\frac12(H-1)\\cos\\frac t2$，且 $H(0)=4$；$0<t<5$ 时 $H(t)>1$。",
+          "Seawater depth $H(t)$ (feet, $t$ hours after noon) satisfies $\\frac{dH}{dt}=\\frac12(H-1)\\cos\\frac t2$, with $H(0)=4$; for $0<t<5$, $H(t)>1$."
+        ),
+        parts: [
+          {
+            label: "(a)", points: 1,
+            task: T("在给定斜率场上画出过 $(0,4)$ 的解曲线。", "Sketch the solution curve through $(0,4)$ on the given slope field."),
+            approach: [
+              T("从 $(0,4)$ 出发，沿着小线段的方向平滑连线，不要画成折线。", "Start at $(0,4)$ and connect direction segments smoothly; do not draw a polyline."),
+              T("预判形状：$t<\\pi$ 时 $H'>0$，$t>\\pi$ 时 $H'<0$，所以曲线先升后降且始终在 $H=1$ 上方。", "Expect a rise then a fall: $H'>0$ for $t<\\pi$, $H'<0$ for $t>\\pi$, staying above $H=1$.")
+            ],
+            work: T("$H(t)$ 从 $4$ 上升到 $t=\\pi$ 处的极大值，再下降，渐近贴近 $H=1$。", "$H(t)$ rises from 4 to a maximum at $t=\\pi$, then decreases while staying above $H=1$."),
+            pitfalls: [T("画成折线；穿过 $H=1$；极值点不在 $t=\\pi$。", "Drawing a polyline; crossing $H=1$; placing the peak away from $t=\\pi$.")],
+            scoring: [T("曲线经过 $(0,4)$ 且符合斜率场即 1 分。", "One point for a smooth curve through $(0,4)$ consistent with the field.")]
+          },
+          {
+            label: "(b)", points: 3,
+            task: T("求 $0<t<5$ 时 $H$ 的临界点，并判断是相对极大、极小都不是。", "Find the critical point for $0<t<5$ and classify it."),
+            approach: [
+              T("因为 $H>1$，所以 $\\frac12(H-1)\\neq0$；$H'=0$ 只能来自 $\\cos\\frac t2=0$。", "Since $H>1$, the factor $\\frac12(H-1)$ is nonzero; $H'=0$ requires $\\cos\\frac t2=0$."),
+              T("在 $0<t<5$ 解得 $t=\\pi$。", "On $0<t<5$ this gives $t=\\pi$."),
+              T("看符号：$0<t<\\pi$ 时 $\\cos\\frac t2>0$，$\\pi<t<5$ 时 $\\cos\\frac t2<0$，故先增后减。", "Signs: $\\cos\\frac t2>0$ on $(0,\\pi)$ and $<0$ on $(\\pi,5)$, so $H$ increases then decreases.")
+            ],
+            work: T("$H'(t)=0\\iff\\cos\\frac t2=0\\iff t=\\pi$; $H'>0$ on $(0,\\pi)$, $H'<0$ on $(\\pi,5)$ $\\Rightarrow$ relative maximum.", "$H'(t)=0\\iff\\cos\\frac t2=0\\iff t=\\pi$; $H'>0$ on $(0,\\pi)$, $H'<0$ on $(\\pi,5)$ $\\Rightarrow$ relative maximum."),
+            pitfalls: [T("只写 $t=\\pi$ 不写符号变化；把 $H=1$ 当作临界条件。", "Stating $t=\\pi$ without sign evidence; using $H=1$ as the critical condition.")],
+            scoring: [T("考虑 $H'$ 符号 1 分；指出 $t=\\pi$ 1 分；符号变化 + 极大结论 1 分。", "Considers sign of $H'$: 1; identifies $t=\\pi$: 1; sign change with maximum: 1.")]
+          },
+          {
+            label: "(c)", points: 5,
+            task: T("用分离变量求满足 $H(0)=4$ 的特解。", "Use separation of variables to find the particular solution with $H(0)=4$."),
+            approach: [
+              T("分离：$\\frac{2}{H-1}\\,dH=\\cos\\frac t2\\,dt$，两边同时积分。", "Separate: $\\frac{2}{H-1}\\,dH=\\cos\\frac t2\\,dt$, then integrate both sides."),
+              T("左边 $2\\ln|H-1|$，右边 $2\\sin\\frac t2+C$；别漏掉右边的系数 2。", "Left side $2\\ln|H-1|$, right side $2\\sin\\frac t2+C$; do not lose the factor 2."),
+              T("因为 $H>1$，去绝对值；代 $H(0)=4$ 得 $\\ln3$ 的常数，再解出 $H$。", "Since $H>1$, drop the absolute value; $H(0)=4$ gives the $\\ln3$ constant, then solve for $H$.")
+            ],
+            work: T("$2\\ln|H-1|=2\\sin\\frac t2+C\\Rightarrow\\ln(H-1)=\\sin\\frac t2+\\ln3\\Rightarrow H(t)=1+3e^{\\sin(t/2)}$", "$2\\ln|H-1|=2\\sin\\frac t2+C\\Rightarrow\\ln(H-1)=\\sin\\frac t2+\\ln3\\Rightarrow H(t)=1+3e^{\\sin(t/2)}$"),
+            pitfalls: [T("漏掉分离时的 2；保留 $|H-1|$ 后不做 $H>1$ 的讨论；忘写 $+1$。", "Dropping the factor 2; keeping $|H-1|$ without using $H>1$; forgetting the $+1$.")],
+            scoring: [T("分离变量 1；左边原函数 1；右边原函数 1；常数与初值 1；解出 $H$ 1。", "Separation: 1; left antiderivative: 1; right antiderivative: 1; constant with initial condition: 1; solve for $H$: 1.")]
+          }
+        ],
+        takeaway: T("微分方程题的分大多在过程：分离、两边积分、代初值、解出函数，四步各写一行。", "Most DE points are for process: separate, integrate both sides, apply the initial condition, solve for the function — one line each.")
+      },
+
+      {
+        n: 4,
+        section: T("Part B · 不可用计算器", "Part B · no calculator"),
+        points: 9,
+        topics: T("累积函数 · FTC · 导数关系 · 图像信息读取", "Accumulation · FTC · derivative relationships · reading a graph"),
+        prompt: T(
+          "$f$ 在 $[-6,7]$ 可导，$x=-2$ 处水平切线，$0\\le x\\le7$ 为直线；第二象限区域 $R$ 面积为 12。定义 $g(x)=\\int_0^x f(t)\\,dt$。",
+          "$f$ is differentiable on $[-6,7]$, has a horizontal tangent at $x=-2$, and is linear on $0\\le x\\le7$. Region $R$ in Quadrant II has area 12. Let $g(x)=\\int_0^x f(t)\\,dt$."
+        ),
+        parts: [
+          {
+            label: "(a)", points: 3,
+            task: T("求 $g(-6),g(4),g(6)$。", "Find $g(-6)$, $g(4)$, and $g(6)$."),
+            approach: [
+              T("$g(-6)=\\int_0^{-6}f=-\\int_{-6}^{0}f=-12$：区域在 $x$ 轴上方，所以带负号。", "$g(-6)=\\int_0^{-6}f=-\\int_{-6}^{0}f=-12$; the region lies above the $x$-axis, so the sign is negative."),
+              T("$0\\le x\\le7$ 上直线过 $(0,2)$ 与 $(6,-1)$，故 $f(x)=2-\\frac x2$。", "On $0\\le x\\le7$ the line through $(0,2)$ and $(6,-1)$ gives $f(x)=2-\\frac x2$."),
+              T("对这条直线直接算定积分，或数三角形面积。", "Integrate this line directly, or count signed triangle areas.")
+            ],
+            work: T("$g(-6)=-12$, $g(4)=\\int_0^4(2-\\frac t2)dt=4$, $g(6)=\\int_0^6(2-\\frac t2)dt=3$", "$g(-6)=-12$, $g(4)=\\int_0^4(2-\\frac t2)dt=4$, $g(6)=\\int_0^6(2-\\frac t2)dt=3$"),
+            pitfalls: [T("把面积 12 直接写成 $g(-6)=12$；用梯形公式但高取错。", "Writing $g(-6)=12$ from the area; using the wrong height in a trapezoid.")],
+            scoring: [T("三个值各 1 分。", "One point for each value.")]
+          },
+          {
+            label: "(b)", points: 2,
+            task: T("求 $0\\le x\\le6$ 上 $g$ 的所有临界点，说明理由。", "Find all critical points of $g$ on $0\\le x\\le6$; justify."),
+            approach: [
+              T("由 FTC，$g'(x)=f(x)$；临界点看 $f$ 的零点，不是 $f'$ 的零点。", "By FTC, $g'(x)=f(x)$; look for zeros of $f$, not of $f'$."),
+              T("直线上 $f(x)=2-\\frac x2=0$ 得 $x=4$。", "On the line, $f(x)=2-\\frac x2=0$ gives $x=4$.")
+            ],
+            work: T("$g'(x)=f(x)=0\\iff x=4$, so the only critical point is $x=4$.", "$g'(x)=f(x)=0\\iff x=4$, so the only critical point is $x=4$."),
+            pitfalls: [T("把 $x=-2$ 的水平切线当成 $g$ 的临界点；写成 $g'=f'$。", "Treating the horizontal tangent at $x=-2$ as a critical point of $g$; writing $g'=f'$.")],
+            scoring: [T("FTC $g'=f$ 1 分；$x=4$ 加理由 1 分。", "FTC $g'=f$: 1; $x=4$ with reason: 1.")]
+          },
+          {
+            label: "(c)", points: 4,
+            task: T("$h(x)=\\int_{-6}^{x}f'(t)\\,dt$，求 $h(6),h'(6),h''(6)$。", "Let $h(x)=\\int_{-6}^{x}f'(t)\\,dt$. Find $h(6)$, $h'(6)$, and $h''(6)$."),
+            approach: [
+              T("FTC 给出 $h(x)=f(x)-f(-6)$，图上 $f(-6)=0.5$。", "FTC gives $h(x)=f(x)-f(-6)$, and the graph shows $f(-6)=0.5$."),
+              T("再求两次导：$h'=f$，$h''=f'$；$[0,7]$ 上 $f$ 是直线，所以斜率恒为 $-\\frac12$。", "Differentiate twice: $h'=f$, $h''=f'$; since $f$ is linear on $[0,7]$, its slope is $-\\frac12$.")
+            ],
+            work: T("$h(6)=f(6)-f(-6)=-1-0.5=-1.5$, $h'(6)=f'(6)=-\\frac12$, $h''(6)=f''(6)=0$", "$h(6)=f(6)-f(-6)=-1-0.5=-1.5$, $h'(6)=f'(6)=-\\frac12$, $h''(6)=f''(6)=0$"),
+            pitfalls: [T("以为 $h''$ 是 $f''$ 且不为 0；忘记减 $f(-6)$。", "Assuming $h''=f''$ is nonzero; forgetting to subtract $f(-6)$.")],
+            scoring: [T("FTC 求 $h(6)$ 1 分；$h(6)$ 1 分；$h'(6)$ 1 分；$h''(6)$ 1 分。", "FTC for $h(6)$: 1; $h(6)$: 1; $h'(6)$: 1; $h''(6)$: 1.")]
+          }
+        ],
+        takeaway: T("看到 $g(x)=\\int_a^x f$，立刻写 $g'=f$；看到 $h(x)=\\int_a^x f'$，立刻写 $h=f-f(a)$。", "If $g(x)=\\int_a^x f$, write $g'=f$; if $h(x)=\\int_a^x f'$, write $h=f-f(a)$.")
       }
     ]
   };
