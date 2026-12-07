@@ -6,9 +6,11 @@
  */
 // Desmos Graphing Calculator API key（用户自有 key，替换官方 demo key 以去掉试用横幅）。
 const DESMOS_API_KEY = "85dc7bee976f4d9dae05016023ae80f2";
-const DESMOS_SCRIPT = (lang) => "https://www.desmos.com/api/v1.10/calculator.js?apiKey=" +
+// 直接指向 v1.10.2：v1.10 会 302 跳到这个地址，脚本约 3.9 MB，
+// 省掉跳转后国内慢网更容易在超时前加载完。
+const DESMOS_SCRIPT = (lang) => "https://www.desmos.com/api/v1.10.2/calculator.js?apiKey=" +
   DESMOS_API_KEY + "&lang=" + (lang === "en" ? "en" : "zh-CN");
-const DESMOS_TIMEOUT = 9000;
+const DESMOS_TIMEOUT = 20000;
 const desmosLang = () => (window.BC_I18N && typeof window.BC_I18N.getLang === "function"
   ? window.BC_I18N.getLang() : "zh");
 const gs = (s) => (window.BC_I18N ? window.BC_I18N.t(s) : s);
@@ -48,6 +50,26 @@ function setGraphStatus(msg, kind) {
   el.className = "graph-status " + (kind || "");
 }
 
+// 连接失败时给一个手动重试入口：仅等 online 事件不够，
+// 网络没断但单次请求超时 / 被拦截时也需要能立刻再试一次。
+function addGraphRetry() {
+  const el = document.getElementById("graphStatus");
+  if (!el || document.getElementById("graphRetry")) return;
+  const btn = document.createElement("button");
+  btn.id = "graphRetry";
+  btn.type = "button";
+  btn.className = "ghost";
+  btn.style.cssText = "margin-left:10px;padding:2px 8px;font-size:12px";
+  btn.textContent = gs("重试连接");
+  btn.onclick = () => {
+    btn.remove();
+    graph.fromOffline = false;
+    graph.mode = "loading";
+    initGraph();
+  };
+  el.appendChild(btn);
+}
+
 async function initGraph() {
   if (graph.instance || graph.mode === "canvas") return;
   // 离线快速兜底：navigator.onLine 明确为 false 时直接降级，
@@ -78,10 +100,10 @@ async function initGraph() {
       return;
     } catch (e) {}
   }
-  useCanvas(gs("Desmos 连接失败，已切换到内置绘图（离线可用）"));
+  useCanvas(gs("Desmos 连接失败，已切换到内置绘图（离线可用）"), true);
 }
 
-function useCanvas(msg) {
+function useCanvas(msg, retry) {
   graph.mode = "canvas";
   const desmosWrap = document.getElementById("desmosWrap");
   const canvasWrap = document.getElementById("canvasWrap");
@@ -89,6 +111,7 @@ function useCanvas(msg) {
   if (canvasWrap) canvasWrap.hidden = false;
   drawCanvas();
   setGraphStatus(msg, "warn");
+  if (retry) addGraphRetry();
 }
 
 function setGraphExpression(latex, deg, src) {
@@ -239,9 +262,10 @@ function resetCanvas() {
   drawCanvas();
 }
 
-// 网络恢复后自动从 canvas 切回 Desmos（前提是因离线降级、且尚未成功连上）。
+// 网络恢复后自动从 canvas 切回 Desmos：不只限离线降级，
+// 单次请求超时 / 被拦截导致的失败也趁网络恢复再试一次。
 window.addEventListener("online", () => {
-  if (graph.mode === "canvas" && graph.fromOffline && !graph.instance) {
+  if (graph.mode === "canvas" && !graph.instance) {
     graph.fromOffline = false;
     graph.mode = "loading";
     initGraph();
@@ -256,6 +280,7 @@ function refreshGraphStatus() {
     setGraphStatus(gs(graph.fromOffline
       ? "当前离线 · 已切换到内置绘图（联网后自动恢复 Desmos）"
       : "Desmos 连接失败，已切换到内置绘图（离线可用）"), "warn");
+    if (!graph.fromOffline) addGraphRetry();
   } else {
     setGraphStatus(gs("正在连接 Desmos…"));
   }

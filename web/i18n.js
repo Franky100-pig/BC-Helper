@@ -187,6 +187,7 @@
     "Desmos 已就绪 · 可缩放、追踪交点": "Desmos ready · zoom and trace intersections",
     "当前离线 · 已切换到内置绘图（联网后自动恢复 Desmos）": "Currently offline · using the built-in plotter (Desmos resumes when online)",
     "Desmos 连接失败，已切换到内置绘图（离线可用）": "Could not connect to Desmos · using the built-in plotter (works offline)",
+    "重试连接": "Retry connection",
 
     /* ---------- 考场数值引擎错误 ---------- */
     "小数点重复：": "Repeated decimal point: ",
