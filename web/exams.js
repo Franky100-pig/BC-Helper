@@ -283,6 +283,126 @@
           }
         ],
         takeaway: T("看到 $g(x)=\\int_a^x f$，立刻写 $g'=f$；看到 $h(x)=\\int_a^x f'$，立刻写 $h=f-f(a)$。", "If $g(x)=\\int_a^x f$, write $g'=f$; if $h(x)=\\int_a^x f'$, write $h=f-f(a)$.")
+      },
+
+      {
+        n: 5,
+        section: T("Part B · 不可用计算器", "Part B · no calculator"),
+        points: 9,
+        topics: T("弧长积分 · 积分解释 · 欧拉法 · 分部积分", "Arc length · interpreting an integral · Euler's method · integration by parts"),
+        prompt: T(
+          "$f$ 二阶可导，$f(0)=0$，且 $f'(0)=5,\ f'(\\pi)=6,\ f'(2\\pi)=0$。",
+          "$f$ is twice differentiable with $f(0)=0$, $f'(0)=5$, $f'(\\pi)=6$, and $f'(2\\pi)=0$."
+        ),
+        parts: [
+          {
+            label: "(a)", points: 2,
+            task: T("$h(x)=\\int_0^x\\sqrt{1+[f'(t)]^2}\\,dt$，求 $h'(\\pi)$。", "Let $h(x)=\\int_0^x\\sqrt{1+[f'(t)]^2}\\,dt$. Find $h'(\\pi)$."),
+            approach: [
+              T("FTC 直接把上限代进被积函数：$h'(x)=\\sqrt{1+[f'(x)]^2}$。", "FTC plugs the upper limit into the integrand: $h'(x)=\\sqrt{1+[f'(x)]^2}$."),
+              T("表中 $f'(\\pi)=6$，代入得 $\\sqrt{37}$。", "From the table $f'(\\pi)=6$, so the value is $\\sqrt{37}$.")
+            ],
+            work: T("$h'(\\pi)=\\sqrt{1+6^2}=\\sqrt{37}$", "$h'(\\pi)=\\sqrt{1+6^2}=\\sqrt{37}$"),
+            pitfalls: [T("把 $f'$ 当成 $f$；忘记根号或对 $6$ 再求导。", "Using $f$ instead of $f'$; forgetting the square root or differentiating 6 again.")],
+            scoring: [T("FTC 1 分；答案 1 分。", "FTC: 1; answer: 1.")]
+          },
+          {
+            label: "(b)", points: 2,
+            task: T("$\\int_0^\\pi\\sqrt{1+[f'(x)]^2}\\,dx$ 描述了 $f$ 图像的什么信息？", "What does $\\int_0^\\pi\\sqrt{1+[f'(x)]^2}\\,dx$ tell you about the graph of $f$?"),
+            approach: [
+              T("认公式：$\\int_a^b\\sqrt{1+[f'(x)]^2}\\,dx$ 是弧长。", "Recognize $\\int_a^b\\sqrt{1+[f'(x)]^2}\\,dx$ as arc length."),
+              T("区间必须写清楚：是 $[0,\\pi]$ 上从 $(0,0)$ 到 $(\\pi,6)$ 的那段曲线。", "Name the interval: the arc of $f$ from $(0,0)$ to $(\\pi,6)$ on $[0,\\pi]$.")
+            ],
+            work: T("它是 $y=f(x)$ 在 $0\\le x\\le\\pi$ 上的弧长（从 $(0,0)$ 到 $(\\pi,6)$）。", "It is the arc length of $y=f(x)$ on $0\\le x\\le\\pi$, from $(0,0)$ to $(\\pi,6)$."),
+            pitfalls: [T("只写「长度」不说区间；说成曲线下的面积。", "Saying 'length' without the interval; calling it the area under the curve.")],
+            scoring: [T("指出是 $f$ 的弧长 1 分；区间 $[0,\\pi]$ 1 分。", "Arc length of $f$: 1; interval $[0,\\pi]$: 1.")]
+          },
+          {
+            label: "(c)", points: 2,
+            task: T("从 $x=0$ 出发用两步等长欧拉法近似 $f(2\\pi)$。", "Use Euler's method from $x=0$ with two equal steps to approximate $f(2\\pi)$."),
+            approach: [
+              T("步长 $h=\\pi$，两点是 $x=0,\\pi,2\\pi$。", "Step size $h=\\pi$, giving $x=0,\\pi,2\\pi$."),
+              T("每步用当前点的斜率：$y_{k}=y_{k-1}+f'(x_{k-1})\\cdot\\pi$。", "Each step uses the slope at the current point: $y_{k}=y_{k-1}+f'(x_{k-1})\\cdot\\pi$."),
+              T("第二步必须 import 第一步算出的 $5\\pi$，不要再从头算。", "The second step must reuse the computed $5\\pi$, not restart from zero.")
+            ],
+            work: T("$f(\\pi)\\approx0+5\\pi=5\\pi$, $f(2\\pi)\\approx5\\pi+6\\pi=11\\pi$", "$f(\\pi)\\approx0+5\\pi=5\\pi$, $f(2\\pi)\\approx5\\pi+6\\pi=11\\pi$"),
+            pitfalls: [T("只走一步；第二步用 $f'(0)$ 而不是 $f'(\\pi)$；把 $f'(2\\pi)=0$ 提前用掉。", "Taking only one step; using $f'(0)$ in step two; prematurely using $f'(2\\pi)=0$.")],
+            scoring: [T("两步欧拉 setup 1 分；$11\\pi$ 1 分。", "Two-step Euler setup: 1; $11\\pi$: 1.")]
+          },
+          {
+            label: "(d)", points: 3,
+            task: T("求 $\\int (t+5)\\cos\\frac t4\\,dt$。", "Evaluate $\\int (t+5)\\cos\\frac t4\\,dt$."),
+            approach: [
+              T("分部积分：取 $u=t+5$，$dv=\\cos\\frac t4\\,dt$，则 $du=dt$，$v=4\\sin\\frac t4$。", "Integration by parts: $u=t+5$, $dv=\\cos\\frac t4\\,dt$, so $du=dt$ and $v=4\\sin\\frac t4$."),
+              T("得到 $uv-\\int v\\,du=4(t+5)\\sin\\frac t4-4\\int\\sin\\frac t4\\,dt$。", "This gives $uv-\\int v\\,du=4(t+5)\\sin\\frac t4-4\\int\\sin\\frac t4\\,dt$."),
+              T("最后一项再积一次是 $+16\\cos\\frac t4$，别漏常数 $C$。", "The remaining integral is $+16\\cos\\frac t4$; do not forget $+C$.")
+            ],
+            work: T("$\\int (t+5)\\cos\\frac t4\\,dt=4(t+5)\\sin\\frac t4+16\\cos\\frac t4+C$", "$\\int (t+5)\\cos\\frac t4\\,dt=4(t+5)\\sin\\frac t4+16\\cos\\frac t4+C$"),
+            pitfalls: [T("把 $v$ 写成 $\\frac14\\sin\\frac t4$；分部后符号搞反；漏 $C$。", "Writing $v=\\frac14\\sin\\frac t4$; flipping the sign after IBP; omitting $C$.")],
+            scoring: [T("选对 $u,dv$ 1 分；分部式 1 分；答案 1 分。", "Correct $u,dv$: 1; IBP expression: 1; answer: 1.")]
+          }
+        ],
+        takeaway: T("这三问都在考「认公式 + 写清对象」：弧长、欧拉的当前斜率、分部积分的 $u$ 与 $dv$。", "These parts reward recognizing a formula and naming the object: arc length, the current Euler slope, and the chosen $u$ and $dv$.")
+      },
+
+      {
+        n: 6,
+        section: T("Part B · 不可用计算器", "Part B · no calculator"),
+        points: 9,
+        topics: T("级数收敛判别 · 交错级数误差 · 幂级数求导 · 比值判别", "Convergence tests · alternating series error · differentiating power series · ratio test"),
+        prompt: T(
+          "$f(x)=\\sum_{n=1}^{\\infty}\\frac{(n+1)x^n}{n^2 6^n}$ 收敛到 $f(x)$，收敛半径为 6。",
+          "$f(x)=\\sum_{n=1}^{\\infty}\\frac{(n+1)x^n}{n^2 6^n}$ converges to $f(x)$ with radius of convergence 6."
+        ),
+        parts: [
+          {
+            label: "(a)", points: 2,
+            task: T("判断 $x=6$ 处级数收敛还是发散，给理由。", "Determine whether the series converges at $x=6$; justify."),
+            approach: [
+              T("代入 $x=6$：$6^n$ 抵消，得到 $\\sum\\frac{n+1}{n^2}$。", "Substitute $x=6$: the $6^n$ cancels, leaving $\\sum\\frac{n+1}{n^2}$."),
+              T("比较法：$\\frac{n+1}{n^2}>\\frac1n$，调和级数发散，所以原级数发散。", "Compare: $\\frac{n+1}{n^2}>\\frac1n$; the harmonic series diverges, so this series diverges.")
+            ],
+            work: T("$\\sum_{n=1}^{\\infty}\\frac{n+1}{n^2}$ diverges by comparison with $\\sum\\frac1n$.", "$\\sum_{n=1}^{\\infty}\\frac{n+1}{n^2}$ diverges by comparison with $\\sum\\frac1n$."),
+            pitfalls: [T("把 $x=6$ 当成端点就一定收敛；只写「发散」不写比较对象。", "Assuming endpoint convergence automatically; stating 'diverges' without a comparison.")],
+            scoring: [T("代入后的通项 1 分；比较调和级数并得出发散 1 分。", "Correct term at $x=6$: 1; comparison with harmonic and divergence: 1.")]
+          },
+          {
+            label: "(b)", points: 2,
+            task: T("$S_3=-\\frac{125}{144}$，证明 $|f(-3)-S_3|<\\frac1{50}$。", "Given $S_3=-\\frac{125}{144}$, show $|f(-3)-S_3|<\\frac1{50}$."),
+            approach: [
+              T("代入 $x=-3$ 得 $\\sum\\frac{n+1}{n^2}(-\\frac12)^n$：交错且绝对值递减趋于 0。", "At $x=-3$ the series is $\\sum\\frac{n+1}{n^2}(-\\frac12)^n$: alternating with decreasing magnitude tending to 0."),
+              T("交错级数误差 ≤ 下一项绝对值 $|a_4|=\\frac{5}{4^2}(\\frac12)^4=\\frac5{256}$。", "Alternating error ≤ the first omitted term: $|a_4|=\\frac{5}{4^2}(\\frac12)^4=\\frac5{256}$."),
+              T("$\\frac5{256}<\\frac1{50}$，结论成立。", "$\\frac5{256}<\\frac1{50}$, so the bound follows.")
+            ],
+            work: T("$|f(-3)-S_3|\\le|a_4|=\\frac5{256}<\\frac1{50}$", "$|f(-3)-S_3|\\le|a_4|=\\frac5{256}<\\frac1{50}$"),
+            pitfalls: [T("用 $a_3$ 而不是 $a_4$；忘记验证交错且递减；$\\frac5{256}$ 算错。", "Using $a_3$ instead of $a_4$; skipping the alternating/decreasing check; miscomputing $\\frac5{256}$.")],
+            scoring: [T("写出第 4 项 1 分；交错误差界 + 比较 1 分。", "Fourth term: 1; alternating error bound with comparison: 1.")]
+          },
+          {
+            label: "(c)", points: 2,
+            task: T("求 $f'$ 的 Maclaurin 级数通项与收敛半径。", "Find the general term of the Maclaurin series for $f'$ and its radius of convergence."),
+            approach: [
+              T("逐项求导：$\\frac{d}{dx}x^n=nx^{n-1}$，得到 $\\frac{(n+1)x^{n-1}}{n6^n}$。", "Differentiate term by term: $\\frac{d}{dx}x^n=nx^{n-1}$, giving $\\frac{(n+1)x^{n-1}}{n6^n}$."),
+              T("幂级数逐项求导不改变收敛半径，仍是 6；也可用比值判别再算一次。", "Term-by-term differentiation preserves radius, so it is still 6; the ratio test confirms it.")
+            ],
+            work: T("$f'(x)=\\sum_{n=1}^{\\infty}\\frac{(n+1)x^{n-1}}{n6^n}$, radius $R=6$", "$f'(x)=\\sum_{n=1}^{\\infty}\\frac{(n+1)x^{n-1}}{n6^n}$, radius $R=6$"),
+            pitfalls: [T("忘记约掉 $n$；把半径写成 $6n$ 或 3。", "Forgetting to cancel $n$; reporting $6n$ or 3 as the radius.")],
+            scoring: [T("通项 1 分；半径 6 1 分。", "General term: 1; radius 6: 1.")]
+          },
+          {
+            label: "(d)", points: 3,
+            task: T("$g(x)=\\sum_{n=1}^{\\infty}\\frac{(x+1)^{2n}}{n^2 3^n}$，用比值判别求收敛半径。", "For $g(x)=\\sum_{n=1}^{\\infty}\\frac{(x+1)^{2n}}{n^2 3^n}$, use the ratio test to find the radius."),
+            approach: [
+              T("写 $\\left|\\frac{a_{n+1}}{a_n}\\right|=\\left|\\frac{(x+1)^2}{3}\\cdot\\frac{n^2}{(n+1)^2}\\right|$。", "Form $\\left|\\frac{a_{n+1}}{a_n}\\right|=\\left|\\frac{(x+1)^2}{3}\\cdot\\frac{n^2}{(n+1)^2}\\right|$."),
+              T("取极限得 $\\frac{(x+1)^2}{3}<1$，所以 $|x+1|<\\sqrt3$。", "The limit gives $\\frac{(x+1)^2}{3}<1$, hence $|x+1|<\\sqrt3$."),
+              T("中心是 $x=-1$，半径是 $\\sqrt3$，不是 3。", "The center is $x=-1$ and the radius is $\\sqrt3$, not 3.")
+            ],
+            work: T("$\\lim_{n\\to\\infty}\\left|\\frac{a_{n+1}}{a_n}\\right|=\\frac{(x+1)^2}{3}<1\\Rightarrow |x+1|<\\sqrt3$, so $R=\\sqrt3$", "$\\lim_{n\\to\\infty}\\left|\\frac{a_{n+1}}{a_n}\\right|=\\frac{(x+1)^2}{3}<1\\Rightarrow |x+1|<\\sqrt3$, so $R=\\sqrt3$"),
+            pitfalls: [T("忘记是 $(x+1)^{2n}$，把半径写成 3；没取绝对值。", "Ignoring the $(x+1)^{2n}$ and reporting radius 3; omitting absolute values.")],
+            scoring: [T("比值式 1 分；极限 1 分；半径 $\\sqrt3$ 1 分。", "Ratio setup: 1; limit: 1; radius $\\sqrt3$: 1.")]
+          }
+        ],
+        takeaway: T("级数题三板斧：端点先代入、交错看误差界、幂级数比值别忘了 $(x+1)^{2n}$ 带来的平方根。", "Series toolkit: substitute at endpoints first, use the alternating error bound, and remember $(x+1)^{2n}$ produces a square root in the radius.")
       }
     ]
   };
