@@ -404,6 +404,276 @@
         ],
         takeaway: T("级数题三板斧：端点先代入、交错看误差界、幂级数比值别忘了 $(x+1)^{2n}$ 带来的平方根。", "Series toolkit: substitute at endpoints first, use the alternating error bound, and remember $(x+1)^{2n}$ produces a square root in the radius.")
       }
-    ]
+    ],
+
+    /* 官方样题：AP Calculus AB and BC Course and Exam Description（2020，2026-27 修订）
+     * 第 203–211 页的 22 道选择题；答案逐题对照 CED 第 216 页官方答案表。
+     * 题干意译，解析与干扰项分析为独立撰写的备考笔记。 */
+    mcq: {
+      meta: {
+        title: T("AP Calculus BC 选择题精讲 · 官方样题 22 题", "AP Calculus BC MCQ Walkthrough · 22 official sample questions"),
+        subtitle: T("College Board CED 样题 · 练「怎么排除」而不只是算答案", "Official CED sample questions · practise elimination, not just computation"),
+        note: T(
+          "题目按官方样题意译整理；解析与干扰项分析是独立备考笔记，答案对照 CED 官方答案表。现行考试：Part A 29 题 62 分钟（无计算器）、Part B 13 题 38 分钟（可用计算器）。",
+          "Questions are paraphrased from the official CED samples. Walkthroughs and distractor notes are independent study aids; answers follow the CED answer key. Current exam: Part A 29 questions / 62 minutes (no calculator), Part B 13 questions / 38 minutes (calculator)."
+        ),
+        sources: [
+          { label: T("官方 CED（样题与答案表）", "Official CED (questions + answer key)"), url: "https://apcentral.collegeboard.org/media/pdf/ap-calculus-ab-and-bc-course-and-exam-description.pdf" },
+          { label: T("2026-27 修订说明", "2026-27 clarifications"), url: "https://apcentral.collegeboard.org/media/pdf/ap-calculus-ab-bc-course-and-exam-description-clarifications.pdf" }
+        ]
+      },
+
+      strategies: [
+        {
+          title: T("先写式子，再按计算器", "Set up first, calculate second"),
+          body: T("选择题只收最终选项，但出错往往出在式子摆错。先在草稿上写 $\\int_a^b$、$F(b)=F(a)+\\int F'$ 或导数公式，再代入数字；这样检查时只看结构就能抓错。", "Only the final choice is graded, but most slips happen in the setup. Write the integral, accumulation formula, or derivative rule on scratch paper before substituting numbers, so a quick structural check can catch errors.")
+        },
+        {
+          title: T("先看选项，再决定算多细", "Read the choices before computing"),
+          body: T("四个选项本身就是提示：量纲不对、符号不对、端点没挪、少乘一个链法则因子的，通常一眼就能删。剩下两个再用精确计算分胜负。", "The four choices are hints: wrong units, wrong sign, wrong endpoint, or a missing chain-rule factor can often be eliminated on sight. Save precise computation for the final two.")
+        },
+        {
+          title: T("图像题先读轴、开闭点和左右侧", "Graph questions: axes, open dots, one-sided limits"),
+          body: T("实心点是函数值，空心点只影响极限。题目写 $x\\to1^+$ 就只看右边，另一侧的实心点再醒目也无关。", "A filled dot is the function value; an open dot only matters for limits. If the question says $x\\to1^+$, read the right-hand branch only—the dot on the other side is irrelevant.")
+        },
+        {
+          title: T("表格题先写公式，再挑两列代值", "Table questions: formula first, then two columns"),
+          body: T("表格只给 $f$、$f'$ 或 $f''$ 的零散值。先写出 $h'=f'g+fg'$ 这类公式，再去表里逐项找数；别凭「看起来在增」猜 $f''$ 的符号。", "Tables give scattered values of $f$, $f'$, or $f''$. Write the formula first, e.g. $h'=f'g+fg'$, then look up each factor. Do not guess the sign of $f''$ from an 'increasing-looking' table.")
+        },
+        {
+          title: T("级数题先跑第 $n$ 项检验", "Series: run the nth-term test first"),
+          body: T("只要 $a_n\\not\\to0$ 就立刻判发散，别急着做比值或积分判别。条件收敛要同时验证「原级数收敛」与「绝对值级数发散」，缺一不可。", "If $a_n\\not\\to0$, declare divergence immediately. Conditional convergence requires both convergence of the alternating series and divergence of the absolute series—one check alone is not enough.")
+        },
+        {
+          title: T("按两遍法控制时间", "Use a two-pass strategy"),
+          body: T("Part A 平均约 2 分 8 秒一题，Part B 约 2 分 55 秒一题。第一遍只做 30 秒内有思路的题；卡住就标记跳过，第二遍再啃。猜也别空着——选择题不倒扣。", "Budget about 2 min 8 sec per Part A question and 2 min 55 sec per Part B question. On the first pass, answer anything you can frame in 30 seconds; flag and skip the rest. Never leave a blank—there is no guessing penalty.")
+        }
+      ],
+
+      questions: [
+        {
+          n: 1, section: T("Part A · 无计算器 (AB/BC)", "Part A · no calculator (AB/BC)"),
+          unit: "U1", topic: T("极限 · 三角恒等式", "Limits · trig identity"),
+          prompt: T("求 $\\lim_{x\\to0}\\frac{1-\\cos^2(2x)}{(2x)^2}$。", "Evaluate $\\lim_{x\\to0}\\frac{1-\\cos^2(2x)}{(2x)^2}$."),
+          choices: [
+            { key: "A", text: T("$0$", "$0$") },
+            { key: "B", text: T("$\\frac14$", "$\\frac14$") },
+            { key: "C", text: T("$\\frac12$", "$\\frac12$") },
+            { key: "D", text: T("$1$", "$1$") }
+          ],
+          answer: "D",
+          approach: [
+            T("用 $1-\\cos^2 u=\\sin^2 u$，原式变成 $\\lim_{x\\to0}\\frac{\\sin^2(2x)}{(2x)^2}$。", "Use $1-\\cos^2 u=\\sin^2 u$ to get $\\lim_{x\\to0}\\frac{\\sin^2(2x)}{(2x)^2}$."),
+            T("令 $u=2x$，标准极限 $\\frac{\\sin u}{u}\\to1$，平方后仍是 $1$。", "Let $u=2x$. Since $\\frac{\\sin u}{u}\\to1$, its square also tends to $1$.")
+          ],
+          traps: [
+            T("A：直接代入得 $\\frac00$，不能当答案。", "A: direct substitution gives $\\frac00$, not a value."),
+            T("B/C：把 $\\sin(2x)\\sim2x$ 记成 $\\sin(2x)\\sim x$，或忘记整体平方。", "B/C: recalling $\\sin(2x)\\sim x$, or forgetting to square the ratio.")
+          ],
+          pitfalls: [T("$1-\\cos^2$ 别写成 $1+\\cos^2$；分母是 $(2x)^2$ 不是 $2x^2$。", "Do not turn $1-\\cos^2$ into $1+\\cos^2$; the denominator is $(2x)^2$, not $2x^2$.")],
+          takeaway: T("先恒等变形凑出标准极限的形状，再套 $\\frac{\\sin u}{u}\\to1$。", "First reshape into a standard limit, then apply $\\frac{\\sin u}{u}\\to1$.")
+        },
+        {
+          n: 2, section: T("Part A · 无计算器 (AB/BC)", "Part A · no calculator (AB/BC)"),
+          unit: "U2", topic: T("分段函数 · 可导性", "Piecewise functions · differentiability"),
+          prompt: T("$x<-1$ 时 $f(x)=\\frac2x$；$-1\\le x\\le2$ 时 $f(x)=x^2-3$；$x>2$ 时 $f(x)=4x-3$。$f$ 在哪些 $x$ 处不可导？", "For $x<-1$, $f(x)=\\frac2x$; for $-1\\le x\\le2$, $f(x)=x^2-3$; for $x>2$, $f(x)=4x-3$. Where is $f$ not differentiable?"),
+          choices: [
+            { key: "A", text: T("只有 $x=-1$", "Only $x=-1$") },
+            { key: "B", text: T("只有 $x=2$", "Only $x=2$") },
+            { key: "C", text: T("$x=-1$ 和 $x=-2$", "Both $x=-1$ and $x=-2$") },
+            { key: "D", text: T("处处可导", "Differentiable for all $x$") }
+          ],
+          answer: "B",
+          approach: [
+            T("分段内部都是多项式或有理函数，只需查接缝 $x=-1$ 与 $x=2$。", "Each piece is smooth inside; only the seams $x=-1$ and $x=2$ need checking."),
+            T("$x=-1$：左极限 $-2$，函数值 $-2$；左导数 $-\\frac2{x^2}=-2$，右导数 $2x=-2$，可导。", "At $x=-1$: both one-sided limits and function value are $-2$; left derivative $-\\frac2{x^2}=-2$, right derivative $2x=-2$. Differentiable."),
+            T("$x=2$：左侧 $f(2)=1$，右侧极限 $4(2)-3=5$，不连续，因此不可导。", "At $x=2$: $f(2)=1$ but the right-hand limit is $4(2)-3=5$. Discontinuous, hence not differentiable.")
+          ],
+          traps: [
+            T("A：只验了 $x=-1$ 的导数相等，漏看 $x=2$ 的跳跃。", "A: checked the matching derivatives at $x=-1$ but missed the jump at $x=2$."),
+            T("C：把「导数为 0 的点」和「不可导的点」混为一谈。", "C: confused zeros of the derivative with points of non-differentiability.")
+          ],
+          pitfalls: [T("可导必连续：先查连续性，连续再查左右导数，顺序不能反。", "Differentiability implies continuity: check continuity first, then one-sided derivatives.")],
+          takeaway: T("分段接缝三件套：左极限、右极限、函数值；少一项都可能误判。", "At a seam, check left limit, right limit, and function value—missing any one can flip the answer.")
+        },
+        {
+          n: 3, section: T("Part A · 无计算器 (AB/BC)", "Part A · no calculator (AB/BC)"),
+          unit: "U2", topic: T("乘积法则 · 表格代值", "Product rule · table lookup"),
+          prompt: T("表格给出 $f(1)=2,\\,f'(1)=-4,\\,g(1)=-5,\\,g'(1)=3$。若 $h(x)=f(x)g(x)+2g(x)$，求 $h'(1)$。", "A table gives $f(1)=2,\\,f'(1)=-4,\\,g(1)=-5,\\,g'(1)=3$. If $h(x)=f(x)g(x)+2g(x)$, find $h'(1)$."),
+          choices: [
+            { key: "A", text: T("$32$", "$32$") },
+            { key: "B", text: T("$30$", "$30$") },
+            { key: "C", text: T("$-6$", "$-6$") },
+            { key: "D", text: T("$-16$", "$-16$") }
+          ],
+          answer: "A",
+          approach: [
+            T("先求导：$h'=f'g+fg'+2g'$，常数 2 要跟着求导。", "Differentiate first: $h'=f'g+fg'+2g'$; the constant factor 2 stays."),
+            T("代入 $x=1$：$(-4)(-5)+2(3)+2(3)=20+6+6=32$。", "At $x=1$: $(-4)(-5)+2(3)+2(3)=20+6+6=32$.")
+          ],
+          traps: [
+            T("B：漏掉 $+2g'$，或把 $2g$ 当成常数。", "B: dropped $+2g'$ or treated $2g$ as constant."),
+            T("D：把 $f'(1)$ 当作 $f(1)$，乘积项算成 $2(-5)$。", "D: used $f'(1)$ where $f(1)$ belongs, giving $2(-5)$.")
+          ],
+          pitfalls: [T("表格题最容易「看到数就代」；先把公式写完整再查表。", "Table questions punish plugging numbers too early; finish the formula before looking up values.")],
+          takeaway: T("乘积法则四项别漏：前导后 + 前 + 后导，再加常数倍那一项。", "Keep all product-rule terms: derivative of first times second, first times derivative of second, plus the constant-multiple term.")
+        },
+        {
+          n: 4, section: T("Part A · 无计算器 (AB/BC)", "Part A · no calculator (AB/BC)"),
+          unit: "U3", topic: T("隐函数求导", "Implicit differentiation"),
+          prompt: T("若 $x^3-2xy+3y^2=7$，求 $\\frac{dy}{dx}$。", "If $x^3-2xy+3y^2=7$, find $\\frac{dy}{dx}$."),
+          choices: [
+            { key: "A", text: T("$\\frac{3x^2+4y}{2x}$", "$\\frac{3x^2+4y}{2x}$") },
+            { key: "B", text: T("$\\frac{3x^2-2y}{2x-6y}$", "$\\frac{3x^2-2y}{2x-6y}$") },
+            { key: "C", text: T("$\\frac{3x^2}{2x-6y}$", "$\\frac{3x^2}{2x-6y}$") },
+            { key: "D", text: T("$\\frac{3x^2}{2-6y}$", "$\\frac{3x^2}{2-6y}$") }
+          ],
+          answer: "B",
+          approach: [
+            T("逐项求导：$3x^2-2(y+xy')+6yy'=0$。", "Differentiate term by term: $3x^2-2(y+xy')+6yy'=0$."),
+            T("收集 $y'$：$(6y-2x)y'=2y-3x^2$，所以 $y'=\\frac{3x^2-2y}{2x-6y}$。", "Collect $y'$: $(6y-2x)y'=2y-3x^2$, hence $y'=\\frac{3x^2-2y}{2x-6y}$.")
+          ],
+          traps: [
+            T("C：把 $-2xy$ 误当成 $-2y$，漏掉乘积法则里的 $-2xy'$。", "C: treated $-2xy$ as $-2y$, losing the $-2xy'$ product-rule term."),
+            T("A：移项时符号弄反，分母缺了 $-6y$。", "A: sign error when collecting terms; denominator lost $-6y$.")
+          ],
+          pitfalls: [T("$x$ 和 $y$ 混在一起时，别先解出 $y$；直接对 $x$ 求导并收集 $y'$。", "Do not solve for $y$ first; differentiate with respect to $x$ and collect $y'$.")],
+          takeaway: T("隐函数求导 = 乘积法则 + 链式法则 + 移项，最后检查分母符号。", "Implicit differentiation = product rule + chain rule + algebra; check the denominator sign at the end.")
+        },
+        {
+          n: 5, section: T("Part A · 无计算器 (AB/BC)", "Part A · no calculator (AB/BC)"),
+          unit: "U4", topic: T("相关变化率 · 圆柱体积", "Related rates · cylinder volume"),
+          prompt: T("圆柱半径以 $2$ 单位/秒增长，高以 $5$ 单位/秒缩短。用 $r,h$ 表示体积 $V=\\pi r^2h$ 的变化率。", "A cylinder's radius grows at $2$ units/sec and its height shrinks at $5$ units/sec. Express $\\frac{dV}{dt}$ in terms of $r$ and $h$, given $V=\\pi r^2h$."),
+          choices: [
+            { key: "A", text: T("$-20\\pi r$", "$-20\\pi r$") },
+            { key: "B", text: T("$-2\\pi rh$", "$-2\\pi rh$") },
+            { key: "C", text: T("$4\\pi rh-5\\pi r^2$", "$4\\pi rh-5\\pi r^2$") },
+            { key: "D", text: T("$4\\pi rh+5\\pi r^2$", "$4\\pi rh+5\\pi r^2$") }
+          ],
+          answer: "C",
+          approach: [
+            T("对 $V=\\pi r^2h$ 用乘积法则：$\\frac{dV}{dt}=\\pi(2r\\frac{dr}{dt}h+r^2\\frac{dh}{dt})$。", "Apply the product rule: $\\frac{dV}{dt}=\\pi(2r\\frac{dr}{dt}h+r^2\\frac{dh}{dt})$."),
+            T("代入 $\\frac{dr}{dt}=2$、$\\frac{dh}{dt}=-5$，得 $4\\pi rh-5\\pi r^2$。", "Substitute $\\frac{dr}{dt}=2$ and $\\frac{dh}{dt}=-5$ to get $4\\pi rh-5\\pi r^2$."),
+            T("半径增长贡献为正、高度缩短贡献为负，符号也能自查。", "Growth in radius contributes positively, shrinking height negatively—a sign sanity check.")
+          ],
+          traps: [
+            T("D：忽略「高度 decreasing」的负号。", "D: ignored that the height is decreasing."),
+            T("B：把 $r^2$ 直接当成 $r$ 求导。", "B: differentiated $r^2$ as $r$.")
+          ],
+          pitfalls: [T("题目没给 $r,h$ 的具体值时，答案就该是含 $r,h$ 的式子，不要硬凑数字。", "When no specific $r,h$ are given, the answer is an expression in $r,h$; do not invent numbers.")],
+          takeaway: T("相关变化率：先写几何公式，再对时间求导，最后代带符号的速率。", "Related rates: geometry formula first, differentiate with respect to time, then substitute signed rates.")
+        },
+        {
+          n: 6, section: T("Part A · 无计算器 (AB/BC)", "Part A · no calculator (AB/BC)"),
+          unit: "U6", topic: T("黎曼和的极限", "Limit of Riemann sums"),
+          prompt: T("哪一个极限等于 $\\int_2^6\\sqrt{x}\\,dx$？", "Which limit equals $\\int_2^6\\sqrt{x}\\,dx$?"),
+          choices: [
+            { key: "A", text: T("$\\lim_{n\\to\\infty}\\sum_{k=1}^n\\frac4n\\sqrt{\\frac{4k}{n}}$", "$\\lim_{n\\to\\infty}\\sum_{k=1}^n\\frac4n\\sqrt{\\frac{4k}{n}}$") },
+            { key: "B", text: T("$\\lim_{n\\to\\infty}\\sum_{k=1}^n\\frac6n\\sqrt{\\frac{6k}{n}}$", "$\\lim_{n\\to\\infty}\\sum_{k=1}^n\\frac6n\\sqrt{\\frac{6k}{n}}$") },
+            { key: "C", text: T("$\\lim_{n\\to\\infty}\\sum_{k=1}^n\\frac4n\\sqrt{2+\\frac{4k}{n}}$", "$\\lim_{n\\to\\infty}\\sum_{k=1}^n\\frac4n\\sqrt{2+\\frac{4k}{n}}$") },
+            { key: "D", text: T("$\\lim_{n\\to\\infty}\\sum_{k=1}^n\\frac4n\\sqrt{2+\\frac{6k}{n}}$", "$\\lim_{n\\to\\infty}\\sum_{k=1}^n\\frac4n\\sqrt{2+\\frac{6k}{n}}$") }
+          ],
+          answer: "C",
+          approach: [
+            T("区间长度 $6-2=4$，所以 $\\Delta x=\\frac4n$，立刻删掉 B。", "The interval length is $6-2=4$, so $\\Delta x=\\frac4n$; eliminate B."),
+            T("右端点 $x_k=2+k\\Delta x=2+\\frac{4k}{n}$，被积函数是 $\\sqrt{x_k}$，所以选 C。", "Right endpoints are $x_k=2+k\\Delta x=2+\\frac{4k}{n}$, and the integrand is $\\sqrt{x_k}$, giving C.")
+          ],
+          traps: [
+            T("A：把 $x_k$ 写成 $\\frac{4k}{n}$，相当于区间从 0 开始。", "A: wrote $x_k=\\frac{4k}{n}$, which starts the interval at 0."),
+            T("D：$\\Delta x$ 和步长里的系数不一致（4 与 6 混用）。", "D: mismatched $\\Delta x$ and the endpoint coefficient (4 vs 6).")
+          ],
+          pitfalls: [T("右端点从 $k=1$ 开始、左端点从 $k=0$ 开始；看清求和下标。", "Right endpoints start at $k=1$, left endpoints at $k=0$; read the summation index.")],
+          takeaway: T("黎曼和三件事：$\\Delta x=\\frac{b-a}{n}$、$x_k=a+k\\Delta x$、函数值 $f(x_k)$。", "Riemann-sum checklist: $\\Delta x=\\frac{b-a}{n}$, $x_k=a+k\\Delta x$, and the value $f(x_k)$.")
+        },
+        {
+          n: 7, section: T("Part A · 无计算器 (AB/BC)", "Part A · no calculator (AB/BC)"),
+          unit: "U6", topic: T("微积分基本定理 · 累积函数", "FTC · accumulation function"),
+          prompt: T("连续函数 $g$ 的图像在 $[0,8]$ 上于 $[0,1]$、$[3,7]$ 位于 $x$ 轴上方，其余在下方。若 $h(x)=\\int_3^x g(t)\\,dt$，$h$ 在哪些区间递增？", "A continuous function $g$ is above the $x$-axis on $[0,1]$ and $[3,7]$, and below it elsewhere on $[0,8]$. If $h(x)=\\int_3^x g(t)\\,dt$, where is $h$ increasing?"),
+          choices: [
+            { key: "A", text: T("只有 $[2,5]$", "Only $[2,5]$") },
+            { key: "B", text: T("$[1,7]$", "$[1,7]$") },
+            { key: "C", text: T("$[0,1]$ 和 $[3,7]$", "$[0,1]$ and $[3,7]$") },
+            { key: "D", text: T("$[1,3]$ 和 $[7,8]$", "$[1,3]$ and $[7,8]$") }
+          ],
+          answer: "C",
+          approach: [
+            T("由 FTC，$h'(x)=g(x)$，所以 $h$ 递增当且仅当 $g(x)>0$。", "By the FTC, $h'(x)=g(x)$; $h$ increases exactly where $g(x)>0$."),
+            T("图中 $g>0$ 在 $[0,1]$ 与 $[3,7]$，下限 3 不影响导数符号。", "The graph shows $g>0$ on $[0,1]$ and $[3,7]$; the lower limit 3 does not affect $h'$.")
+          ],
+          traps: [
+            T("D：把「$g<0$ 的区间」当成 $h$ 递增的区间。", "D: mistaken the intervals where $g<0$ for where $h$ increases."),
+            T("A：凭图像整体形状猜区间，没有逐点看 $g$ 的符号。", "A: guessed from the overall shape instead of checking the sign of $g$.")
+          ],
+          pitfalls: [T("下限是常数 3，不是变量；别写成 $h'=g(x)-g(3)$。", "The lower limit is the constant 3; do not write $h'=g(x)-g(3)$.")],
+          takeaway: T("累积函数 $h(x)=\\int_a^x g$ 的增减只看 $g$ 的正负，与下限 $a$ 无关。", "For $h(x)=\\int_a^x g$, monotonicity depends only on the sign of $g$, not on the constant lower limit.")
+        },
+        {
+          n: 8, section: T("Part A · 无计算器 (AB/BC)", "Part A · no calculator (AB/BC)"),
+          unit: "U6", topic: T("换元积分 · 根式", "Substitution · radical"),
+          prompt: T("求 $\\int\\frac{x}{\\sqrt{1-9x^2}}\\,dx$。", "Evaluate $\\int\\frac{x}{\\sqrt{1-9x^2}}\\,dx$."),
+          choices: [
+            { key: "A", text: T("$-\\frac19\\sqrt{1-9x^2}+C$", "$-\\frac19\\sqrt{1-9x^2}+C$") },
+            { key: "B", text: T("$-\\frac1{18}\\ln\\sqrt{1-9x^2}+C$", "$-\\frac1{18}\\ln\\sqrt{1-9x^2}+C$") },
+            { key: "C", text: T("$\\frac13\\arcsin(3x)+C$", "$\\frac13\\arcsin(3x)+C$") },
+            { key: "D", text: T("$\\frac{x}{3}\\arcsin(3x)+C$", "$\\frac{x}{3}\\arcsin(3x)+C$") }
+          ],
+          answer: "A",
+          approach: [
+            T("令 $u=1-9x^2$，则 $du=-18x\\,dx$，即 $x\\,dx=-\\frac1{18}du$。", "Let $u=1-9x^2$, so $du=-18x\\,dx$ and $x\\,dx=-\\frac1{18}du$."),
+            T("原式 $=-\\frac1{18}\\int u^{-1/2}du=-\\frac19u^{1/2}+C=-\\frac19\\sqrt{1-9x^2}+C$。", "The integral becomes $-\\frac1{18}\\int u^{-1/2}du=-\\frac19u^{1/2}+C=-\\frac19\\sqrt{1-9x^2}+C$.")
+          ],
+          traps: [
+            T("B：把幂 $-1/2$ 当成 $-1$ 去取对数。", "B: treated the power $-\\frac12$ as $-1$ and integrated to a logarithm."),
+            T("C：这是 $\\int\\frac{1}{\\sqrt{1-9x^2}}dx$ 的结果，分子多了 $x$ 就不对。", "C: that is the result for $\\int\\frac{1}{\\sqrt{1-9x^2}}dx$; the numerator here has an extra $x$.")
+          ],
+          pitfalls: [T("换元后别漏 $-18$ 这个系数；可以求导验算：$-\\frac19\\cdot\\frac{-18x}{2\\sqrt{1-9x^2}}=\\frac{x}{\\sqrt{1-9x^2}}$。", "Do not lose the $-18$ factor; verify by differentiating to recover the integrand.")],
+          takeaway: T("看到「分子是分母内部的导数（差一个常数）」，优先换元而不是套反三角公式。", "When the numerator is (a multiple of) the derivative of the inner expression, substitute instead of reaching for an inverse-trig formula.")
+        },
+        {
+          n: 9, section: T("Part A · 无计算器 (AB/BC)", "Part A · no calculator (AB/BC)"),
+          unit: "U7", topic: T("斜率场 · 微分方程识别", "Slope field · identify the DE"),
+          prompt: T("斜率场中，水平线段出现在 $y=2$ 与 $y=-2$，且 $y>2$ 时斜率为正、$-2<y<2$ 时为负。它对应哪个微分方程？", "A slope field has horizontal segments at $y=2$ and $y=-2$; slopes are positive for $y>2$ and negative for $-2<y<2$. Which differential equation matches?"),
+          choices: [
+            { key: "A", text: T("$\\frac{dy}{dx}=\\frac{y-2}{2}$", "$\\frac{dy}{dx}=\\frac{y-2}{2}$") },
+            { key: "B", text: T("$\\frac{dy}{dx}=\\frac{y^2-4}{4}$", "$\\frac{dy}{dx}=\\frac{y^2-4}{4}$") },
+            { key: "C", text: T("$\\frac{dy}{dx}=\\frac{x-2}{2}$", "$\\frac{dy}{dx}=\\frac{x-2}{2}$") },
+            { key: "D", text: T("$\\frac{dy}{dx}=\\frac{x^2-4}{4}$", "$\\frac{dy}{dx}=\\frac{x^2-4}{4}$") }
+          ],
+          answer: "B",
+          approach: [
+            T("同一行（固定 $y$）斜率相同，说明右端只含 $y$，先删 C、D。", "Slopes are constant along horizontal rows, so the right side depends only on $y$; eliminate C and D."),
+            T("水平线出现在 $y=\\pm2$，只有 $\\frac{y^2-4}{4}$ 在这两处为 0，故选 B。", "Horizontal segments occur at $y=\\pm2$; only $\\frac{y^2-4}{4}$ vanishes at both, so B.")
+          ],
+          traps: [
+            T("A：零斜率只在 $y=2$，解释不了 $y=-2$ 那一行也是水平。", "A: vanishes only at $y=2$, so it cannot explain the horizontal row at $y=-2$."),
+            T("C/D：斜率随 $x$ 变化，会得到竖直的「同斜率列」，与图不符。", "C/D: depend on $x$ and would produce columns of equal slope, which the field does not show.")
+          ],
+          pitfalls: [T("别只检查一条水平线；至少要验证两个不同的 $y$ 值。", "Do not check just one row; verify at least two different $y$ values.")],
+          takeaway: T("斜率场识别三步：看是否只依赖 $y$、找零斜率行、再看正负区。", "Slope-field recipe: check $y$-dependence, find zero-slope rows, then verify signs between them.")
+        },
+        {
+          n: 10, section: T("Part A · 无计算器 (AB/BC)", "Part A · no calculator (AB/BC)"),
+          unit: "U8", topic: T("横向切片求面积", "Area by horizontal slices"),
+          prompt: T("区域 $R$ 由 $x=e^y$、$x=10$、$y=1$、$y=2$ 围成。哪一个式子给出 $R$ 的面积？", "Region $R$ is bounded by $x=e^y$, $x=10$, $y=1$, and $y=2$. Which expression gives its area?"),
+          choices: [
+            { key: "A", text: T("$\\int_1^2 e^y\\,dy$", "$\\int_1^2 e^y\\,dy$") },
+            { key: "B", text: T("$\\int_e^{e^2}\\ln x\\,dx$", "$\\int_e^{e^2}\\ln x\\,dx$") },
+            { key: "C", text: T("$\\int_1^2(10-e^y)\\,dy$", "$\\int_1^2(10-e^y)\\,dy$") },
+            { key: "D", text: T("$\\int_e^{10}(\\ln x-1)\\,dx$", "$\\int_e^{10}(\\ln x-1)\\,dx$") }
+          ],
+          answer: "C",
+          approach: [
+            T("边界给的是 $x=e^y$ 与竖线 $x=10$，横向切片最自然：右边界减左边界 $=10-e^y$。", "With boundaries given as $x=e^y$ and the vertical line $x=10$, horizontal slices are natural: right minus left is $10-e^y$."),
+            T("$y$ 从 1 到 2，所以面积 $=\\int_1^2(10-e^y)\\,dy$。", "As $y$ runs from 1 to 2, the area is $\\int_1^2(10-e^y)\\,dy$.")
+          ],
+          traps: [
+            T("A：只积分左边界，忘了减去 $e^y$。", "A: integrated the left boundary alone instead of subtracting $e^y$."),
+            T("B/D：用 $x$ 切片时上下界写错，正确竖切要分段。", "B/D: wrong limits for vertical slices; a correct $x$-slice solution needs splitting.")
+          ],
+          pitfalls: [T("别盲目改成 $x$ 切片；题目给 $x=$ 形式的边界时，横向切片通常更快。", "Do not reflexively switch to $x$-slices; when boundaries are given as $x=$ functions, horizontal slices are usually easier.")],
+          takeaway: T("面积题先问「哪条边更好写」：横向切片就是 $\\int(\\text{right}-\\text{left})\\,dy$（右减左）。", "For area, ask which boundaries are easiest: horizontal slices are $\\int(\\text{right}-\\text{left})\\,dy$.")
+        }
+      ]
+    }
   };
 })();
