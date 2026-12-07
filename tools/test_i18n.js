@@ -95,15 +95,18 @@ for (const mode of ["derivative", "integral", "limit", "series"]) {
   checks++;
 }
 
-// About 页：中英入口、视图与状态恢复都要存在。
+// About 页：保持精简，只留简介、AP 5 分和 LA Helper 链接。
 assert.ok(html.includes('data-view="about"') && html.includes('id="viewAbout"'), "缺少 About 页入口或视图");
-assert.ok(html.includes("data-i18n>内容草稿 · 待打磨"), "About 页缺少草稿标记");
-assert.equal(I.t("关于"), "About", "About 页签缺英文");
-assert.equal(I.t("隐私与离线"), "Privacy & offline", "About 正文缺英文");
+assert.ok(html.includes("data-i18n>AP Calculus BC 分步计算器"), "About 页缺少简介");
+assert.ok(html.includes("data-i18n>作者 AP 微积分 BC：5 分"), "About 页缺少 AP 5 分说明");
+assert.ok(html.includes("github.com/Franky100-pig/LA-Helper"), "About 页缺少 LA Helper 链接");
+assert.ok(!html.includes("内容草稿"), "About 页不应再显示草稿标记");
+assert.equal(I.t("AP Calculus BC 分步计算器"), "Step-by-step AP Calculus BC calculator", "About 简介缺英文");
+assert.equal(I.t("作者 AP 微积分 BC：5 分"), "Author: AP Calculus BC 5", "About 作者信息缺英文");
 const appSrcForAbout = read("app.js");
 assert.ok(/\$\("viewAbout"\)\.hidden = view !== "about"/.test(appSrcForAbout), "About 视图未接入切换");
 assert.ok(/exam\.view === "about"/.test(appSrcForAbout), "About 视图无法刷新后恢复");
-checks += 6;
+checks += 9;
 
 // 讲义英文版：73 篇齐全、无中文残留，且公式仍可被 KaTeX 解析。
 const notesWindow = { BC_I18N: { getLang: () => "en" } };

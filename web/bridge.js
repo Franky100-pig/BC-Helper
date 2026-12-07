@@ -206,7 +206,7 @@ function notifyReady(err) {
 function onWorkerMessage(event) {
   const msg = event.data || {};
   if (msg.type === "progress") {
-    if (msg.status) setStatus(t(msg.status));
+    if (msg.status) setStatus(t("加载中…"));
     if (typeof msg.pct === "number") setProgress(msg.pct);
     if (typeof window.BC.onProgress === "function") {
       window.BC.onProgress(Object.assign({}, msg, { status: t(msg.status) }));
@@ -217,7 +217,7 @@ function onWorkerMessage(event) {
     window.BC.ready = true;
     window.BC.error = null;
     setProgress(100);
-    setStatus(t("引擎已就绪 · SymPy 在后台运行，页面不卡顿"), "ready");
+    setStatus(t("就绪"), "ready");
     primeEngineCache();   // 引擎已在本地跑起来，此刻补缓存不与首次下载抢带宽
     reportCacheStatus(true);
     const computeBtn = document.getElementById("compute");
@@ -341,7 +341,7 @@ function boot() {
         setStatus(t("后台引擎不可用，正在退回主线程…"));
         bootPromise = bootInline();
       };
-      setStatus(t("正在后台启动计算引擎（页面可继续使用）…"));
+      setStatus(t("加载中…"));
       worker.postMessage({
         type: "boot",
         coreFiles: window.BC_CORE_FILES || {},
