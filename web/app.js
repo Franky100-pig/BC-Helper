@@ -289,14 +289,14 @@ async function compute() {
   $("answerBox").className = "answer placeholder";
   $("stepsBox").innerHTML = "";
   try {
-    // 引擎按需启动：第一次点「计算」才下载 / 编译 SymPy，页面其余功能不受影响。
-    // ensureReady 在引擎就绪后 resolve，本次点击会排队等它，而不是被丢掉。
+    // 引擎已随页面打开在 Worker 里启动；ensureReady 让点得过早的计算排队等它，
+    // 而不是被丢掉。
     if (!(window.BC && window.BC.ready)) {
       if (!window.BC || typeof window.BC.ensureReady !== "function") {
         renderError(uiT("推导引擎脚本未加载，请刷新页面重试。"));
         return;
       }
-      $("answerBox").textContent = uiT("首次计算：正在后台启动推导引擎，启动后会自动算出结果…");
+      $("answerBox").textContent = uiT("引擎还在后台启动，就绪后会自动算出结果…");
       if (computeBtn) computeBtn.disabled = true;
       // 把引擎的分阶段进度实时显示出来，避免「干等 20 秒」的错觉。
       const answer = $("answerBox");

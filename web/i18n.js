@@ -51,7 +51,7 @@
     "找到 ": "Found ",
     " 篇讲义 · 匹配标题与正文": " notes · title and full text",
     "没有匹配的讲义，换个关键词试试。": "No matching notes — try another keyword.",
-    "推导引擎按需启动 · 点「计算」时才加载（首次约 20 秒，讲义和考场模式立即能用）": "Engine loads on demand · starts on first Calculate (about 20 seconds the first time; Notes and Exam mode work instantly)",
+    "推导引擎正在后台启动 · 打开即加载（首次约 20 秒，讲义和考场模式立即能用）": "Engine starts in the background on open (about 20 seconds the first time; Notes and Exam mode work instantly)",
     "求导": "Derivative",
     "积分": "Integral",
     "输入": "Input",
@@ -113,7 +113,7 @@
 
     /* ---------- 计算过程提示 ---------- */
     "推导引擎脚本未加载，请刷新页面重试。": "Engine script failed to load; refresh and try again.",
-    "首次计算：正在后台启动推导引擎，启动后会自动算出结果…": "First calculation: starting the engine in the background; your result will appear automatically…",
+    "引擎还在后台启动，就绪后会自动算出结果…": "The engine is still starting in the background; your result will appear automatically…",
     "首次启动（": "First launch (",
     "%）：": "%): ",
     "计算中…": "Calculating…",

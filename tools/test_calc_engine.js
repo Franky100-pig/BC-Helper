@@ -101,15 +101,15 @@ assert.strictEqual(calc.graphSource("d/dx(max(2,3),1)"), "max(2,3)", "graphSourc
 assert.strictEqual(calc.graphSource(""), "", "graphSource-空输入");
 passed += 5;
 
-// 引擎按需启动：bridge 不再在页面加载时自动 boot，compute 会 await ensureReady
+// 引擎打开即启动：bridge 在页面加载时 boot，compute 仍 await ensureReady 兜底
 const fs = require("fs");
 const path = require("path");
 const bridgeSrc = fs.readFileSync(path.join(__dirname, "../web/bridge.js"), "utf8");
 const appSrc = fs.readFileSync(path.join(__dirname, "../web/app.js"), "utf8");
 const htmlSrc = fs.readFileSync(path.join(__dirname, "../web/index.html"), "utf8");
 assert.ok(/window\.BC\.ensureReady\s*=/.test(bridgeSrc), "bridge 缺少 ensureReady 接口");
-assert.ok(!/\nboot\(\);\s*$/m.test(bridgeSrc.replace(/\/\/.*$/gm, "")),
-  "bridge 不应在加载时自动 boot()");
+assert.ok(/\nboot\(\);\s*$/m.test(bridgeSrc.replace(/\/\/.*$/gm, "")),
+  "bridge 应在页面加载时自动 boot()");
 assert.ok(/await window\.BC\.ensureReady\(\)/.test(appSrc), "compute 未等待引擎就绪");
 assert.ok(/id="compute"[^>]*class="primary"[^>]*>\s*计算/.test(htmlSrc) &&
   !/id="compute"[^>]*disabled/.test(htmlSrc), "计算按钮不应初始 disabled");
@@ -124,7 +124,7 @@ assert.ok(!/cdn\.jsdelivr/.test(srcOrder[0] || ""), "国内常墙的 cdn.jsdeliv
 assert.ok(/cdn\.jsdelivr/.test(srcOrder[srcOrder.length - 1] || ""), "cdn.jsdelivr.net 应作为最后兜底");
 assert.ok(/function primeEngineCache/.test(bridgeSrc), "缺少引擎缓存预热函数");
 assert.ok(/postMessage\(\{ type: "BC_CACHE_PRIME" \}\)/.test(bridgeSrc), "未向 SW 发缓存预热消息");
-assert.ok(/requestIdleCallback|warmCacheWhenIdle/.test(bridgeSrc), "页面空闲时未触发缓存预热");
+assert.ok(/window\.BC\.boot\s*=\s*boot/.test(bridgeSrc), "未暴露手动启动/重启引擎入口");
 assert.ok(/window\.BC\.onProgress/.test(bridgeSrc), "bridge 未转发引擎进度");
 assert.ok(/window\.BC\.onProgress/.test(appSrc), "app 未消费引擎进度");
 passed += 8;

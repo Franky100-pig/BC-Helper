@@ -35,8 +35,7 @@ function setStatus(msg, kind) {
 }
 
 /* 让 SW 在后台把引擎文件（约 19 MB）写进 Cache Storage。
- * 页面一加载就空闲预热：用户看讲义 / 首页的这几秒，引擎已在后台下载，
- * 等第一次点「计算」时多半已缓存好，只剩 WASM 编译 + import，不用干等下载。
+ * 页面打开就会在 Worker 里启动引擎；引擎就绪后立刻补齐缓存，供下次离线使用。
  * SW 里的 cacheFirst 保证已缓存的文件不会重复下载，可安全重复调用。 */
 function primeEngineCache() {
   if (!navigator.serviceWorker) return;
@@ -196,9 +195,9 @@ function failBoot(message) {
   if (bootResolve) { bootResolve(); bootResolve = null; }
 }
 
-/* 按需启动：页面加载时不再编译 WASM。第一次点「计算」才 boot，讲义和考场
- * 模式（纯 JS 数值引擎）因此秒开。等待者队列让「首次计算」在引擎就绪后
- * 自动续跑，而不是丢掉这次点击。boot 本身幂等，重复调用安全。 */
+/* 页面打开就启动：boot 把 WASM 编译 + SymPy import 放进 Worker，不占主线程。
+ * 等待者队列让还没就绪时的「计算」自动排队，而不是丢掉这次点击。
+ * boot 本身幂等，重复调用安全。 */
 const readyWaiters = [];
 function notifyReady(err) {
   readyWaiters.splice(0).forEach((fn) => fn(err));
@@ -307,6 +306,7 @@ function bootInline() {
       window.BC.ready = true;
       setProgress(100);
       setStatus(t("引擎已就绪 · SymPy 在本地运行"), "ready");
+      primeEngineCache();
       reportCacheStatus(true);
       const computeBtn = document.getElementById("compute");
       if (computeBtn) computeBtn.disabled = false;
@@ -361,8 +361,8 @@ function boot() {
   return started;
 }
 
-/* 按需启动：返回 Promise，就绪时 resolve，失败时 reject。
- * 页面加载不再自动 boot —— 第一次求导 / 积分点「计算」时才触发。 */
+/* 等待引擎就绪：返回 Promise，就绪时 resolve，失败时 reject。
+ * 启动已由页面加载触发；compute 仍 await 它，以防用户点得比引擎快。 */
 window.BC.ensureReady = () => new Promise((resolve, reject) => {
   if (window.BC.ready) { resolve(); return; }
   if (window.BC.error) { reject(new Error(window.BC.error)); return; }
@@ -371,13 +371,8 @@ window.BC.ensureReady = () => new Promise((resolve, reject) => {
 });
 
 window.BC.retry = boot;
-// 不再在页面加载时自动启动引擎；由第一次「计算」经 ensureReady 触发。
+window.BC.boot = boot;
 
-// 但引擎文件（19 MB）可以在空闲时后台预下载到 Cache Storage：这不启动 WASM
-// 编译，不占主线程，纯网络 IO。用户看首页 / 讲义的几秒里引擎就下好了，
-// 首次点「计算」只剩编译 + import，等待时间大幅缩短。
-(function warmCacheWhenIdle() {
-  const run = () => primeEngineCache();
-  if (typeof requestIdleCallback === "function") requestIdleCallback(run, { timeout: 2000 });
-  else setTimeout(run, 1200);
-})();
+// 页面打开就启动引擎：WASM 编译与 SymPy import 都在 Worker 里，主线程照常响应。
+// 缓存预热统一放到 ready 之后，避免和首次下载抢同一批 19 MB 文件。
+boot();

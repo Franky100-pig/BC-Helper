@@ -1,5 +1,5 @@
 "use strict";
-/* SymPy 引擎跑在 Web Worker 里：由第一次「计算」按需触发，WASM 编译 + import
+/* SymPy 引擎跑在 Web Worker 里：页面打开就启动，WASM 编译 + import
  * 不占主线程，整个启动期间讲义、考场计算器、Desmos 都能正常操作。 */
 
 const TIMEOUT_MS = 120000;
