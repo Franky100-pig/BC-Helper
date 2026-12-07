@@ -672,6 +672,270 @@
           ],
           pitfalls: [T("别盲目改成 $x$ 切片；题目给 $x=$ 形式的边界时，横向切片通常更快。", "Do not reflexively switch to $x$-slices; when boundaries are given as $x=$ functions, horizontal slices are usually easier.")],
           takeaway: T("面积题先问「哪条边更好写」：横向切片就是 $\\int(\\text{right}-\\text{left})\\,dy$（右减左）。", "For area, ask which boundaries are easiest: horizontal slices are $\\int(\\text{right}-\\text{left})\\,dy$.")
+        },
+        {
+          n: 11, section: T("Part B · 可用计算器 (AB/BC)", "Part B · calculator allowed (AB/BC)"),
+          unit: "U1", topic: T("图像 · 右极限", "Graphs · one-sided limits"),
+          prompt: T("函数 $f$ 的图像在 $x=1$ 处：右支趋近空心点 $(1,2)$，实心点在 $(1,-1)$，左支趋近 $-2$。求 $\\lim_{x\\to1^+}f(x)$。", "The graph of $f$ has a right branch approaching an open circle at $(1,2)$, a filled dot at $(1,-1)$, and a left branch approaching $-2$. Find $\\lim_{x\\to1^+}f(x)$."),
+          choices: [
+            { key: "A", text: T("$-2$", "$-2$") },
+            { key: "B", text: T("$-1$", "$-1$") },
+            { key: "C", text: T("$2$", "$2$") },
+            { key: "D", text: T("极限不存在", "The limit does not exist") }
+          ],
+          answer: "C",
+          approach: [
+            T("$x\\to1^+$ 只看 $x>1$ 的分支，沿右支走到空心点，纵坐标是 $2$。", "For $x\\to1^+$, follow only the branch with $x>1$; it approaches the open circle at height $2$."),
+            T("空心点不影响极限；实心点 $(1,-1)$ 只是 $f(1)$ 的值。", "The open circle does not block the limit; the filled dot is merely $f(1)$.")
+          ],
+          traps: [
+            T("A：看了左极限；B：把函数值当成极限。", "A: read the left-hand limit; B: confused the function value with the limit."),
+            T("D：看到左右极限不同就判「不存在」，但题目只问右极限。", "D: saw unequal two-sided limits and declared DNE, but only the right limit was asked.")
+          ],
+          pitfalls: [T("上标 $+$ 和 $-$ 决定只看哪一侧；细看题面再动笔。", "The superscript $+$ or $-$ decides which side to read; check the notation before answering.")],
+          takeaway: T("右极限看右边、左极限看左边、函数值看实心点——三件事分开看。", "Right limit = right branch, left limit = left branch, function value = filled dot. Keep them separate.")
+        },
+        {
+          n: 12, section: T("Part B · 可用计算器 (AB/BC)", "Part B · calculator allowed (AB/BC)"),
+          unit: "U4", topic: T("运动学 · 速度求导", "Kinematics · derivative of velocity"),
+          prompt: T("质点速度 $v(t)=1.3t\\ln(0.2t+0.4)$（$t\\ge0$）。求 $t=1.2$ 时的加速度。", "A particle's velocity is $v(t)=1.3t\\ln(0.2t+0.4)$ for $t\\ge0$. Find its acceleration at $t=1.2$."),
+          choices: [
+            { key: "A", text: T("$-0.580$", "$-0.580$") },
+            { key: "B", text: T("$-0.548$", "$-0.548$") },
+            { key: "C", text: T("$-0.093$", "$-0.093$") },
+            { key: "D", text: T("$0.660$", "$0.660$") }
+          ],
+          answer: "C",
+          approach: [
+            T("加速度是 $v'$，对 $1.3t\\ln(0.2t+0.4)$ 用乘积法则：$v'=1.3\\ln(0.2t+0.4)+1.3t\\cdot\\frac{0.2}{0.2t+0.4}$。", "Acceleration is $v'$. Product rule: $v'=1.3\\ln(0.2t+0.4)+1.3t\\cdot\\frac{0.2}{0.2t+0.4}$."),
+            T("代入 $t=1.2$：$1.3\\ln(0.64)+\\frac{0.312}{0.64}\\approx-0.580+0.488=-0.093$。", "At $t=1.2$: $1.3\\ln(0.64)+\\frac{0.312}{0.64}\\approx-0.580+0.488=-0.093$.")
+          ],
+          traps: [
+            T("A：只算了 $1.3\\ln(0.64)$，漏掉乘积法则第二项。", "A: computed only $1.3\\ln(0.64)$, omitting the second product-rule term."),
+            T("B：内层 $0.2t+0.4$ 的导数漏乘 $0.2$。", "B: forgot the factor $0.2$ from the derivative of $0.2t+0.4$.")
+          ],
+          pitfalls: [T("计算器题也要写导数式；只按出数字无法在选项接近时判断是哪一步错了。", "Write the derivative even on calculator questions; a bare number cannot tell you which step went wrong when choices are close.")],
+          takeaway: T("速度求导得加速度；$t\\ln(at+b)$ 的乘积法则两项都不能丢。", "Differentiate velocity for acceleration; both terms of $\\frac{d}{dt}[t\\ln(at+b)]$ matter.")
+        },
+        {
+          n: 13, section: T("Part B · 可用计算器 (AB/BC)", "Part B · calculator allowed (AB/BC)"),
+          unit: "U5", topic: T("平均值定理 · 符号判断", "Mean Value Theorem · sign reasoning"),
+          prompt: T("二阶可导函数 $f$ 的 $f'$ 在 $x=-1,0,2,4,5$ 处分别为 $11,9,8,5,2$。哪项必然正确？", "A twice-differentiable $f$ has $f'$ values $11,9,8,5,2$ at $x=-1,0,2,4,5$. Which statement must be true?"),
+          choices: [
+            { key: "A", text: T("$f$ 在 $-1\\le x\\le5$ 上递增", "$f$ is increasing on $-1\\le x\\le5$") },
+            { key: "B", text: T("$f$ 的图像在 $-1<x<5$ 上凹向下", "The graph of $f$ is concave down on $-1<x<5$") },
+            { key: "C", text: T("存在 $c\\in(-1,5)$ 使 $f'(c)=-\\frac32$", "There is $c\\in(-1,5)$ with $f'(c)=-\\frac32$") },
+            { key: "D", text: T("存在 $c\\in(-1,5)$ 使 $f''(c)=-\\frac32$", "There is $c\\in(-1,5)$ with $f''(c)=-\\frac32$") }
+          ],
+          answer: "D",
+          approach: [
+            T("对 $f'$ 在 $[-1,5]$ 上用平均值定理：端点斜率 $=\\frac{f'(5)-f'(-1)}{5-(-1)}=\\frac{2-11}{6}=-\\frac32$。", "Apply the MVT to $f'$ on $[-1,5]$: the endpoint slope is $\\frac{f'(5)-f'(-1)}{5-(-1)}=\\frac{2-11}{6}=-\\frac32$."),
+            T("因此存在 $c$ 使 $f''(c)=-\\frac32$；$f$ 二阶可导保证 $f'$ 满足 MVT 条件。", "Hence some $c$ has $f''(c)=-\\frac32$; twice-differentiability gives the MVT hypotheses for $f'$.")
+          ],
+          traps: [
+            T("C：把平均值定理作用在 $f'$ 上得到的 $f''$ 值，误当成 $f'$  itself 的值。", "C: mistook the MVT conclusion about $f''$ for a value of $f'$."),
+            T("A：表格里 $f'>0$ 只在采样点成立，不能保证整个区间递增。", "A: $f'>0$ at sample points does not guarantee increase on the whole interval.")
+          ],
+          pitfalls: [T("「必然成立」型题目只能用定理保证；样例点之间可能发生任何事。", "For 'must be true' questions, only theorem-backed statements count—anything can happen between sample points.")],
+          takeaway: T("表格给 $f'$ 的值却问 $f''$：先想平均值定理，算端点斜率。", "When a table of $f'$ asks about $f''$, think MVT and compute the endpoint slope.")
+        },
+        {
+          n: 14, section: T("Part B · 可用计算器 (AB/BC)", "Part B · calculator allowed (AB/BC)"),
+          unit: "U5", topic: T("拐点 · 二阶导零点", "Inflection points · zeros of $f''$"),
+          prompt: T("$f'(x)=2+(2x-8)\\sin(x+3)$。$f$ 的图像在 $0<x<9$ 上有几个拐点？", "Given $f'(x)=2+(2x-8)\\sin(x+3)$, how many inflection points does the graph of $f$ have on $0<x<9$?"),
+          choices: [
+            { key: "A", text: T("一个", "One") },
+            { key: "B", text: T("两个", "Two") },
+            { key: "C", text: T("三个", "Three") },
+            { key: "D", text: T("四个", "Four") }
+          ],
+          answer: "D",
+          approach: [
+            T("先求 $f''=2\\sin(x+3)+(2x-8)\\cos(x+3)$；拐点要求 $f''$ 变号，不只是 $f''=0$。", "Compute $f''=2\\sin(x+3)+(2x-8)\\cos(x+3)$; inflection requires a sign change, not merely $f''=0$."),
+            T("用计算器求根并按符号表检查，零点约在 $x\\approx1.35,\\,3.63,\\,5.46,\\,8.23$，四处都变号。", "Use a calculator to find roots and check signs: approximately $x\\approx1.35,\\,3.63,\\,5.46,\\,8.23$, all sign changes.")
+          ],
+          traps: [
+            T("A/B/C：漏掉靠右的零点，或把 $f'$ 的零点当成 $f''$ 的零点。", "A/B/C: missed a later root, or counted zeros of $f'$ instead of $f''$."),
+            T("只解 $f'=0$ 会完全跑偏——题目问的是图像凹凸变化。", "Solving $f'=0$ misses the point: the question asks about concavity changes.")
+          ],
+          pitfalls: [T("计算器求根要覆盖整个区间 $(0,9)$，别只看前两个波峰。", "Cover the entire interval $(0,9)$ when root-finding; do not stop after the first two crossings.")],
+          takeaway: T("拐点 = $f''$ 变号；先写对 $f''$，再用计算器数符号变化。", "Inflection = sign change of $f''$; write $f''$ correctly, then count sign changes with a calculator.")
+        },
+        {
+          n: 15, section: T("Part B · 可用计算器 (AB/BC)", "Part B · calculator allowed (AB/BC)"),
+          unit: "U8", topic: T("累积量 · 指数速率积分", "Accumulation · integral of exponential rate"),
+          prompt: T("蜂蜜以 $r(t)=4e^{-0.35t}$ 盎司/分钟流入漏斗，$t$ 以分钟计。$t=0$ 到 $t=3$ 共流入多少盎司？", "Honey is poured at $r(t)=4e^{-0.35t}$ oz/min. How many ounces are poured from $t=0$ to $t=3$?"),
+          choices: [
+            { key: "A", text: T("$0.910$", "$0.910$") },
+            { key: "B", text: T("$1.400$", "$1.400$") },
+            { key: "C", text: T("$2.600$", "$2.600$") },
+            { key: "D", text: T("$7.429$", "$7.429$") }
+          ],
+          answer: "D",
+          approach: [
+            T("总量是速率的积分：$\\int_0^3 4e^{-0.35t}\\,dt$。", "Total amount is the integral of the rate: $\\int_0^3 4e^{-0.35t}\\,dt$."),
+            T("$=-\\frac4{0.35}\\left[e^{-0.35t}\\right]_0^3=\\frac4{0.35}(1-e^{-1.05})\\approx7.429$。", "$=-\\frac4{0.35}\\left[e^{-0.35t}\\right]_0^3=\\frac4{0.35}(1-e^{-1.05})\\approx7.429$.")
+          ],
+          traps: [
+            T("A：这是 $r(3)$——某一时刻的速率，不是三分钟的总量。", "A: that is $r(3)$, a rate at one instant, not the three-minute total."),
+            T("C：把指数系数 $0.35$ 误当成总量算出。", "C: came from mishandling the exponent coefficient $0.35$.")
+          ],
+          pitfalls: [T("单位核对：速率是盎司/分钟，积分后才是盎司。", "Check units: the rate is oz/min; only after integration do you get ounces.")],
+          takeaway: T("「多少量」= 积分速率；「某时刻多快」= 直接代 $t$。", "'How much' integrates the rate; 'how fast at time $t$' substitutes into the rate.")
+        },
+        {
+          n: 16, section: T("Part A · 无计算器 (BC only)", "Part A · no calculator (BC only)"),
+          unit: "U6", topic: T("分部积分 · 由表格取值", "Integration by parts · table values"),
+          prompt: T("表格给出 $f(2)=4,\\,f(5)=7,\\,f'(2)=2,\\,f'(5)=3$，且 $\\int_2^5 f(x)\\,dx=14$。求 $\\int_2^5 x f'(x)\\,dx$。", "A table gives $f(2)=4,\\,f(5)=7,\\,f'(2)=2,\\,f'(5)=3$, and $\\int_2^5 f(x)\\,dx=14$. Find $\\int_2^5 x f'(x)\\,dx$."),
+          choices: [
+            { key: "A", text: T("$13$", "$13$") },
+            { key: "B", text: T("$27$", "$27$") },
+            { key: "C", text: T("$\\frac{63}{2}$", "$\\frac{63}{2}$") },
+            { key: "D", text: T("$41$", "$41$") }
+          ],
+          answer: "A",
+          approach: [
+            T("对 $\\int x f'(x)\\,dx$ 分部积分：取 $u=x,\\,dv=f'(x)dx$，得 $xf(x)-\\int f(x)dx$。", "Integrate by parts with $u=x$, $dv=f'(x)dx$: $xf(x)-\\int f(x)dx$."),
+            T("代入上下限：$[xf(x)]_2^5=5\\cdot7-2\\cdot4=27$，再减 $\\int_2^5 f=14$，得 $27-14=13$。", "Evaluate $[xf(x)]_2^5=5\\cdot7-2\\cdot4=27$, then subtract $\\int_2^5 f=14$ to get $13$.")
+          ],
+          traps: [
+            T("B：只算了边界项 $27$，忘记减去 $\\int f$。", "B: computed only the boundary term $27$ and forgot to subtract $\\int f$."),
+            T("C：把 $f(2)=4$ 误当成 $f'(2)=2$ 参与边界项。", "C: used $f'(2)=2$ where $f(2)=4$ belongs in the boundary term.")
+          ],
+          pitfalls: [T("分部积分后先写出完整的 $[uv]_a^b-\\int v\\,du$，再查表代值。", "Write the full $[uv]_a^b-\\int v\\,du$ before substituting table values.")],
+          takeaway: T("看到 $x f'(x)$ 就想分部积分；表格里给的 $\\int f$ 正是要减掉的那一项。", "See $x f'(x)$ and think integration by parts; the tabulated $\\int f$ is exactly the term to subtract.")
+        },
+        {
+          n: 17, section: T("Part A · 无计算器 (BC only)", "Part A · no calculator (BC only)"),
+          unit: "U7", topic: T("逻辑斯谛方程 · 长期行为", "Logistic equation · long-run behavior"),
+          prompt: T("鱼群数量满足 $\\frac{dF}{dt}=0.04F\\left(1-\\frac{F}{5000}\\right)$，$F(0)=2000$。求 $\\lim_{t\\to\\infty}F(t)$。", "A fish population satisfies $\\frac{dF}{dt}=0.04F\\left(1-\\frac{F}{5000}\\right)$ with $F(0)=2000$. Find $\\lim_{t\\to\\infty}F(t)$."),
+          choices: [
+            { key: "A", text: T("$10{,}000$", "$10{,}000$") },
+            { key: "B", text: T("$5{,}000$", "$5{,}000$") },
+            { key: "C", text: T("$2{,}500$", "$2{,}500$") },
+            { key: "D", text: T("$2{,}000$", "$2{,}000$") }
+          ],
+          answer: "B",
+          approach: [
+            T("标准逻辑斯谛形式 $\\frac{dF}{dt}=kF(1-\\frac{F}{L})$ 中，$L$ 是环境容纳量。", "In the standard logistic form $\\frac{dF}{dt}=kF(1-\\frac{F}{L})$, $L$ is the carrying capacity."),
+            T("这里 $L=5000$；因 $F(0)=2000>0$，解单调递增趋于 $5000$。", "Here $L=5000$. Since $F(0)=2000>0$, the solution increases toward $5000$.")
+          ],
+          traps: [
+            T("A：把 $0.04$ 的倒数 $25$ 与系数混乘得到 $10{,}000$。", "A: mixed the growth-rate coefficient with its reciprocal to get $10{,}000$."),
+            T("D：把初值 $2000$ 当成极限；只有 $F'(0)=0$ 时才保持不变。", "D: treated the initial value as the limit; it is constant only if $F'(0)=0$.")
+          ],
+          pitfalls: [T("别解完整微分方程；逻辑斯谛题通常只读容纳量与初值符号。", "Do not solve the full DE; logistic questions usually need only the carrying capacity and the sign of the initial value.")],
+          takeaway: T("逻辑斯谛 $\\frac{dP}{dt}=kP(1-P/L)$：$L$ 就是 $P>0$ 时的长期极限。", "For logistic $\\frac{dP}{dt}=kP(1-P/L)$, $L$ is the long-run limit whenever $P>0$.")
+        },
+        {
+          n: 18, section: T("Part A · 无计算器 (BC only)", "Part A · no calculator (BC only)"),
+          unit: "U9", topic: T("参数方程 · 二阶导", "Parametric equations · second derivative"),
+          prompt: T("曲线由 $x(t)=t^2+3,\\,y(t)=\\sin(t^2)$ 定义。求用 $t$ 表示的 $\\frac{d^2y}{dx^2}$。", "A curve is given by $x(t)=t^2+3,\\,y(t)=\\sin(t^2)$. Find $\\frac{d^2y}{dx^2}$ in terms of $t$."),
+          choices: [
+            { key: "A", text: T("$-\\sin(t^2)$", "$-\\sin(t^2)$") },
+            { key: "B", text: T("$-2t\\sin(t^2)$", "$-2t\\sin(t^2)$") },
+            { key: "C", text: T("$\\cos(t^2)-2t^2\\sin(t^2)$", "$\\cos(t^2)-2t^2\\sin(t^2)$") },
+            { key: "D", text: T("$2\\cos(t^2)-4t^2\\sin(t^2)$", "$2\\cos(t^2)-4t^2\\sin(t^2)$") }
+          ],
+          answer: "A",
+          approach: [
+            T("$\\frac{dy}{dx}=\\frac{y'(t)}{x'(t)}=\\frac{2t\\cos(t^2)}{2t}=\\cos(t^2)$（$t\\ne0$，连续延拓到 $0$）。", "$\\frac{dy}{dx}=\\frac{y'(t)}{x'(t)}=\\frac{2t\\cos(t^2)}{2t}=\\cos(t^2)$ for $t\\ne0$, with continuous extension at $0$."),
+            T("再除一次 $x'(t)$：$\\frac{d^2y}{dx^2}=\\frac{-2t\\sin(t^2)}{2t}=-\\sin(t^2)$。", "Divide by $x'(t)$ again: $\\frac{d^2y}{dx^2}=\\frac{-2t\\sin(t^2)}{2t}=-\\sin(t^2)$.")
+          ],
+          traps: [
+            T("B：只对 $t$ 求导，忘了再除以 $\\frac{dx}{dt}$。", "B: differentiated with respect to $t$ but forgot to divide by $\\frac{dx}{dt}$."),
+            T("C：把 $\\frac{dy}{dx}$ 当成 $y(t)$ 直接套乘积法则。", "C: applied the product rule as if $\\frac{dy}{dx}$ were $y(t)$.")
+          ],
+          pitfalls: [T("参数二阶导必须「对 $t$ 求导后再除以 $x'(t)$」，两步都不能省。", "Parametric second derivative needs both differentiation in $t$ and division by $x'(t)$.")],
+          takeaway: T("$\\frac{d^2y}{dx^2}=\\frac{\\frac{d}{dt}(\\frac{dy}{dx})}{\\frac{dx}{dt}}$；先化简一阶导会更省事。", "$\\frac{d^2y}{dx^2}=\\frac{\\frac{d}{dt}(\\frac{dy}{dx})}{\\frac{dx}{dt}}$; simplify $\\frac{dy}{dx}$ first.")
+        },
+        {
+          n: 19, section: T("Part A · 无计算器 (BC only)", "Part A · no calculator (BC only)"),
+          unit: "U10", topic: T("级数 · 条件收敛", "Series · conditional convergence"),
+          prompt: T("下列哪个级数条件收敛？", "Which of the following series is conditionally convergent?"),
+          choices: [
+            { key: "A", text: T("$\\sum_{k=1}^{\\infty}(-1)^k\\frac{5}{k^3+1}$", "$\\sum_{k=1}^{\\infty}(-1)^k\\frac{5}{k^3+1}$") },
+            { key: "B", text: T("$\\sum_{k=1}^{\\infty}(-1)^k\\frac{5}{k+1}$", "$\\sum_{k=1}^{\\infty}(-1)^k\\frac{5}{k+1}$") },
+            { key: "C", text: T("$\\sum_{k=1}^{\\infty}(-1)^k\\frac{5k}{k+1}$", "$\\sum_{k=1}^{\\infty}(-1)^k\\frac{5k}{k+1}$") },
+            { key: "D", text: T("$\\sum_{k=1}^{\\infty}(-1)^k\\frac{5k^2}{k+1}$", "$\\sum_{k=1}^{\\infty}(-1)^k\\frac{5k^2}{k+1}$") }
+          ],
+          answer: "B",
+          approach: [
+            T("B：$\\frac{5}{k+1}$ 递减趋于 0，交错级数判别法给出收敛；但绝对值级数是 $5$ 倍调和级数，发散——正是条件收敛。", "B: $\\frac{5}{k+1}$ decreases to 0, so alternating-series test gives convergence; the absolute series is $5$ times harmonic and diverges—conditional convergence."),
+            T("先跑第 $n$ 项检验：C 的项趋于 $5$，D 的项趋于无穷，二者直接发散。", "Run the nth-term test first: C's terms tend to $5$, D's to infinity, so both diverge.")
+          ],
+          traps: [
+            T("A：绝对值级数 $\\sum\\frac{5}{k^3+1}$ 是收敛的 $p$ 级数，属于绝对收敛。", "A: the absolute series $\\sum\\frac{5}{k^3+1}$ is a convergent $p$-series—absolute convergence."),
+            T("看到交错号就选「条件收敛」是最常见的坑。", "Choosing conditional convergence just because of the alternating sign is the classic trap.")
+          ],
+          pitfalls: [T("条件收敛 = 原级数收敛 + 绝对值级数发散，两个条件缺一不可。", "Conditional convergence = original converges AND absolute series diverges; both checks are required.")],
+          takeaway: T("级数判别顺序：第 $n$ 项 → 绝对收敛 → 交错判别；别一上来就用比值。", "Series checklist: nth-term test → absolute convergence → alternating test; do not jump straight to the ratio test.")
+        },
+        {
+          n: 20, section: T("Part A · 无计算器 (BC only)", "Part A · no calculator (BC only)"),
+          unit: "U10", topic: T("Maclaurin 级数 · 逐项求导", "Maclaurin series · term-by-term differentiation"),
+          prompt: T("$f(x)=e^{2x}$。下列哪个是 $f'$ 的 Maclaurin 级数？", "Let $f(x)=e^{2x}$. Which is the Maclaurin series for $f'$?"),
+          choices: [
+            { key: "A", text: T("$1+x+\\frac{x^2}{2!}+\\cdots+\\frac{x^n}{n!}+\\cdots$", "$1+x+\\frac{x^2}{2!}+\\cdots+\\frac{x^n}{n!}+\\cdots$") },
+            { key: "B", text: T("$2+2x+\\frac{2x^2}{2!}+\\cdots+\\frac{2x^n}{n!}+\\cdots$", "$2+2x+\\frac{2x^2}{2!}+\\cdots+\\frac{2x^n}{n!}+\\cdots$") },
+            { key: "C", text: T("$1+2x+\\frac{(2x)^2}{2!}+\\cdots+\\frac{(2x)^n}{n!}+\\cdots$", "$1+2x+\\frac{(2x)^2}{2!}+\\cdots+\\frac{(2x)^n}{n!}+\\cdots$") },
+            { key: "D", text: T("$2+2(2x)+\\frac{2(2x)^2}{2!}+\\cdots+\\frac{2(2x)^n}{n!}+\\cdots$", "$2+2(2x)+\\frac{2(2x)^2}{2!}+\\cdots+\\frac{2(2x)^n}{n!}+\\cdots$") }
+          ],
+          answer: "D",
+          approach: [
+            T("先求导：$f'(x)=2e^{2x}$，别忘了链式法则的 $2$。", "Differentiate first: $f'(x)=2e^{2x}$; do not forget the chain-rule factor $2$."),
+            T("已知 $e^{2x}=\\sum_{n=0}^{\\infty}\\frac{(2x)^n}{n!}$，乘 2 得 $2+2(2x)+\\frac{2(2x)^2}{2!}+\\cdots$，即 D。", "Since $e^{2x}=\\sum_{n=0}^{\\infty}\\frac{(2x)^n}{n!}$, multiplying by 2 gives $2+2(2x)+\\frac{2(2x)^2}{2!}+\\cdots$, choice D.")
+          ],
+          traps: [
+            T("A：写成了 $e^x$ 的级数。", "A: the series for $e^x$, not $e^{2x}$."),
+            T("C：这是 $f$ 本身的级数，还没求导；B 把 $(2x)^n$ 误写成 $2x^n$。", "C: the series for $f$ itself; B incorrectly replaced $(2x)^n$ with $2x^n$.")
+          ],
+          pitfalls: [T("$(2x)^n=2^nx^n$，不能写成 $2x^n$；括号位置决定系数。", "$(2x)^n=2^nx^n$, not $2x^n$; parentheses determine the coefficient.")],
+          takeaway: T("先求导再展开（或逐项求导）都可以，但链式法则的系数必须在。", "Differentiate then expand, or differentiate term by term—either way the chain-rule factor must survive.")
+        },
+        {
+          n: 21, section: T("Part B · 可用计算器 (BC only)", "Part B · calculator allowed (BC only)"),
+          unit: "U9", topic: T("极坐标面积 · 内环", "Polar area · inner loop"),
+          prompt: T("极坐标曲线 $r=2+4\\sin\\theta$ 的内环（图中阴影）面积是多少？", "What is the area of the inner loop (shaded) of the polar curve $r=2+4\\sin\\theta$?"),
+          choices: [
+            { key: "A", text: T("$2.174$", "$2.174$") },
+            { key: "B", text: T("$2.739$", "$2.739$") },
+            { key: "C", text: T("$13.660$", "$13.660$") },
+            { key: "D", text: T("$37.699$", "$37.699$") }
+          ],
+          answer: "A",
+          approach: [
+            T("内环边界由 $r=0$ 决定：$2+4\\sin\\theta=0\\Rightarrow\\sin\\theta=-\\frac12$，即 $\\theta=\\frac{7\\pi}{6},\\frac{11\\pi}{6}$。", "The inner loop starts and ends where $r=0$: $2+4\\sin\\theta=0\\Rightarrow\\sin\\theta=-\\frac12$, so $\\theta=\\frac{7\\pi}{6},\\frac{11\\pi}{6}$."),
+            T("面积 $=\\frac12\\int_{7\\pi/6}^{11\\pi/6}(2+4\\sin\\theta)^2d\\theta=4\\pi-6\\sqrt3\\approx2.174$。", "Area $=\\frac12\\int_{7\\pi/6}^{11\\pi/6}(2+4\\sin\\theta)^2d\\theta=4\\pi-6\\sqrt3\\approx2.174$.")
+          ],
+          traps: [
+            T("C：算成了其他叶瓣/整体区域的面积；D 像是把 $r=6$ 的圆面积拿来用。", "C: area of a different lobe/region; D looks like the area of a circle with radius $6$."),
+            T("B：积分上下限取错（例如只扫了半个内环）。", "B: wrong integration limits, e.g. sweeping only half the loop.")
+          ],
+          pitfalls: [T("极坐标面积公式有 $\\frac12$；$r<0$ 时 $r^2$ 依然可用，但区间必须找对。", "The polar area formula has a factor $\\frac12$; $r^2$ works even when $r<0$, but the interval must be right.")],
+          takeaway: T("极坐标面积三件事：解 $r=0$ 找边界、$\\frac12\\int r^2$、最后核数量级。", "Polar area checklist: solve $r=0$ for bounds, use $\\frac12\\int r^2$, then sanity-check the magnitude.")
+        },
+        {
+          n: 22, section: T("Part B · 可用计算器 (BC only)", "Part B · calculator allowed (BC only)"),
+          unit: "U10", topic: T("Taylor 余项 · Lagrange 误差界", "Taylor remainder · Lagrange error bound"),
+          prompt: T("已知 $|f^{(4)}(x)|\\le\\frac{12}{5}$、$|f^{(5)}(x)|\\le\\frac32$（$0\\le x\\le2$）。$P_4$ 是 $f$ 在 $x=0$ 的四次 Taylor 多项式。哪个是能保证 $|f(2)-P_4(2)|\\le k$ 的最小 $k$？", "Given $|f^{(4)}(x)|\\le\\frac{12}{5}$ and $|f^{(5)}(x)|\\le\\frac32$ on $0\\le x\\le2$, with $P_4$ the fourth-degree Taylor polynomial at $x=0$, which is the smallest $k$ guaranteeing $|f(2)-P_4(2)|\\le k$?"),
+          choices: [
+            { key: "A", text: T("$\\frac{2^5}{5!}\\cdot\\frac32$", "$\\frac{2^5}{5!}\\cdot\\frac32$") },
+            { key: "B", text: T("$\\frac{2^5}{5!}\\cdot\\frac{12}{5}$", "$\\frac{2^5}{5!}\\cdot\\frac{12}{5}$") },
+            { key: "C", text: T("$\\frac{2^4}{4!}\\cdot\\frac32$", "$\\frac{2^4}{4!}\\cdot\\frac32$") },
+            { key: "D", text: T("$\\frac{2^4}{4!}\\cdot\\frac{12}{5}$", "$\\frac{2^4}{4!}\\cdot\\frac{12}{5}$") }
+          ],
+          answer: "A",
+          approach: [
+            T("四次多项式的余项用下一阶导数：$|R_4(x)|\\le\\frac{M|x|^{5}}{5!}$，其中 $M$ 是 $|f^{(5)}|$ 的上界。", "The remainder after degree 4 uses the next derivative: $|R_4(x)|\\le\\frac{M|x|^{5}}{5!}$ with $M$ bounding $|f^{(5)}|$."),
+            T("取 $M=\\frac32$、$x=2$，得 $k=\\frac{2^5}{5!}\\cdot\\frac32$。", "With $M=\\frac32$ and $x=2$, $k=\\frac{2^5}{5!}\\cdot\\frac32$.")
+          ],
+          traps: [
+            T("B：误用 $|f^{(4)}|$ 的上界；四阶多项式的误差要看五阶导。", "B: used the bound on $|f^{(4)}|$; the error of a degree-4 polynomial involves the fifth derivative."),
+            T("C/D：阶数写成 $4!$，那是三次多项式的余项量级。", "C/D: used $4!$, the remainder order for a degree-3 polynomial.")
+          ],
+          pitfalls: [T("「$n$ 次多项式的误差」$=(n+1)$ 阶导数、$(n+1)!$、$|x|^{n+1}$，三处同步加一。", "For a degree-$n$ polynomial, use derivative order $n+1$, factorial $(n+1)!$, and $|x|^{n+1}$—all three shift together.")],
+          takeaway: T("Taylor 误差界：次数 + 1 是导数阶、阶乘和幂次；别被题目给的多个上界迷惑。", "Taylor error bound: degree + 1 gives the derivative order, factorial, and power; ignore extra bounds the problem throws in.")
         }
       ]
     }
