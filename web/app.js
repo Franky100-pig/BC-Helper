@@ -5,6 +5,7 @@ const STORE = "bc-state-v1";
 const uiT = (s) => (window.BC_I18N ? window.BC_I18N.t(s) : s);
 const EXAMS = window.BC_EXAMS;
 let currentExam = 1;
+let currentMcq = 1;
 let lastPayload = null;
 let computing = false; // 同一时刻只允许一个 dispatch 占用 Worker
 let computeSeq = 0;    // 单调序号：只有最新一次请求的结果允许渲染
@@ -353,13 +354,16 @@ function toggleTheme() {
 
 /* ---------------- 考场模式：991 风格计算器 + Desmos ---------------- */
 const EXAM_STORE = "bc-exam-v1";
-const DEFAULT_EXAM = { expr: "sin(30)", deg: true, frac: false, ans: 0, result: "0", view: "study" };
+const DEFAULT_EXAM = { expr: "sin(30)", deg: true, frac: false, ans: 0, result: "0", view: "study",
+  papersKind: "frq", mcqAnswers: {} };
 
 function loadExam() {
   try { return Object.assign({}, DEFAULT_EXAM, JSON.parse(localStorage.getItem(EXAM_STORE) || "{}")); }
   catch (e) { return Object.assign({}, DEFAULT_EXAM); }
 }
 let exam = loadExam();
+if (exam.papersKind !== "mcq") exam.papersKind = "frq";
+if (!exam.mcqAnswers || typeof exam.mcqAnswers !== "object") exam.mcqAnswers = {};
 let graphInited = false;
 
 function saveExam() {
@@ -547,8 +551,33 @@ function initEvents() {
   const examsRoot = $("viewExams");
   if (examsRoot) {
     examsRoot.addEventListener("click", (e) => {
-      const btn = e.target.closest && e.target.closest("[data-exam]");
+      if (!e.target.closest) return;
+      const kindBtn = e.target.closest("[data-kind]");
+      if (kindBtn) {
+        exam.papersKind = kindBtn.dataset.kind === "mcq" ? "mcq" : "frq";
+        saveExam(); renderExamsPage(); return;
+      }
+      const mcqTab = e.target.closest("[data-mcq]");
+      if (mcqTab) { currentMcq = Number(mcqTab.dataset.mcq); renderExamsPage(); return; }
+      const choice = e.target.closest("[data-choice]");
+      if (choice) {
+        exam.mcqAnswers[currentMcq] = choice.dataset.choice;
+        saveExam(); renderExamsPage(); return;
+      }
+      const reset = e.target.closest("[data-reset-choice]");
+      if (reset) {
+        delete exam.mcqAnswers[currentMcq];
+        saveExam(); renderExamsPage(); return;
+      }
+      const btn = e.target.closest("[data-exam]");
       if (btn) { currentExam = Number(btn.dataset.exam); renderExamsPage(); }
+    });
+    examsRoot.addEventListener("keydown", (e) => {
+      if ((e.key === "Enter" || e.key === " ") && e.target.classList &&
+          e.target.classList.contains("exam-choice")) {
+        e.preventDefault();
+        e.target.click();
+      }
     });
   }
   const noteSearch = $("notesSearch");
@@ -724,6 +753,12 @@ function examList(items, cls) {
 
 function renderExamsPage() {
   if (!EXAMS || !EXAMS.questions || !EXAMS.questions.length) return;
+  const isMcq = exam.papersKind === "mcq" && EXAMS.mcq && EXAMS.mcq.questions && EXAMS.mcq.questions.length;
+  document.querySelectorAll("#examsKind .exam-kind-tab").forEach((tab) => {
+    tab.classList.toggle("active", tab.dataset.kind === (isMcq ? "mcq" : "frq"));
+  });
+  if (isMcq) { renderMcqPage(); return; }
+  $("mcqProgress").hidden = true;
   const lang = window.BC_I18N && window.BC_I18N.getLang ? window.BC_I18N.getLang() : "zh";
   const ptsWord = lang === "en" ? "pts" : "分";
   const meta = EXAMS.meta;
@@ -763,6 +798,79 @@ function renderExamsPage() {
     '<div class="exam-block"><h4>' + uiT("评分点") + '</h4>' +
     examList(p.scoring, "exam-scoring") + '</div></section>').join("");
   html += '<div class="card exam-takeaway">' + examMd(q.takeaway) + '</div>';
+  $("examsBody").innerHTML = html;
+}
+
+/* 选择题：点选项才展开解析，先逼自己回忆一遍再看思路。 */
+function renderMcqPage() {
+  const data = EXAMS.mcq;
+  if (!data || !data.questions.length) return;
+  const meta = data.meta;
+
+  $("examsHeader").innerHTML =
+    '<div class="card exam-hero"><h2>' + examMd(meta.title) + '</h2>' +
+    '<p>' + examMd(meta.subtitle) + '</p><p>' + examMd(meta.note) + '</p>' +
+    '<div class="exam-sources">' + (meta.sources || []).map((s) =>
+      '<a href="' + escapeHtml(s.url) + '" target="_blank" rel="noopener">' +
+      escapeHtml(examText(s.label)) + ' ↗</a>').join("") + '</div></div>';
+
+  $("examsTactics").innerHTML = (data.strategies || []).map((s) =>
+    '<section class="card exam-tactic"><h3>' + examMd(s.title) + '</h3>' +
+    '<p>' + examMd(s.body) + '</p></section>').join("");
+
+  const answered = data.questions.filter((x) => !!exam.mcqAnswers[x.n]).length;
+  const correct = data.questions.filter((x) => exam.mcqAnswers[x.n] === x.answer).length;
+  const progress = $("mcqProgress");
+  progress.hidden = false;
+  progress.textContent = uiT("已答") + " " + answered + "/" + data.questions.length +
+    " · " + uiT("正确") + " " + correct;
+
+  const q = data.questions.find((x) => x.n === currentMcq) || data.questions[0];
+  currentMcq = q.n;
+  $("examsTabs").innerHTML = data.questions.map((item) => {
+    const picked = exam.mcqAnswers[item.n];
+    const mark = picked ? (picked === item.answer ? " ✓" : " ✗") : "";
+    return '<button type="button" class="exam-tab' + (item.n === q.n ? " active" : "") +
+      '" data-mcq="' + item.n + '">Q' + item.n +
+      '<small>' + escapeHtml(item.unit) + mark + '</small></button>';
+  }).join("");
+
+  const picked = exam.mcqAnswers[q.n];
+  let html = '<div class="card exam-prompt"><b>Q' + q.n + ' · ' + examMd(q.section) +
+    ' · ' + escapeHtml(q.unit) + '</b><div>' + examMd(q.topic) + '</div>' +
+    '<div>' + examMd(q.prompt) + '</div></div>';
+
+  html += '<div class="mcq-choices">' + q.choices.map((c) => {
+    let cls = "exam-choice";
+    let mark = "";
+    if (picked) {
+      if (c.key === q.answer) { cls += " correct"; mark = "✓"; }
+      if (c.key === picked && picked !== q.answer) { cls += " wrong"; mark = "✗"; }
+    }
+    return '<div class="' + cls + '" data-choice="' + escapeHtml(c.key) +
+      '" role="button" tabindex="0"><span class="choice-key">' + escapeHtml(c.key) +
+      '</span><span>' + examMd(c.text) + '</span>' +
+      (mark ? '<span class="choice-mark">' + mark + '</span>' : '') + '</div>';
+  }).join("") + '</div>';
+
+  if (!picked) {
+    html += '<p class="mcq-progress">' + uiT("点一个选项后显示解析") + '</p>';
+  } else {
+    const ok = picked === q.answer;
+    html += '<section class="card exam-part">' +
+      '<div class="mcq-verdict ' + (ok ? "ok" : "no") + '">' +
+      (ok ? uiT("答对了") : uiT("再想想")) + ' · ' + uiT("你选了") + ' ' + escapeHtml(picked) +
+      ' · ' + uiT("正确答案") + ' ' + escapeHtml(q.answer) + '</div>' +
+      '<div class="exam-block"><h4>' + uiT("思路拆解") + '</h4><ol>' +
+      (q.approach || []).map((x) => "<li>" + examMd(x) + "</li>").join("") + '</ol></div>' +
+      '<div class="exam-block"><h4>' + uiT("干扰项分析") + '</h4><ul class="exam-pitfalls">' +
+      (q.traps || []).map((x) => "<li>" + examMd(x) + "</li>").join("") + '</ul></div>' +
+      '<div class="exam-block"><h4>' + uiT("易错点") + '</h4><ul class="exam-pitfalls">' +
+      (q.pitfalls || []).map((x) => "<li>" + examMd(x) + "</li>").join("") + '</ul></div>' +
+      '<div class="exam-takeaway">' + examMd(q.takeaway) + '</div>' +
+      '<button type="button" class="mcq-reset" data-reset-choice>' + uiT("重做本题") + '</button>' +
+      '</section>';
+  }
   $("examsBody").innerHTML = html;
 }
 

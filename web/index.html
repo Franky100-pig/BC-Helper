@@ -111,6 +111,24 @@ main { flex:1; width:100%; max-width:1120px; margin:0 auto; padding:20px 24px 36
 .exam-pitfalls li { color:var(--bad); }
 .exam-scoring li { color:var(--ok); }
 .exam-takeaway { padding:14px 18px; border-left:3px solid var(--accent); font-size:13px; line-height:1.7; }
+.exam-kind { display:flex; gap:8px; margin-bottom:16px; }
+.exam-kind-tab { padding:8px 16px; border-radius:9px; border:1px solid var(--border); background:var(--panel); color:var(--text); cursor:pointer; font-size:13px; }
+.exam-kind-tab.active { background:var(--accent); color:var(--on-accent); border-color:var(--accent); }
+.mcq-progress { font-size:12px; color:var(--muted); margin-bottom:12px; }
+.mcq-choices { display:grid; gap:8px; margin:12px 0 4px; }
+.exam-choice { display:flex; align-items:flex-start; gap:10px; padding:10px 12px; border:1px solid var(--border); border-radius:9px; background:var(--panel); cursor:pointer; font-size:13px; line-height:1.7; }
+.exam-choice:hover { border-color:var(--accent); }
+.exam-choice.correct { border-color:var(--ok); background:var(--inset); }
+.exam-choice.wrong { border-color:var(--bad); background:var(--inset); }
+.exam-choice .choice-key { flex:0 0 24px; width:24px; height:24px; display:grid; place-items:center; border-radius:6px; background:var(--inset); font-weight:700; font-size:12px; }
+.exam-choice .choice-mark { margin-left:auto; font-weight:700; white-space:nowrap; }
+.exam-choice.correct .choice-mark { color:var(--ok); }
+.exam-choice.wrong .choice-mark { color:var(--bad); }
+.mcq-verdict { font-size:13px; font-weight:700; margin-bottom:8px; }
+.mcq-verdict.ok { color:var(--ok); }
+.mcq-verdict.no { color:var(--bad); }
+.mcq-answer-line { font-size:13px; margin-bottom:10px; }
+.mcq-reset { margin-top:12px; padding:6px 12px; border-radius:8px; border:1px solid var(--border); background:var(--panel); color:var(--text); cursor:pointer; font-size:12px; }
 .notes-layout { display:grid; grid-template-columns:minmax(190px,240px) minmax(0,1fr); gap:22px; align-items:start; }
 .notes-side { position:sticky; top:16px; }
 .notes-side h3 { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.6px; margin:0 0 10px; }
@@ -341,7 +359,7 @@ footer { border-top:1px solid var(--border); padding:14px 24px; font-size:12px; 
     <button class="view-tab active" type="button" data-view="study"><span data-i18n>分步计算</span><small>Step-by-step</small></button>
     <button class="view-tab" type="button" data-view="exam"><span data-i18n>考场模式</span><small data-i18n>991 计算器 + Desmos</small></button>
     <button class="view-tab" type="button" data-view="notes"><span data-i18n>小讲义</span><small>Notes</small></button>
-    <button class="view-tab" type="button" data-view="exams"><span data-i18n>真题精讲</span><small>FRQ</small></button>
+    <button class="view-tab" type="button" data-view="exams"><span data-i18n>真题精讲</span><small>FRQ + MCQ</small></button>
     <button class="view-tab" type="button" data-view="about"><span data-i18n>关于</span><small>About</small></button>
   </div>
 
@@ -564,8 +582,13 @@ footer { border-top:1px solid var(--border); padding:14px 24px; font-size:12px; 
     </div>
   </div>
   <div id="viewExams" hidden>
+    <div id="examsKind" class="exam-kind">
+      <button type="button" class="exam-kind-tab active" data-kind="frq" data-i18n>自由回答题</button>
+      <button type="button" class="exam-kind-tab" data-kind="mcq" data-i18n>选择题</button>
+    </div>
     <div id="examsHeader"></div>
     <div id="examsTactics" class="exam-tactics"></div>
+    <div id="mcqProgress" class="mcq-progress" hidden></div>
     <div id="examsTabs" class="exam-tabs"></div>
     <div id="examsBody"></div>
   </div>
