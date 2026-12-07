@@ -182,6 +182,12 @@ assert.ok(htmlSrc.includes('src="exams.js"') && htmlSrc.includes('data-view="exa
 assert.ok(/\.\/exams\.js/.test(swSrc), "SW 未预缓存 exams.js");
 assert.ok(/"exams\.js"/.test(buildSrc), "构建脚本未纳入 exams.js");
 passed += 3;
+// 选择题交互不能只在浏览器里「看起来能用」：切页、答题状态、进度都要有回归锁。
+assert.ok(htmlSrc.includes('data-kind="mcq"') && htmlSrc.includes('id="mcqProgress"'),
+  "页面缺少 FRQ / MCQ 切换或进度条");
+assert.ok(/function renderMcqPage/.test(appSrc) && /exam\.mcqAnswers/.test(appSrc),
+  "app.js 未接入选择题答题状态");
+passed += 2;
 
 function checksIcon(name) {
   const buf = fs.readFileSync(path.join(__dirname, "../web/icons", name));

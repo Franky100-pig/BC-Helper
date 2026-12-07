@@ -164,6 +164,21 @@ for (const q of examData.questions) {
   assert.equal(q.parts.reduce((n, p) => n + p.points, 0), 9, "第 " + q.n + " 题小问分值不等于 9");
   checks += 2;
 }
+// 官方 CED 22 道样题：答案逐题对照 CED 第 216 页答案表，防止解析写对但选项标错。
+const mcq = examData.mcq;
+const officialAnswers = ["D", "B", "A", "B", "C", "C", "C", "A", "B", "C",
+  "C", "C", "D", "D", "D", "A", "B", "A", "B", "D", "A", "A"];
+assert.ok(mcq && mcq.questions.length === 22, "CED 样题应有 22 题");
+assert.equal(mcq.strategies.length, 6, "MCQ 得分策略应有 6 条");
+assert.deepEqual(mcq.questions.map((q) => q.answer), officialAnswers, "CED 官方答案表不匹配");
+checks += 3;
+for (const q of mcq.questions) {
+  assert.equal(q.choices.length, 4, "Q" + q.n + " 应有四个选项");
+  assert.ok(q.choices.some((c) => c.key === q.answer), "Q" + q.n + " 答案不在选项里");
+  assert.ok(q.approach.length && q.traps.length && q.pitfalls.length && q.takeaway,
+    "Q" + q.n + " 解析缺项");
+  checks += 3;
+}
 function walkExam(value, pathName) {
   if (typeof value === "string") {
     if (value.indexOf("$") >= 0) {
