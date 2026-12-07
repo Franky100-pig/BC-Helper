@@ -176,7 +176,12 @@ for (const icon of ["icon-192.png", "icon-512.png", "icon-maskable-512.png",
   assert.ok(fs.existsSync(path.join(__dirname, "../web/icons", icon)), "缺少图标文件：" + icon);
   checksIcon(icon);
 }
-passed += 21;
+// 真题精讲必须进入构建与离线缓存，否则页面上线后白屏。
+assert.ok(htmlSrc.includes('src="exams.js"') && htmlSrc.includes('data-view="exams"'),
+  "页面未加载真题视图");
+assert.ok(/\.\/exams\.js/.test(swSrc), "SW 未预缓存 exams.js");
+assert.ok(/"exams\.js"/.test(buildSrc), "构建脚本未纳入 exams.js");
+passed += 3;
 
 function checksIcon(name) {
   const buf = fs.readFileSync(path.join(__dirname, "../web/icons", name));

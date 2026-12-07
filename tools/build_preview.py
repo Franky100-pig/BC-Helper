@@ -41,7 +41,7 @@ def main():
     pages = {name: (web / name).read_text(encoding="utf-8")
              for name in ("index.html", "app.js", "bridge.js", "engine-worker.js",
                           "calc-engine.js", "desmos.js", "i18n.js", "notes.en.js",
-                          "notes.js", "sw.js")}
+                          "notes.js", "exams.js", "sw.js")}
     tools = ROOT / "tools"
     # 静态资源：页面源码 + core + vendor + KaTeX 下载脚本（KaTeX 版本在脚本里）。
     static_blob = (json.dumps(core, ensure_ascii=False) + "".join(pages.values()) +
@@ -62,7 +62,7 @@ def main():
     )
     html = pages["index.html"]
     for name in ("i18n.js", "core_bundle.js", "bridge.js", "app.js", "calc-engine.js",
-                 "desmos.js", "notes.en.js", "notes.js"):
+                 "desmos.js", "notes.en.js", "notes.js", "exams.js"):
         html = html.replace(
             '<script src="' + name + '"></script>',
             '<script src="' + name + query + '"></script>',
@@ -72,7 +72,7 @@ def main():
     # 其中脚本全部带版本号；离线时这些带版本号的请求必须命中缓存，否则白屏。
     versioned = ["./" + name + query for name in
                  ("i18n.js", "core_bundle.js", "bridge.js", "engine-worker.js", "app.js",
-                  "calc-engine.js", "desmos.js", "notes.en.js", "notes.js")]
+                  "calc-engine.js", "desmos.js", "notes.en.js", "notes.js", "exams.js")]
     sw = pages["sw.js"].replace(
         "/*__BC_VERSIONED__*/[]/*__BC_VERSIONED_END__*/",
         "/*__BC_VERSIONED__*/" + json.dumps(versioned) + "/*__BC_VERSIONED_END__*/",
@@ -85,7 +85,7 @@ def main():
                     'const ENGINE_CACHE = "bc-engine-%s";' % engine_version)
     assert version in sw and engine_version in sw, "缓存名未注入 SW"
     for name in ("app.js", "bridge.js", "engine-worker.js", "calc-engine.js",
-                 "desmos.js", "i18n.js", "notes.en.js", "notes.js"):
+                 "desmos.js", "i18n.js", "notes.en.js", "notes.js", "exams.js"):
         (OUT / name).write_text(pages[name], encoding="utf-8")
     (OUT / "sw.js").write_text(sw, encoding="utf-8")
     (OUT / "manifest.json").write_text((web / "manifest.json").read_text(encoding="utf-8"), encoding="utf-8")

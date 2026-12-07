@@ -26,6 +26,7 @@ const SHELL = [
   "./i18n.js",
   "./notes.en.js",
   "./notes.js",
+  "./exams.js",
   "./sw.js",
   "./core_bundle.js",
   "./manifest.json",

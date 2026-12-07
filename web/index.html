@@ -85,6 +85,32 @@ main { flex:1; width:100%; max-width:1120px; margin:0 auto; padding:20px 24px 36
 .about-card a { color:var(--accent); text-decoration:none; }
 .about-card a:hover { text-decoration:underline; }
 .about-list { margin:0; padding-left:18px; color:var(--muted); font-size:13px; line-height:1.8; }
+.exam-hero { padding:20px 22px; margin-bottom:18px; }
+.exam-hero h2 { margin:0 0 6px; font-size:20px; }
+.exam-hero p { margin:0; color:var(--muted); font-size:13px; line-height:1.7; }
+.exam-sources { display:flex; flex-wrap:wrap; gap:14px; margin-top:12px; font-size:12px; }
+.exam-sources a { color:var(--accent); text-decoration:none; }
+.exam-sources a:hover { text-decoration:underline; }
+.exam-tactics { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; margin-bottom:20px; }
+.exam-tactic { padding:14px 16px; }
+.exam-tactic h3 { margin:0 0 6px; font-size:14px; }
+.exam-tactic p { margin:0; color:var(--muted); font-size:12px; line-height:1.65; }
+.exam-tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+.exam-tab { padding:8px 14px; border-radius:9px; border:1px solid var(--border); background:var(--panel); color:var(--text); cursor:pointer; font-size:13px; }
+.exam-tab.active { background:var(--accent); color:var(--on-accent); border-color:var(--accent); }
+.exam-tab small { opacity:.75; margin-left:6px; }
+.exam-prompt { padding:14px 18px; margin-bottom:14px; font-size:13px; line-height:1.8; }
+.exam-part { padding:16px 18px; margin-bottom:12px; }
+.exam-part-head { display:flex; align-items:baseline; gap:10px; margin-bottom:6px; }
+.exam-part-head b { font-size:15px; }
+.exam-pts { font-size:11px; color:var(--accent2); border:1px solid var(--accent2); border-radius:999px; padding:2px 8px; }
+.exam-block { margin-top:10px; }
+.exam-block h4 { margin:0 0 4px; font-size:11px; text-transform:uppercase; letter-spacing:.6px; color:var(--muted); }
+.exam-block ol, .exam-block ul { margin:0; padding-left:20px; font-size:13px; line-height:1.75; }
+.exam-work { background:var(--inset); border:1px solid var(--border); border-radius:8px; padding:10px 12px; margin-top:10px; font-size:14px; overflow-x:auto; }
+.exam-pitfalls li { color:var(--bad); }
+.exam-scoring li { color:var(--ok); }
+.exam-takeaway { padding:14px 18px; border-left:3px solid var(--accent); font-size:13px; line-height:1.7; }
 .notes-layout { display:grid; grid-template-columns:minmax(190px,240px) minmax(0,1fr); gap:22px; align-items:start; }
 .notes-side { position:sticky; top:16px; }
 .notes-side h3 { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.6px; margin:0 0 10px; }
@@ -315,6 +341,7 @@ footer { border-top:1px solid var(--border); padding:14px 24px; font-size:12px; 
     <button class="view-tab active" type="button" data-view="study"><span data-i18n>分步计算</span><small>Step-by-step</small></button>
     <button class="view-tab" type="button" data-view="exam"><span data-i18n>考场模式</span><small data-i18n>991 计算器 + Desmos</small></button>
     <button class="view-tab" type="button" data-view="notes"><span data-i18n>小讲义</span><small>Notes</small></button>
+    <button class="view-tab" type="button" data-view="exams"><span data-i18n>真题精讲</span><small>FRQ</small></button>
     <button class="view-tab" type="button" data-view="about"><span data-i18n>关于</span><small>About</small></button>
   </div>
 
@@ -536,6 +563,12 @@ footer { border-top:1px solid var(--border); padding:14px 24px; font-size:12px; 
       <article id="notesArticle" class="card note-article"></article>
     </div>
   </div>
+  <div id="viewExams" hidden>
+    <div id="examsHeader"></div>
+    <div id="examsTactics" class="exam-tactics"></div>
+    <div id="examsTabs" class="exam-tabs"></div>
+    <div id="examsBody"></div>
+  </div>
   <div id="viewAbout" hidden>
     <div class="about-hero card">
       <img src="icons/icon-192.png" alt="BC Helper" width="92" height="92">
@@ -581,6 +614,7 @@ footer { border-top:1px solid var(--border); padding:14px 24px; font-size:12px; 
 <script src="desmos.js"></script>
 <script src="notes.en.js"></script>
 <script src="notes.js"></script>
+<script src="exams.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

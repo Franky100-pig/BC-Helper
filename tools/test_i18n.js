@@ -152,4 +152,45 @@ for (const a of notes.search("Euler")) {
 }
 checks += 3;
 
-console.log("i18n:", checks, "checks passed,", formulas, "English formulas OK");
+// 真题精讲：六题齐全、每题 9 分，英文无中文残留，公式全部可被 KaTeX 排版。
+sandbox.window.katex = katex;
+require(path.join(__dirname, "..", "web", "exams.js"));
+const examData = notesWindow.BC_EXAMS;
+assert.ok(examData && examData.questions.length === 6, "2024 BC FRQ 应有 6 题");
+assert.equal(examData.strategies.length, 6, "FRQ 得分策略应有 6 条");
+let examFragments = 0;
+for (const q of examData.questions) {
+  assert.equal(q.points, 9, "第 " + q.n + " 题应为 9 分");
+  assert.equal(q.parts.reduce((n, p) => n + p.points, 0), 9, "第 " + q.n + " 题小问分值不等于 9");
+  checks += 2;
+}
+function walkExam(value, pathName) {
+  if (typeof value === "string") {
+    if (value.indexOf("$") >= 0) {
+      const out = I.mathText(value);
+      assert.ok(out.indexOf("katex-error") < 0, "真题公式渲染失败：" + pathName);
+      examFragments++;
+    }
+    return;
+  }
+  if (Array.isArray(value)) {
+    value.forEach((x, i) => walkExam(x, pathName + "[" + i + "]"));
+    return;
+  }
+  if (value && typeof value === "object") {
+    if (Object.prototype.hasOwnProperty.call(value, "zh") && Object.prototype.hasOwnProperty.call(value, "en")) {
+      assert.ok(!CJK.test(value.en), "真题英文残留中文：" + pathName);
+      checks++;
+    }
+    Object.keys(value).forEach((k) => walkExam(value[k], pathName + "." + k));
+  }
+}
+walkExam(examData, "exams");
+// 回归：$...$ 里已写成 \sqrt / \pi 的命令不能被 normalizeTex 再加反斜杠。
+assert.ok(I.mathText("$\\sqrt{x}$").indexOf("<msqrt>") >= 0, "已转义的 \\sqrt 被二次转义");
+assert.ok(I.mathText("$\\int_0^\\pi\\sqrt{x}\\,dx$").indexOf("katex-error") < 0,
+  "上标中的 \\pi 被二次转义");
+checks += 2;
+
+console.log("i18n:", checks, "checks passed,", formulas, "English formulas OK,",
+  examFragments, "exam fragments OK");

@@ -15,6 +15,11 @@
     "考场模式": "Exam mode",
     "991 计算器 + Desmos": "991 calculator + Desmos",
     "小讲义": "Notes",
+    "真题精讲": "Past Papers",
+    "思路拆解": "How to think through it",
+    "示范作答": "Model answer",
+    "易错点": "Common pitfalls",
+    "评分点": "Where the points are",
     "关于": "About",
     "About BC-Helper": "About BC-Helper",
     "一个把 AP Calculus BC 的按步推演装进浏览器的小工具。首次加载后可离线使用，也可以「添加到主屏幕」当本地 App 打开。": "A small tool that brings AP Calculus BC step-by-step reasoning into your browser. It works offline after the first load, and you can add it to your home screen like a local app.",
@@ -275,7 +280,9 @@
     oo: "\\infty", pi: "\\pi",
   };
   function normalizeTex(tex) {
-    return String(tex).replace(/\b(sqrt|ln|log|sin|cos|tan|exp|oo|pi)\b/g,
+    // 已经写成 \sqrt / \pi 这类命令的片段不能再补一次反斜杠：
+    // 否则 KaTeX 会把 \\ 当成换行、命令名变成普通文字（上标里还会直接报错）。
+    return String(tex).replace(/(?<!\\)\b(sqrt|ln|log|sin|cos|tan|exp|oo|pi)\b/g,
       function (word) { return TEX_WORDS[word]; });
   }
   function mathText(text) {

@@ -3,6 +3,8 @@
 const $ = (id) => document.getElementById(id);
 const STORE = "bc-state-v1";
 const uiT = (s) => (window.BC_I18N ? window.BC_I18N.t(s) : s);
+const EXAMS = window.BC_EXAMS;
+let currentExam = 1;
 let lastPayload = null;
 let computing = false; // 同一时刻只允许一个 dispatch 占用 Worker
 let computeSeq = 0;    // 单调序号：只有最新一次请求的结果允许渲染
@@ -467,6 +469,7 @@ function switchView(view) {
   $("viewStudy").hidden = view !== "study";
   $("viewExam").hidden = view !== "exam";
   $("viewNotes").hidden = view !== "notes";
+  $("viewExams").hidden = view !== "exams";
   $("viewAbout").hidden = view !== "about";
   document.querySelectorAll(".view-tab").forEach((tab) => {
     tab.classList.toggle("active", tab.dataset.view === view);
@@ -482,6 +485,7 @@ function switchView(view) {
     }
   }
   if (view === "notes") renderNotesPage();
+  if (view === "exams") renderExamsPage();
 }
 
 function graphStatus(msg, kind) {
@@ -540,6 +544,13 @@ function initEvents() {
   document.querySelectorAll(".mode-tab").forEach((tab) => {
     tab.addEventListener("click", () => setMode(tab.dataset.mode));
   });
+  const examsRoot = $("viewExams");
+  if (examsRoot) {
+    examsRoot.addEventListener("click", (e) => {
+      const btn = e.target.closest && e.target.closest("[data-exam]");
+      if (btn) { currentExam = Number(btn.dataset.exam); renderExamsPage(); }
+    });
+  }
   const noteSearch = $("notesSearch");
   if (noteSearch) {
     noteSearch.addEventListener("input", () => {
@@ -691,6 +702,70 @@ function renderNotesPage() {
   openNote(id, false);
 }
 
+/* ---------------- 真题精讲：官方 FRQ 的双语逐问拆解 ---------------- */
+function examText(value) {
+  if (value && typeof value === "object") {
+    const lang = window.BC_I18N && window.BC_I18N.getLang ? window.BC_I18N.getLang() : "zh";
+    return String(lang === "en" ? (value.en || value.zh) : (value.zh || value.en));
+  }
+  return String(value == null ? "" : value);
+}
+
+function examMd(value) {
+  const text = examText(value);
+  return window.BC_I18N && window.BC_I18N.mathText
+    ? window.BC_I18N.mathText(text) : escapeHtml(text);
+}
+
+function examList(items, cls) {
+  return '<ul class="' + cls + '">' +
+    (items || []).map((x) => "<li>" + examMd(x) + "</li>").join("") + "</ul>";
+}
+
+function renderExamsPage() {
+  if (!EXAMS || !EXAMS.questions || !EXAMS.questions.length) return;
+  const lang = window.BC_I18N && window.BC_I18N.getLang ? window.BC_I18N.getLang() : "zh";
+  const ptsWord = lang === "en" ? "pts" : "分";
+  const meta = EXAMS.meta;
+
+  $("examsHeader").innerHTML =
+    '<div class="card exam-hero"><h2>' + examMd(meta.title) + '</h2>' +
+    '<p>' + examMd(meta.subtitle) + '</p><p>' + examMd(meta.note) + '</p>' +
+    '<div class="exam-sources">' + (meta.sources || []).map((s) =>
+      '<a href="' + escapeHtml(s.url) + '" target="_blank" rel="noopener">' +
+      escapeHtml(examText(s.label)) + ' ↗</a>').join("") + '</div></div>';
+
+  $("examsTactics").innerHTML = (EXAMS.strategies || []).map((s) =>
+    '<section class="card exam-tactic"><h3>' + examMd(s.title) + '</h3>' +
+    '<p>' + examMd(s.body) + '</p></section>').join("");
+
+  const q = EXAMS.questions.find((x) => x.n === currentExam) || EXAMS.questions[0];
+  currentExam = q.n;
+  $("examsTabs").innerHTML = EXAMS.questions.map((item) =>
+    '<button type="button" class="exam-tab' + (item.n === q.n ? " active" : "") +
+    '" data-exam="' + item.n + '">Q' + item.n +
+    '<small>' + item.parts.length + (lang === "en" ? " parts" : " 问") + ' · ' +
+    item.points + " " + ptsWord + '</small></button>').join("");
+
+  let html = '<div class="card exam-prompt"><b>Q' + q.n + ' · ' + examMd(q.section) +
+    ' · ' + q.points + ' ' + ptsWord + '</b><div>' + examMd(q.topics) + '</div>' +
+    '<div>' + examMd(q.prompt) + '</div></div>';
+  html += q.parts.map((p) =>
+    '<section class="card exam-part"><div class="exam-part-head"><b>' +
+    escapeHtml(p.label) + '</b><span class="exam-pts">' + p.points + ' ' + ptsWord +
+    '</span><span>' + examMd(p.task) + '</span></div>' +
+    '<div class="exam-block"><h4>' + uiT("思路拆解") + '</h4><ol>' +
+    (p.approach || []).map((x) => "<li>" + examMd(x) + "</li>").join("") + '</ol></div>' +
+    '<div class="exam-block"><h4>' + uiT("示范作答") + '</h4><div class="exam-work">' +
+    examMd(p.work) + '</div></div>' +
+    '<div class="exam-block"><h4>' + uiT("易错点") + '</h4>' +
+    examList(p.pitfalls, "exam-pitfalls") + '</div>' +
+    '<div class="exam-block"><h4>' + uiT("评分点") + '</h4>' +
+    examList(p.scoring, "exam-scoring") + '</div></section>').join("");
+  html += '<div class="card exam-takeaway">' + examMd(q.takeaway) + '</div>';
+  $("examsBody").innerHTML = html;
+}
+
 /* 讲义里的静态公式：app.js 普通 script 比 defer 的 KaTeX 先执行，
  * 切篇后新插入的公式也要重新渲染，所以用 data-rendered 标记。 */
 function renderNotesMath() {
@@ -724,6 +799,7 @@ if (window.BC_I18N && typeof window.BC_I18N.onChange === "function") {
     if (window.BC && typeof window.BC.refreshCacheStatus === "function") window.BC.refreshCacheStatus();
     if (window.BCGraph && typeof window.BCGraph.refreshStatus === "function") window.BCGraph.refreshStatus();
     if (!$("viewNotes").hidden) renderNotesPage();
+    if (!$("viewExams").hidden) renderExamsPage();
     // 步骤里的中文/英文是引擎生成的；已就绪时重算一次让讲解跟着切换。
     if (lastPayload && window.BC && window.BC.ready) compute();
   });
@@ -738,6 +814,7 @@ if (exam.result && exam.result !== "0") {
 // 带 #notes/<id> 直接打开，或上次停在讲义页时，恢复讲义视图。
 if (noteIdFromHash() || exam.view === "notes") switchView("notes");
 else if (exam.view === "exam") switchView("exam");
+else if (exam.view === "exams") switchView("exams");
 else if (exam.view === "about") switchView("about");
 
 // 浏览器前进/后退时，若停留在讲义视图则跟着 hash 切篇。
@@ -758,7 +835,11 @@ const notesMathTimer = setInterval(() => {
   if (renderNotesMath() || ++notesMathTries > 400) clearInterval(notesMathTimer);
 }, 150);
 // KaTeX 加载完成（或失败）后立刻再试一次，不受 150ms 轮询和上限影响。
-window.addEventListener("load", () => { renderExprPreview(); renderNotesMath(); });
+window.addEventListener("load", () => {
+  renderExprPreview();
+  renderNotesMath();
+  if (!$("viewExams").hidden) renderExamsPage();
+});
 
 // ---------------------------------------------------------------------------
 // 页脚「使用人数」：静态页没有后端，用免费的第三方计数器（Abacus）取总数。
