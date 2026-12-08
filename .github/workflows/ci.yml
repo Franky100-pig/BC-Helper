@@ -34,6 +34,11 @@ jobs:
       - run: node tools/test_notes.js
       - name: Build static preview
         run: python tools/build_preview.py
+      - name: Build desktop static bundle
+        env:
+          BC_PREVIEW_OUT: desktop/app
+        run: python tools/build_preview.py
+      - run: node tools/test_desktop.js
       - name: Local API smoke test
         run: |
           python web/app.py 8124 &

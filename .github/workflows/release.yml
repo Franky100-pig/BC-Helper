@@ -1,0 +1,82 @@
+name: Desktop release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            platform: win
+            args: --win --x64
+          - os: macos-latest
+            platform: mac
+            args: --mac --x64 --arm64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/la-pyodide
+          key: bc-pyodide-0.26.2
+      - name: Fetch KaTeX (self-host)
+        run: python tools/fetch_katex.py
+      - name: Build static site into desktop/app
+        env:
+          BC_PREVIEW_OUT: desktop/app
+        run: python tools/build_preview.py
+      - name: Fetch Pyodide runtime
+        run: python tools/fetch_pyodide.py desktop/app
+      - name: Install Electron toolchain
+        working-directory: desktop
+        run: npm install
+      - name: Build ${{ matrix.platform }} installers
+        working-directory: desktop
+        run: npx electron-builder ${{ matrix.args }}
+      - name: Upload ${{ matrix.platform }} artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: bc-helper-${{ matrix.platform }}
+          path: |
+            desktop/dist/*.exe
+            desktop/dist/*.dmg
+            desktop/dist/*.zip
+            desktop/dist/*.blockmap
+          if-no-files-found: error
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+      - name: List release assets
+        run: ls -lh artifacts
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          body: |
+            Offline desktop builds of BC Helper. The Windows installer and portable EXE work on x64; macOS has separate Apple Silicon (arm64) and Intel (x64) DMGs.
+
+            macOS builds are unsigned (no Developer ID certificate): if Gatekeeper blocks the app, right-click the app → Open, or run `xattr -cr "/Applications/BC Helper.app"` after copying it to Applications.
+          generate_release_notes: true
+          files: artifacts/*
