@@ -15,6 +15,8 @@
 
 **在线预览：<https://franky100-pig.github.io/BC-Helper/>**
 
+**桌面版**：到 [Releases](https://github.com/Franky100-pig/BC-Helper/releases) 下载 Windows x64 安装包 / 便携版，或 macOS Apple Silicon (arm64) / Intel (x64) DMG。桌面版把网页与 SymPy 引擎一起打包，首次打开即可离线用。macOS 安装包未签名：若被 Gatekeeper 拦下，右键「打开」或装好后运行 `xattr -cr "/Applications/BC Helper.app"`。
+
 ## 五种视图
 
 - **分步计算 (Step-by-step)**：输入函数，输入框下实时显示标准数学排版预览（`d/dx`、`∫`、`lim`、`Σ`、上下限、次方、根号都按 KaTeX 排版），看带法则标签的逐步推导，适合平时学习
