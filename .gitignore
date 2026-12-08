@@ -3,4 +3,8 @@ __pycache__/
 .pytest_cache/
 public/
 bc-preview/
+desktop/node_modules/
+desktop/dist/
+desktop/app/
+desktop/build/icon.iconset/
 .DS_Store
