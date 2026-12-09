@@ -184,7 +184,12 @@ assert.ok(htmlSrc.includes('src="exams.js"') && htmlSrc.includes('data-view="exa
   "页面未加载真题视图");
 assert.ok(/\.\/exams\.js/.test(swSrc), "SW 未预缓存 exams.js");
 assert.ok(/"exams\.js"/.test(buildSrc), "构建脚本未纳入 exams.js");
-passed += 3;
+// 讲义原理层必须随页面一起缓存和构建，否则离线或换页后解释会消失。
+assert.ok(htmlSrc.includes('src="why.js"'), "页面未加载讲义原理数据");
+assert.ok(/\.\/why\.js/.test(swSrc), "SW 未预缓存 why.js");
+assert.ok(/"why\.js"|why\.js/.test(buildSrc), "构建脚本未纳入 why.js");
+assert.ok(/\.note-why/.test(htmlSrc), "页面缺少原理说明样式");
+passed += 6;
 // 选择题交互不能只在浏览器里「看起来能用」：切页、答题状态、进度都要有回归锁。
 assert.ok(htmlSrc.includes('data-kind="mcq"') && htmlSrc.includes('id="mcqProgress"'),
   "页面缺少 FRQ / MCQ 切换或进度条");

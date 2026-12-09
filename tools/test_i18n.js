@@ -113,6 +113,7 @@ const notesWindow = { BC_I18N: { getLang: () => "en" } };
 const katex = require(path.join(__dirname, "..", "web", "vendor", "katex", "katex.min.js"));
 global.window = notesWindow;
 require(path.join(__dirname, "..", "web", "notes.en.js"));
+require(path.join(__dirname, "..", "web", "why.js"));
 require(path.join(__dirname, "..", "web", "notes.js"));
 const notes = notesWindow.BC_NOTES;
 const enData = notesWindow.BC_NOTES_EN;
@@ -127,9 +128,17 @@ for (const a of notes.articles) {
   const en = notes.find(a.id);
   assert.ok(en, "英文版缺少讲义：" + a.id);
   assert.ok(!CJK.test(en.title + en.tag + en.lead), "英文元信息残留中文：" + a.id);
-  assert.equal(en.blocks.length, a.blocks.length, "英文 block 数量不符：" + a.id);
+  assert.equal(en.blocks.length, a.blocks.length + (a.id.endsWith("overview") ? 0 : 1),
+    "英文 block 数量不符：" + a.id);
   const htmlOut = notes.blocksHtml(en.blocks);
   assert.ok(!CJK.test(htmlOut), "英文正文残留中文：" + a.id);
+  if (!a.id.endsWith("overview")) {
+    assert.ok(en.blocks[0].why && !CJK.test(en.blocks[0].why),
+      "原理说明英文版缺失或残留中文：" + a.id);
+    assert.ok(htmlOut.includes("Why it works"), "原理说明标签未英文化：" + a.id);
+  } else {
+    assert.ok(!htmlOut.includes("Why it works"), "总览不应有原理说明：" + a.id);
+  }
   en.blocks.forEach((b) => {
     if (b && b.tex) {
       katex.renderToString(b.tex, { throwOnError: true, strict: "ignore" });

@@ -4,6 +4,7 @@ const assert = require("node:assert/strict");
 const path = require("node:path");
 
 global.window = {};
+require(path.join(__dirname, "..", "web", "why.js"));
 require(path.join(__dirname, "..", "web", "notes.js"));
 const notes = global.window.BC_NOTES;
 const katex = require(path.join(__dirname, "..", "web", "vendor", "katex", "katex.min.js"));
@@ -60,6 +61,16 @@ articles.forEach((a) => {
   });
   const html = notes.blocksHtml(a.blocks);
   assert.ok(html.length > 100, a.id + " 正文过短");
+  // 原理层：每篇正文讲义都要有一条直觉解释，且能渲染。
+  if (!a.id.endsWith("overview")) {
+    const withWhy = notes.find(a.id);
+    assert.ok(withWhy.blocks[0] && withWhy.blocks[0].why, a.id + " 缺少原理说明");
+    const whyHtml = notes.blocksHtml(withWhy.blocks.slice(0, 1));
+    assert.ok(whyHtml.includes("note-why") && whyHtml.includes(withWhy.blocks[0].why),
+      a.id + " 原理说明未渲染");
+    assert.ok(notes.searchText(withWhy).includes(withWhy.blocks[0].why),
+      a.id + " 原理说明未进入搜索索引");
+  }
   a.blocks.forEach((b) => {
     const chunks = [];
     if (typeof b === "string") chunks.push(b);
