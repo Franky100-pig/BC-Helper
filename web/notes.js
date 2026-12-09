@@ -23,6 +23,7 @@
  * find()/byCat()/blocksHtml() 自动取英文，公式与 fig/roadmap 键保持原样。
  */
 var BC_NOTES_EN = (typeof window !== "undefined" && window.BC_NOTES_EN) || null;
+var BC_WHY = (typeof window !== "undefined" && window.BC_WHY) || null;
 function bcLang() {
   return (typeof window !== "undefined" && window.BC_I18N && window.BC_I18N.getLang()) || "zh";
 }
@@ -52,6 +53,18 @@ function enCategory(c) {
 function enText(s) {
   if (!enMode() || !BC_NOTES_EN.figText) return s;
   return Object.prototype.hasOwnProperty.call(BC_NOTES_EN.figText, s) ? BC_NOTES_EN.figText[s] : s;
+}
+
+/* 原理层按 id 单独维护，避免把同一段解释复制进中英两份讲义。
+ * 每条译文都经过检查，英文模式不残留中文。 */
+function whyBlock(id) {
+  if (!BC_WHY || !BC_WHY.articles || !BC_WHY.articles[id]) return null;
+  var entry = BC_WHY.articles[id];
+  return { why: enMode() ? entry.en : entry.zh };
+}
+function whyLabel() {
+  if (enMode() && BC_WHY && BC_WHY.label) return BC_WHY.label.en;
+  return BC_WHY && BC_WHY.label ? BC_WHY.label.zh : "原理 · Why";
 }
 window.BC_NOTES = (function () {
   /* 按 College Board AP Calculus BC CED（2026–27 澄清版，章节内容未变）的
@@ -2511,7 +2524,18 @@ window.BC_NOTES = (function () {
 
   function find(id) {
     for (var i = 0; i < articles.length; i++) {
-      if (articles[i].id === id) return enArticle(articles[i]);
+      if (articles[i].id === id) {
+        var source = articles[i];
+        var article = enArticle(source);
+        var w = whyBlock(id);
+        if (w) {
+          // enArticle 在中文模式直接返回源对象；浅拷贝后再拼接，避免重复打开时越堆越多。
+          article = { id: article.id, cat: article.cat, topics: article.topics,
+                      tag: article.tag, title: article.title, lead: article.lead,
+                      blocks: [w].concat(article.blocks) };
+        }
+        return article;
+      }
     }
     return null;
   }
@@ -2590,7 +2614,7 @@ window.BC_NOTES = (function () {
     if (typeof b === "string") return plainText(b);
     if (!b) return "";
     var parts = [];
-    ["h", "tex", "tip", "cap"].forEach(function (key) {
+    ["h", "tex", "tip", "why", "cap"].forEach(function (key) {
       if (b[key]) parts.push(plainText(b[key]));
     });
     if (b.ul) parts.push(b.ul.map(plainText).join(" "));
@@ -2616,6 +2640,9 @@ window.BC_NOTES = (function () {
       cat.topics.forEach(function (tp) { parts.push(plainText(tp.n + " " + tp.t)); });
     }
     (translated.topics || []).forEach(function (tp) { parts.push(tp); });
+    // find(id) 会把原理块放在最前；这里用原始文章自行拼装，保证搜索索引一致。
+    var w = whyBlock(a.id);
+    if (w) parts.push(plainText(w.why));
     translated.blocks.forEach(function (b) { parts.push(blockSearchText(b)); });
     return plainText(parts.join(" "));
   }
@@ -2644,6 +2671,9 @@ window.BC_NOTES = (function () {
       if (b.tip) {
         var tipWord = (enMode() && BC_NOTES_EN.roadmap && BC_NOTES_EN.roadmap.tip) || "提示 · Tip";
         return '<div class="note-callout"><b>' + esc(tipWord) + '</b><br>' + esc(b.tip) + '</div>';
+      }
+      if (b.why) {
+        return '<div class="note-why"><b>' + esc(whyLabel()) + '</b><br>' + esc(b.why) + '</div>';
       }
       if (b.roadmap) return roadmapHtml(b.roadmap);
       if (b.fig) {
