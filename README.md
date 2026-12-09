@@ -26,7 +26,7 @@
   - `DRG` 切**角度/弧度 (DEG/RAD)**，`d/c` 切**分数/小数**：切换时自动按新模式重算当前表达式并更新 Ans，Desmos 和图像区的角度徽标同步变化，不会出现一边 DEG 一边 RAD 的错配
   - `Ans` 记忆上一次结果；支持隐式乘法（`2x`、`3sin(x)`）
   - Desmos 连不上时（大陆网络常见）自动降级到内置 canvas 绘图，离线也有图看
-- **小讲义 (Notes)**：按 College Board **AP Calculus BC CED（2026–27 澄清版，章节内容不变）的 10 个官方 Unit** 排序，共 **73 篇**（每 Unit 首篇是「总览 · 官方主题与进度」），含 **1218 条 KaTeX 公式**与 **37 张按真实函数坐标生成的内联 SVG 图示**（曲线、切线、符号表、黎曼和矩形、累积函数、斜率场、逻辑斯蒂 S 形曲线、建模 / 验证闭环、级数判别流程图等，深浅主题自适应、离线可用）。**中文 + 英文两版完全对齐**：73 篇正文、111 个官方主题名、图示内文字与进度标签都有译文；切到英文时公式与 `fig` / `roadmap` 键保持原样。总览按官方主题号列出覆盖状态，已覆盖可点按钮跳转，未覆盖标「待补」（英文为 To do）；侧边栏每个 Unit 点箭头即可折叠 / 展开。**侧栏搜索框按全文匹配**：标题、导语、正文、小标题、公式、例题步骤、提示、图注与图示文字都参与检索，多个词取交集，命中片段高亮；语言切换后搜索中/英文对应正文。每篇带逐步解析与常见坑，`#notes/<id>` 可分享。**63 篇正文讲义顶部都有独立的「原理 · Why」说明**：用一句话讲清定理/公式为什么成立、几何或物理意义，以及方便记忆的口诀（如 FTC 的「端点差 / 累积的导数就是被积函数」、MVT 的「平均一定在某个瞬间出现」），中英双语同步且纳入全文搜索。
+- **小讲义 (Notes)**：按 College Board **AP Calculus BC CED（2026–27 澄清版，章节内容不变）的 10 个官方 Unit** 排序，共 **73 篇**（每 Unit 首篇是「总览 · 官方主题与进度」），含 **1218 条 KaTeX 公式**与 **37 张按真实函数坐标生成的内联 SVG 图示**（曲线、切线、符号表、黎曼和矩形、累积函数、斜率场、逻辑斯蒂 S 形曲线、建模 / 验证闭环、级数判别流程图等，深浅主题自适应、离线可用）。**中文 + 英文两版完全对齐**：73 篇正文、111 个官方主题名、图示内文字与进度标签都有译文；切到英文时公式与 `fig` / `roadmap` 键保持原样。总览按官方主题号列出覆盖状态，已覆盖可点按钮跳转，未覆盖标「待补」（英文为 To do）；侧边栏每个 Unit 点箭头即可折叠 / 展开。**侧栏搜索框按全文匹配**：标题、导语、正文、小标题、公式、例题步骤、提示、图注与图示文字都参与检索，多个词取交集，命中片段高亮；语言切换后搜索中/英文对应正文。每篇带逐步解析与常见坑，`#notes/<id>` 可分享。**63 篇正文讲义顶部都有独立的「原理 · Why」说明**：用一句话讲清定理/公式为什么成立、几何或物理意义，以及方便记忆的口诀（如 FTC 的「端点差 / 累积的导数就是被积函数」、MVT 的「平均一定在某个瞬间出现」），中英双语同步且纳入全文搜索。**其中 44 篇的「原理」块下直接嵌了可拖滑块的 Desmos 动态图**：割线转切线、夹逼收紧、FTC 累积面积、黎曼和阶梯、MVT 平行切线、f / f′ / f″ 联动、斜率场与欧拉法、泰勒逐阶逼近、逻辑斯蒂上限等，每张配中英图注与「重置示例」按钮；Desmos 连不上时保留文字原理和重试入口，图注也参与全文搜索。
 
   当前各 Unit 覆盖：
 
@@ -65,6 +65,7 @@ node tools/test_counter.js            # 匿名计数器逻辑
 node tools/test_i18n.js               # 双语字典 / 73 篇英文讲义 / 英文公式自检
 python tools/fetch_katex.py           # 讲义公式自检需要本地 KaTeX
 node tools/test_notes.js              # 讲义篇目 + 1218 条公式 + 37 张图示自检
+node tools/test_why_figures.js        # 44 张原理动态图：双语图注 / 滑块 / 渲染接线自检
 
 # 本地开发服务器（走 Python 核心，不走 Pyodide）
 python web/app.py
@@ -92,6 +93,6 @@ tests/   核心引擎单元测试
 
 ## 关于 Desmos 的 API key
 
-考场模式用的是自己的 Desmos API key（`web/desmos.js` 里的 `DESMOS_API_KEY`）。目前仍有 "Desmos Trial Key · Choose a plan for production use" 横幅——这是 Desmos 对当前 key 类型的提示，功能不受影响。要彻底去掉，需换成 [Desmos API Keys](https://www.desmos.com/api/v1.10/docs/index.html#document-api-keys) 的 production key 并替换该常量。Desmos 是第三方 CDN、跨域，无法被离线缓存；断网时会自动切到内置 canvas 绘图。
+考场模式与小讲义里的原理动态图共用同一个 Desmos API key（`web/desmos.js` 的 `DESMOS_API_KEY` 与 `web/why-desmos.js` 的 `API_KEY`）。目前仍有 "Desmos Trial Key · Choose a plan for production use" 横幅——这是 Desmos 对当前 key 类型的提示，功能不受影响。要彻底去掉，需换成 [Desmos API Keys](https://www.desmos.com/api/v1.10/docs/index.html#document-api-keys) 的 production key 并替换该常量。Desmos 是第三方 CDN、跨域，无法被离线缓存；断网时会自动切到内置 canvas 绘图。
 
 MIT License.
