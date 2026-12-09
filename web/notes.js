@@ -24,6 +24,7 @@
  */
 var BC_NOTES_EN = (typeof window !== "undefined" && window.BC_NOTES_EN) || null;
 var BC_WHY = (typeof window !== "undefined" && window.BC_WHY) || null;
+var BC_WHY_FIGURES = (typeof window !== "undefined" && window.BC_WHY_FIGURES) || null;
 function bcLang() {
   return (typeof window !== "undefined" && window.BC_I18N && window.BC_I18N.getLang()) || "zh";
 }
@@ -60,7 +61,10 @@ function enText(s) {
 function whyBlock(id) {
   if (!BC_WHY || !BC_WHY.articles || !BC_WHY.articles[id]) return null;
   var entry = BC_WHY.articles[id];
-  return { why: enMode() ? entry.en : entry.zh };
+  // 能用图讲的原理都配一张 Desmos 动态图；图按讲义 id 存在 why-figures.js，
+  // 这里只存引用，挂载与双语说明由 blocksHtml / why-desmos.js 处理。
+  var fig = BC_WHY_FIGURES && BC_WHY_FIGURES[id] ? id : null;
+  return { why: enMode() ? entry.en : entry.zh, fig: fig };
 }
 function whyLabel() {
   if (enMode() && BC_WHY && BC_WHY.label) return BC_WHY.label.en;
@@ -2617,6 +2621,11 @@ window.BC_NOTES = (function () {
     ["h", "tex", "tip", "why", "cap"].forEach(function (key) {
       if (b[key]) parts.push(plainText(b[key]));
     });
+    // 动态图的说明也进搜索索引：搜「黎曼和」「换元」也能找到对应讲义。
+    if (b.fig && BC_WHY_FIGURES && BC_WHY_FIGURES[b.fig] && BC_WHY_FIGURES[b.fig].caption) {
+      var figCap = BC_WHY_FIGURES[b.fig].caption;
+      parts.push(plainText(enMode() ? figCap.en : figCap.zh));
+    }
     if (b.ul) parts.push(b.ul.map(plainText).join(" "));
     if (b.steps) parts.push(b.steps.map(plainText).join(" "));
     if (b.roadmap) {
@@ -2642,7 +2651,8 @@ window.BC_NOTES = (function () {
     (translated.topics || []).forEach(function (tp) { parts.push(tp); });
     // find(id) 会把原理块放在最前；这里用原始文章自行拼装，保证搜索索引一致。
     var w = whyBlock(a.id);
-    if (w) parts.push(plainText(w.why));
+    // blockSearchText 会一起收进动态图的双语图注；只取 w.why 会漏掉「玫瑰线」这类图注关键词。
+    if (w) parts.push(blockSearchText(w));
     translated.blocks.forEach(function (b) { parts.push(blockSearchText(b)); });
     return plainText(parts.join(" "));
   }
@@ -2673,7 +2683,15 @@ window.BC_NOTES = (function () {
         return '<div class="note-callout"><b>' + esc(tipWord) + '</b><br>' + esc(b.tip) + '</div>';
       }
       if (b.why) {
-        return '<div class="note-why"><b>' + esc(whyLabel()) + '</b><br>' + esc(b.why) + '</div>';
+        var html = '<div class="note-why"><b>' + esc(whyLabel()) + '</b><br>' + esc(b.why) + '</div>';
+        if (b.fig && BC_WHY_FIGURES && BC_WHY_FIGURES[b.fig]) {
+          var def = BC_WHY_FIGURES[b.fig];
+          var cap = def.caption ? (enMode() ? def.caption.en : def.caption.zh) : "";
+          html += '<figure class="why-fig">' +
+            '<div class="why-desmos-host" data-why-fig="' + esc(b.fig) + '"></div>' +
+            (cap ? '<figcaption>' + esc(cap) + '</figcaption>' : '') + '</figure>';
+        }
+        return html;
       }
       if (b.roadmap) return roadmapHtml(b.roadmap);
       if (b.fig) {

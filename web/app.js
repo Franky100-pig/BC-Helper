@@ -711,6 +711,8 @@ function renderNoteArticle(id) {
     btn.addEventListener("click", () => openNote(btn.dataset.jump));
   });
   renderNotesMath();
+  // 原理层的 Desmos 动态图：每次重绘讲义后重新挂载（切语言 / 换讲义都会走到这里）。
+  if (window.BC_WHY_DESMOS) window.BC_WHY_DESMOS.mountAll(box);
 }
 
 function openNote(id, updateHash) {
