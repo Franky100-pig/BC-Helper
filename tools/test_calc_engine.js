@@ -190,13 +190,14 @@ assert.ok(/\.\/why\.js/.test(swSrc), "SW 未预缓存 why.js");
 assert.ok(/"why\.js"|why\.js/.test(buildSrc), "构建脚本未纳入 why.js");
 assert.ok(/\.note-why/.test(htmlSrc), "页面缺少原理说明样式");
 // 原理层的动态图同样要进页面、SW 与构建；少一处就会出现「有解释没图」。
-for (const f of ["why-figures.js", "why-desmos.js"]) {
+for (const f of ["why-figures.js", "why-desmos.js", "highlights.js"]) {
   assert.ok(htmlSrc.includes('src="' + f + '"'), "页面未加载 " + f);
   assert.ok(new RegExp("\\./" + f.replace(/\./g, "\\.")).test(swSrc), "SW 未预缓存 " + f);
   assert.ok(buildSrc.includes('"' + f + '"'), "构建脚本未纳入 " + f);
 }
 assert.ok(/\.why-desmos-host/.test(htmlSrc), "页面缺少动态图样式");
-passed += 9;
+assert.ok(/\.hl-banner/.test(htmlSrc) && /id="notesHlFilter"/.test(htmlSrc), "页面缺少考点高光样式或筛选按钮");
+passed += 10;
 // 选择题交互不能只在浏览器里「看起来能用」：切页、答题状态、进度都要有回归锁。
 assert.ok(htmlSrc.includes('data-kind="mcq"') && htmlSrc.includes('id="mcqProgress"'),
   "页面缺少 FRQ / MCQ 切换或进度条");

@@ -33,6 +33,7 @@ jobs:
         run: python tools/fetch_katex.py
       - run: node tools/test_notes.js
       - run: node tools/test_why_figures.js
+      - run: node tools/test_highlights.js
       - name: Build static preview
         run: python tools/build_preview.py
       - name: Build desktop static bundle
