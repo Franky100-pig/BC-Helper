@@ -597,6 +597,15 @@ function initEvents() {
       renderNotesNav(currentNote);
     });
   }
+  const hlFilter = $("notesHlFilter");
+  if (hlFilter) {
+    hlFilter.addEventListener("click", () => {
+      notesHlOnly = !notesHlOnly;
+      hlFilter.setAttribute("aria-pressed", String(notesHlOnly));
+      hlFilter.classList.toggle("active", notesHlOnly);
+      renderNotesNav(currentNote);
+    });
+  }
   ["expr", "order", "at", "kind", "method", "lower", "upper", "limitAt", "limitSide", "seriesStart", "showSteps"].forEach((id) => {
     $(id).addEventListener("change", () => {
       collectState();
@@ -616,9 +625,18 @@ function initEvents() {
  * 数据见 notes.js（window.BC_NOTES），结构仿 LA-Helper。
  * 左侧分类目录 + 右侧正文，hash = #notes/<id> 可分享、可前进后退。 */
 const NOTES = window.BC_NOTES;
+const HL = window.BC_HIGHLIGHTS;
 let currentNote = null;
 let noteQuery = "";
+let notesHlOnly = false;
 const collapsedCats = new Set();
+
+function hlBadgesHtml(id) {
+  if (!HL) return "";
+  return HL.tags(id).map((t) =>
+    `<span class="hl-badge ${t.cls}">${escapeHtml(t.label)}</span>`
+  ).join("");
+}
 
 function noteIdFromHash() {
   const m = /^#notes\/([\w-]+)$/.exec(location.hash || "");
@@ -650,12 +668,16 @@ function renderNotesNav(activeId) {
   const query = noteQuery.trim();
   if (clear) clear.hidden = !query;
   if (query) {
-    const hits = NOTES.search(query);
-    if (info) info.textContent = uiT("找到 ") + hits.length + uiT(" 篇讲义 · 匹配标题与正文");
+    const hits = NOTES.search(query).filter((a) => !notesHlOnly || (HL && HL.info(a.id)));
+    if (info) {
+      info.hidden = false;
+      info.textContent = uiT("找到 ") + hits.length + uiT(" 篇讲义 · 匹配标题与正文") +
+        (notesHlOnly ? " · " + uiT("只看高光") : "");
+    }
     nav.innerHTML = hits.length
       ? hits.map((a) =>
-          `<button type="button" class="note-nav${a.id === activeId ? " active" : ""}" data-note="${a.id}">` +
-          `${escapeHtml(a.title)}<small>${escapeHtml(a.tag)}</small>` +
+          `<button type="button" class="note-nav${a.id === activeId ? " active" : ""}${HL && HL.info(a.id) ? " hl-item" : ""}" data-note="${a.id}">` +
+          `${escapeHtml(a.title)}${hlBadgesHtml(a.id)}<small>${escapeHtml(a.tag)}</small>` +
           `<span class="note-hit-snippet">${noteSnippet(NOTES.searchText(a), query)}</span></button>`
         ).join("")
       : `<p class="notes-empty">${escapeHtml(uiT("没有匹配的讲义，换个关键词试试。"))}</p>`;
@@ -664,13 +686,18 @@ function renderNotesNav(activeId) {
     });
     return;
   }
-  if (info) info.textContent = "";
+  if (info) {
+    info.textContent = notesHlOnly && HL
+      ? uiT("只看高光") + " · " + Object.keys(HL.articles).length + uiT(" 篇高光讲义") : "";
+    info.hidden = !notesHlOnly;
+  }
   nav.innerHTML = NOTES.byCat().map((cat) => {
     const collapsed = collapsedCats.has(cat.id);
-    const items = cat.items.map((a) =>
-      `<button type="button" class="note-nav${a.id === activeId ? " active" : ""}" data-note="${a.id}">` +
-      `${escapeHtml(a.title)}<small>${escapeHtml(a.tag)}</small></button>`
+    const items = cat.items.filter((a) => !notesHlOnly || (HL && HL.info(a.id))).map((a) =>
+      `<button type="button" class="note-nav${a.id === activeId ? " active" : ""}${HL && HL.info(a.id) ? " hl-item" : ""}" data-note="${a.id}">` +
+      `${escapeHtml(a.title)}${hlBadgesHtml(a.id)}<small>${escapeHtml(a.tag)}</small></button>`
     ).join("");
+    if (!items) return "";
     return `<div class="note-cat${collapsed ? " collapsed" : ""}">` +
       `<button type="button" class="note-cat-label" data-cat="${cat.id}" aria-expanded="${!collapsed}">` +
       `<span class="cat-arrow" aria-hidden="true">▾</span>${escapeHtml(cat.label)}</button>` +
@@ -701,11 +728,17 @@ function renderNoteArticle(id) {
       escapeHtml(uiT("从左侧选一篇开始读。")) + "</p>";
     return;
   }
+  const hl = HL && HL.info(id);
+  const hlBanner = hl
+    ? `<div class="hl-banner"><b>${escapeHtml(uiT("考点高光"))}</b>` +
+      `<span>${escapeHtml(HL.text(id))}</span></div>`
+    : "";
   box.innerHTML =
     `<h2>${escapeHtml(a.title)}</h2>` +
-    `<span class="note-tag">${escapeHtml(a.tag)}</span>` +
+    `<span class="note-tag">${escapeHtml(a.tag)}</span>${hlBadgesHtml(id)}` +
+    hlBanner +
     `<p class="note-lead">${a.lead}</p>` +
-    NOTES.blocksHtml(a.blocks);
+    NOTES.blocksHtml(a.blocks, id);
   // Unit 总览里的「已覆盖 · 阅读」按钮跳到对应讲义
   box.querySelectorAll("[data-jump]").forEach((btn) => {
     btn.addEventListener("click", () => openNote(btn.dataset.jump));

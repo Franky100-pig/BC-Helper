@@ -25,6 +25,7 @@
 var BC_NOTES_EN = (typeof window !== "undefined" && window.BC_NOTES_EN) || null;
 var BC_WHY = (typeof window !== "undefined" && window.BC_WHY) || null;
 var BC_WHY_FIGURES = (typeof window !== "undefined" && window.BC_WHY_FIGURES) || null;
+var BC_HIGHLIGHTS = (typeof window !== "undefined" && window.BC_HIGHLIGHTS) || null;
 function bcLang() {
   return (typeof window !== "undefined" && window.BC_I18N && window.BC_I18N.getLang()) || "zh";
 }
@@ -2592,7 +2593,8 @@ window.BC_NOTES = (function () {
    * 走 enArticle()/enCategory()，所以中文搜中文、英文搜英文，术语不会被漏掉。 */
   function plainText(value) {
     return String(value == null ? "" : value)
-      .replace(/<[^>]*>/g, " ")
+      // 只剥离真正的 HTML 标签，别把原理 / 图注里的不等式「k < 0 ... k > 0」当标签吃掉。
+      .replace(/<\/?[a-zA-Z][^>]*>/g, " ")
       .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&")
       .replace(/&quot;/g, '"').replace(/&#39;/g, "'")
       .replace(/\s+/g, " ").trim();
@@ -2653,6 +2655,10 @@ window.BC_NOTES = (function () {
     var w = whyBlock(a.id);
     // blockSearchText 会一起收进动态图的双语图注；只取 w.why 会漏掉「玫瑰线」这类图注关键词。
     if (w) parts.push(blockSearchText(w));
+    if (BC_HIGHLIGHTS && BC_HIGHLIGHTS.info(a.id)) {
+      parts.push(BC_HIGHLIGHTS.tags(a.id).map(function (t) { return t.label; }).join(" "));
+      parts.push(plainText(BC_HIGHLIGHTS.text(a.id)));
+    }
     translated.blocks.forEach(function (b) { parts.push(blockSearchText(b)); });
     return plainText(parts.join(" "));
   }
@@ -2666,12 +2672,20 @@ window.BC_NOTES = (function () {
     }).map(function (a) { return enArticle(a); });
   }
 
-  function blocksHtml(blocks) {
+  function blocksHtml(blocks, articleId) {
     if (!blocks || !blocks.length) return "";
+    // 高光讲义额外强调核心公式（第一块公式）与原理说明，让复习时一眼抓到重点。
+    var hl = !!(BC_HIGHLIGHTS && articleId && BC_HIGHLIGHTS.info(articleId));
+    var formulaMarked = false;
     return blocks.map(function (b) {
       if (typeof b === "string") return "<p>" + esc(b) + "</p>";
       if (b.h) return "<h4 class=\"note-h\">" + esc(b.h) + "</h4>";
-      if (b.tex) return "<div class=\"formula-block tex-display\">" + esc(b.tex) + "</div>";
+      if (b.tex) {
+        var mark = hl && !formulaMarked;
+        if (mark) formulaMarked = true;
+        return "<div class=\"formula-block tex-display" + (mark ? " hl-block" : "") + "\">" +
+          esc(b.tex) + "</div>";
+      }
       if (b.ul) return "<ul class=\"note-ul\">" + b.ul.map(function (x) {
         return "<li>" + esc(x) + "</li>";
       }).join("") + "</ul>";
@@ -2683,7 +2697,8 @@ window.BC_NOTES = (function () {
         return '<div class="note-callout"><b>' + esc(tipWord) + '</b><br>' + esc(b.tip) + '</div>';
       }
       if (b.why) {
-        var html = '<div class="note-why"><b>' + esc(whyLabel()) + '</b><br>' + esc(b.why) + '</div>';
+        var html = '<div class="note-why' + (hl ? " hl-block" : "") + '"><b>' +
+          esc(whyLabel()) + '</b><br>' + esc(b.why) + '</div>';
         if (b.fig && BC_WHY_FIGURES && BC_WHY_FIGURES[b.fig]) {
           var def = BC_WHY_FIGURES[b.fig];
           var cap = def.caption ? (enMode() ? def.caption.en : def.caption.zh) : "";

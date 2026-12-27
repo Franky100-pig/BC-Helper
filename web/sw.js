@@ -27,6 +27,7 @@ const SHELL = [
   "./notes.en.js",
   "./why.js",
   "./why-figures.js",
+  "./highlights.js",
   "./why-desmos.js",
   "./notes.js",
   "./exams.js",
