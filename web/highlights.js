@@ -90,8 +90,8 @@ window.BC_HIGHLIGHTS = {
     },
     "graph-connection": {
       freq: true, hard: true,
-      zh: "f、f'、f'' 三图互推是 FRQ 图像分析题（如 2024 Q3）的核心，要会横向对齐零点与极值。",
-      en: "Translating among f, f' and f'' graphs drives graph-analysis FRQs (e.g. 2024 Q3); align zeros with extrema vertically."
+      zh: "f、f'、f'' 三图互推是 FRQ 图像分析题（如 2024 Q4）的核心，要会横向对齐零点与极值。",
+      en: "Translating among f, f' and f'' graphs drives graph-analysis FRQs (e.g. 2024 Q4); align zeros with extrema vertically."
     },
     "optimization": {
       freq: true, hard: true,
