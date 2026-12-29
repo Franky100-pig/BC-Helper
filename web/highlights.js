@@ -204,8 +204,8 @@ window.BC_HIGHLIGHTS = {
     },
     "taylor-series": {
       freq: true, hard: true,
-      zh: "麦克劳林展开、逐项求导与拉格朗日误差界在 2024 FRQ Q6 与 CED 样题中连着考，是 BC 压轴重点。",
-      en: "Maclaurin series, term-by-term differentiation and the Lagrange error bound are chained together in 2024 FRQ Q6 and CED MCQs."
+      zh: "麦克劳林展开、逐项求导与交错级数误差界都在 2024 FRQ Q6 中考到，是 BC 压轴重点。",
+      en: "Maclaurin series, term-by-term differentiation and the alternating-series error bound all appear in 2024 FRQ Q6 — a BC finale staple."
     }
   },
   info: function (id) {
