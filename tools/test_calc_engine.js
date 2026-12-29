@@ -103,7 +103,9 @@ passed += 5;
 
 // 引擎打开即启动：bridge 在页面加载时 boot，compute 仍 await ensureReady 兜底
 const fs = require("fs");
+const os = require("os");
 const path = require("path");
+const cp = require("child_process");
 const bridgeSrc = fs.readFileSync(path.join(__dirname, "../web/bridge.js"), "utf8");
 const appSrc = fs.readFileSync(path.join(__dirname, "../web/app.js"), "utf8");
 const htmlSrc = fs.readFileSync(path.join(__dirname, "../web/index.html"), "utf8");
@@ -204,6 +206,28 @@ assert.ok(htmlSrc.includes('data-kind="mcq"') && htmlSrc.includes('id="mcqProgre
 assert.ok(/function renderMcqPage/.test(appSrc) && /exam\.mcqAnswers/.test(appSrc),
   "app.js 未接入选择题答题状态");
 passed += 2;
+
+// 光检查源码列表不够：真跑一次干净构建，确认高光脚本被写出且版本化 URL 同时进页面和 SW。
+const root = path.resolve(__dirname, "..");
+const outDir = fs.mkdtempSync(path.join(os.tmpdir(), "bc-preview-check-"));
+try {
+  cp.execFileSync(process.env.PYTHON || "python3", [path.join(root, "tools", "build_preview.py")], {
+    cwd: root,
+    env: Object.assign({}, process.env, { BC_PREVIEW_OUT: outDir }),
+    stdio: "pipe",
+  });
+  const builtHtml = fs.readFileSync(path.join(outDir, "index.html"), "utf8");
+  const builtSw = fs.readFileSync(path.join(outDir, "sw.js"), "utf8");
+  const versioned = builtHtml.match(/src="highlights\.js\?v=([a-f0-9]{8})"/);
+  assert.ok(versioned, "构建后的页面缺少带版本号的 highlights.js 引用");
+  const v = versioned[1];
+  assert.ok(fs.statSync(path.join(outDir, "highlights.js")).size > 0, "构建未写出 highlights.js");
+  assert.ok(builtSw.includes('"./highlights.js?v=' + v + '"'), "生成的 SW 未预缓存版本化 highlights.js");
+  assert.ok(builtSw.includes('const CACHE = "bc-static-' + v + '"'), "SW 缓存名与页面版本号不一致");
+  passed += 4;
+} finally {
+  fs.rmSync(outDir, { recursive: true, force: true });
+}
 
 function checksIcon(name) {
   const buf = fs.readFileSync(path.join(__dirname, "../web/icons", name));
